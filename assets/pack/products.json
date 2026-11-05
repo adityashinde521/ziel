@@ -1,0 +1,33 @@
+{
+  "status": "needs_review",
+  "note": "End-to-end 9 (logic only). Everything in this file is a PLACEHOLDER proposal, not a decision. No business model is decided (docs/BRD.md, docs/EVALUATION.md). Prices are never stored here: they come from the App Store at runtime (StoreKit Product.displayPrice). Product ids must match App Store Connect once they exist.",
+  "open_questions": [
+    "Pricing: price points, currencies and whether a yearly plan exists (owner + Finance). Set in App Store Connect, never in code.",
+    "Trial: whether there is a free trial and how many days (introductory offer in App Store Connect). trial_days stays null until decided.",
+    "Free vs paid: which features sit behind the subscription (proposed table below, every non-safety row needs_review).",
+    "Bundling: whether subscribers of existing falkemedia apps get access or a discount; that needs a server-side check that does not exist.",
+    "Real product ids and the subscription group in App Store Connect (placeholders below)."
+  ],
+  "subscription_group": "PLACEHOLDER_ziel_group",
+  "products": [
+    { "id": "PLACEHOLDER.ziel.subscription.monthly", "period": "P1M", "trial_days": null, "needs_review": true },
+    { "id": "PLACEHOLDER.ziel.subscription.yearly", "period": "P1Y", "trial_days": null, "needs_review": true }
+  ],
+  "features": [
+    { "id": "safety_guard", "tier": "always_free", "needs_review": false, "why": "Safety rule: never behind a paywall (enforced in code, not only here)." },
+    { "id": "emergency_cards", "tier": "always_free", "needs_review": false, "why": "Safety rule: never behind a paywall (enforced in code)." },
+    { "id": "data_export", "tier": "always_free", "needs_review": false, "why": "Data rights and trust story (enforced in code)." },
+    { "id": "data_delete", "tier": "always_free", "needs_review": false, "why": "Data rights and trust story (enforced in code)." },
+    { "id": "help_support", "tier": "always_free", "needs_review": false, "why": "Help, restore and subscription questions must work without a subscription (enforced in code)." },
+    { "id": "onboarding", "tier": "free", "needs_review": true },
+    { "id": "basic_plan", "tier": "free", "needs_review": true, "why": "Proposal: a first plan so the user sees value before paying." },
+    { "id": "adaptive_plan", "tier": "paid", "needs_review": true },
+    { "id": "coach_chat", "tier": "paid", "needs_review": true, "why": "Safety replies inside the chat are never gated (Entitlements.safetyReplyAllowed)." },
+    { "id": "fuel_plan", "tier": "paid", "needs_review": true },
+    { "id": "recipes", "tier": "paid", "needs_review": true },
+    { "id": "race_fueling", "tier": "paid", "needs_review": true },
+    { "id": "watch_workouts", "tier": "paid", "needs_review": true },
+    { "id": "wearable_recovery", "tier": "paid", "needs_review": true },
+    { "id": "cycle_pattern", "tier": "paid", "needs_review": true }
+  ]
+}

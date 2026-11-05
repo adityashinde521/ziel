@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.6px;margin:0}
+.t2{font-size:22px;line-height:28px;font-weight:650;letter-spacing:-.35px;margin:0}
+.hd{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.2px}
+.bd{font-size:17px;line-height:22px;letter-spacing:-.2px}
+.sb{font-size:15px;line-height:20px;letter-spacing:-.1px}
+.fn{font-size:13px;line-height:18px}
+.cap{font-size:12px;line-height:16px}
+.num{font-variant-numeric:tabular-nums}
+.sec{color:#97A0AD}
+.mut{color:#556070}
+.acc{color:#C6F432}
+.sig{color:#FFA36C}
+.ey{font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.9px;color:#97A0AD}
+.card{margin:0 16px;background:#12161C;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pad{padding:20px;display:flex;flex-direction:column;gap:16px}
+.list{overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;color:#F2F5F8;width:100%;box-sizing:border-box;font:inherit;background:transparent;border:0;text-align:left}
+.row .ln{position:absolute;left:60px;right:0;bottom:0;height:1px;background:rgba(255,255,255,.07)}
+.row .ln0{left:16px}
+.ico{width:30px;height:30px;border-radius:8px;background:#1D232B;display:flex;align-items:center;justify-content:center;color:#F2F5F8;flex:none}
+.ico.a{background:color-mix(in srgb,#C6F432 24%,#12161C);color:#C6F432}
+.col{flex:1;display:flex;flex-direction:column;padding:10px 0;min-width:0}
+.val{display:flex;align-items:center;gap:6px;color:#97A0AD;flex:none}
+.btn{font:inherit;font-size:17px;font-weight:600;height:50px;border:0;border-radius:12px;background:#C6F432;color:#000;display:flex;align-items:center;justify-content:center;padding:0 18px;box-sizing:border-box}
+.btn.off{opacity:.4}
+.btn2{font:inherit;font-size:15px;font-weight:600;height:44px;padding:0 16px;border:0;border-radius:12px;background:#1D232B;color:#F2F5F8;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.btn2.sig{color:#FFA36C}
+.ghost{font:inherit;font-size:15px;border:0;background:transparent;color:#C6F432;min-height:32px;padding:0}
+.chip{font:inherit;font-size:15px;height:36px;padding:0 14px;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);background:#12161C;color:#F2F5F8;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.r{background:#1D232B}
+.chip.on{background:#C6F432;color:#000;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.track{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.fill{height:6px;border-radius:6px;background:#C6F432}
+.hr{height:1px;background:rgba(255,255,255,.07)}
+.seg{padding:2px;border-radius:11px;background:rgba(255,255,255,.12);display:flex}
+.seg a,.seg button{flex:1;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:500;color:#F2F5F8;border:0;background:transparent}
+.seg .on{font-weight:600;background:#12161C;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.h2{padding:0 20px;display:flex;justify-content:space-between;align-items:baseline}
+.note{padding:0 32px;color:#97A0AD}
+.stack{display:flex;flex-direction:column;gap:8px}
+.big{font-size:30px;line-height:34px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.tog{width:51px;height:31px;border-radius:16px;background:rgba(255,255,255,.12);position:relative;flex:none;border:0}
+.tog i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#F2F5F8}
+.tog.on{background:#C6F432}.tog.on i{left:22px;background:#000}
+.panel{margin:0 16px;background:#1D232B;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.panel.s{background:color-mix(in srgb,#FFA36C 14%,#12161C)}
+.panel.a{background:color-mix(in srgb,#C6F432 14%,#12161C)}
+.bub{max-width:300px;padding:12px 14px;border-radius:18px;font-size:17px;line-height:22px}
+.bub.me{background:#C6F432;color:#000;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.co{background:#12161C;align-self:flex-start;border-bottom-left-radius:6px}
+.inp{height:44px;border-radius:12px;background:#12161C;display:flex;align-items:center;padding:0 14px;color:#97A0AD;font-size:17px;box-sizing:border-box}
+.inp.on{color:#F2F5F8;border:1px solid rgba(255,255,255,.18)}
+.tabs{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:10px;align-items:center}
+.tabs nav{flex:1;display:flex;padding:4px;border-radius:31px;background:rgba(18,22,28,.80);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tabs nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:27px;color:#F2F5F8;font-size:10px;font-weight:600}
+.tabs nav a.on{background:color-mix(in srgb,#C6F432 22%,#12161C);color:#C6F432}
+.coach{width:62px;height:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#C6F432;color:#000;font-size:10px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.16);flex:none}
+.top{padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.top a,.top button{font:inherit;font-size:17px;color:#C6F432;background:none;border:0;min-height:44px;display:flex;align-items:center;gap:4px;padding:0}
+.top .ttl{font-size:17px;font-weight:600;color:#F2F5F8}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:8px auto 0}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dot{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dot.done{background:#C6F432}.dot.today{border:2px solid #C6F432}.dot.plan{background:rgba(255,255,255,.12)}
+.dot.rest span{width:6px;height:6px;border-radius:3px;background:#556070}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wheel{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:34px;color:#556070;font-variant-numeric:tabular-nums}
+.wheel .c{color:#F2F5F8;font-weight:600;background:rgba(255,255,255,.08);width:200px;border-radius:10px;text-align:center}
+.star{width:24px;height:24px;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#05070A;color:#F2F5F8;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<div style="display:flex;flex-direction:column;height:100%"><div class="grab"></div><div style="padding:12px 0 0px;display:flex;flex-direction:column;gap:22px"><div class="top"><a href="ComposerPhoto.dc.html">Cancel</a><span class="ttl">Check this photo</span><span></span></div><div style="padding:0 20px" class="stack"><h1 class="t2">Is this photo okay to share?</h1><span class="bd sec">Your iPhone can't check photos for sensitive content right now. Make sure everyone in it is happy to be shared.</span></div><div style="padding:0 16px"><div><img src="/_blob/b2dbcf919ad260be4d97ad4910532657" alt="" style="width:100%;height:180px;border-radius:16px;object-fit:cover;display:block"></div></div><div style="flex:1"></div><div style="padding:0 16px 40px;display:flex;flex-direction:column;gap:12px"><button type="button" class="btn">Yes, share it</button><button type="button" class="btn2">Choose another photo</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

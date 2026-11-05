@@ -1,0 +1,1353 @@
+{
+ "v": 3,
+ "attachments": {},
+ "createdOnFiles": {
+  "at": "2026-11-04T13:22:43Z",
+  "v": 1
+ },
+ "title": "Ziel · Midnight Volt",
+ "launch": {
+  "view": "canvas",
+  "page": "new"
+ },
+ "pages": [
+  {
+   "id": "today",
+   "name": "1 · Today"
+  },
+  {
+   "id": "onboarding",
+   "name": "2 · Onboarding"
+  },
+  {
+   "id": "plan",
+   "name": "3 · Plan"
+  },
+  {
+   "id": "coach",
+   "name": "4 · Coach"
+  },
+  {
+   "id": "community",
+   "name": "5 · Community"
+  },
+  {
+   "id": "you",
+   "name": "6 · You"
+  },
+  {
+   "id": "style",
+   "name": "0 · Style and system"
+  },
+  {
+   "id": "new",
+   "name": "7 · New in this build"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1100,
+   "h": 1500,
+   "title": "Style · Midnight / Volt",
+   "page": "style"
+  },
+  "OnWelcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Welcome",
+   "page": "onboarding"
+  },
+  "OnAge.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Age",
+   "page": "onboarding"
+  },
+  "OnEvent.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Event",
+   "page": "onboarding"
+  },
+  "OnDate.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 980,
+   "title": "Onboarding · Race date",
+   "page": "onboarding"
+  },
+  "OnFitness.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Fitness",
+   "page": "onboarding"
+  },
+  "OnDays.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Days",
+   "page": "onboarding"
+  },
+  "OnHealth.dc.html": {
+   "x": 0,
+   "y": 1450,
+   "w": 390,
+   "h": 900,
+   "title": "Onboarding · Health",
+   "page": "onboarding"
+  },
+  "OnNeeds.dc.html": {
+   "x": 470,
+   "y": 1450,
+   "w": 390,
+   "h": 900,
+   "title": "Onboarding · Needs",
+   "page": "onboarding"
+  },
+  "OnQuestion.dc.html": {
+   "x": 940,
+   "y": 1450,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · Bank question",
+   "page": "onboarding"
+  },
+  "OnFood.dc.html": {
+   "x": 1410,
+   "y": 1450,
+   "w": 390,
+   "h": 980,
+   "title": "Onboarding · Food",
+   "page": "onboarding"
+  },
+  "OnMotive.dc.html": {
+   "x": 1880,
+   "y": 1450,
+   "w": 390,
+   "h": 900,
+   "title": "Onboarding · Motive",
+   "page": "onboarding"
+  },
+  "OnSummary.dc.html": {
+   "x": 2350,
+   "y": 1450,
+   "w": 390,
+   "h": 1300,
+   "title": "Onboarding · Summary",
+   "page": "onboarding"
+  },
+  "Today.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1900,
+   "title": "Today",
+   "page": "today"
+  },
+  "TodayHyrox.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1900,
+   "title": "Today · HYROX athlete",
+   "page": "today"
+  },
+  "TodayFirstDay.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1400,
+   "title": "Today · first day",
+   "page": "today"
+  },
+  "CheckIn.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Check-in sheet",
+   "page": "today"
+  },
+  "Weather.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Weather sheet",
+   "page": "today"
+  },
+  "Session.dc.html": {
+   "x": 0,
+   "y": 2370,
+   "w": 390,
+   "h": 1700,
+   "title": "Session detail",
+   "page": "today"
+  },
+  "WhySession.dc.html": {
+   "x": 470,
+   "y": 2370,
+   "w": 390,
+   "h": 1100,
+   "title": "Why this session",
+   "page": "today"
+  },
+  "WorkoutLive.dc.html": {
+   "x": 940,
+   "y": 2370,
+   "w": 390,
+   "h": 844,
+   "title": "Workout · recording",
+   "page": "today"
+  },
+  "PostWorkout.dc.html": {
+   "x": 1410,
+   "y": 2370,
+   "w": 390,
+   "h": 1500,
+   "title": "After a session",
+   "page": "today"
+  },
+  "Recipe.dc.html": {
+   "x": 1880,
+   "y": 2370,
+   "w": 390,
+   "h": 1400,
+   "title": "Recipe",
+   "page": "today"
+  },
+  "FuelWeek.dc.html": {
+   "x": 2350,
+   "y": 2370,
+   "w": 390,
+   "h": 1500,
+   "title": "Week's menu and shopping list",
+   "page": "today"
+  },
+  "PlanWeek.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1500,
+   "title": "Plan · Week",
+   "page": "plan"
+  },
+  "PlanRoad.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1800,
+   "title": "Plan · Road to race",
+   "page": "plan"
+  },
+  "PlanProgress.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 2200,
+   "title": "Plan · Progress",
+   "page": "plan"
+  },
+  "ChangePreview.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "Change preview sheet",
+   "page": "plan"
+  },
+  "RaceDay.dc.html": {
+   "x": 0,
+   "y": 2670,
+   "w": 390,
+   "h": 1500,
+   "title": "Today · race day",
+   "page": "plan"
+  },
+  "PostRaceHome.dc.html": {
+   "x": 470,
+   "y": 2670,
+   "w": 390,
+   "h": 1500,
+   "title": "Today · after the race",
+   "page": "plan"
+  },
+  "RaceFeedback.dc.html": {
+   "x": 940,
+   "y": 2670,
+   "w": 390,
+   "h": 900,
+   "title": "Race feedback · one step",
+   "page": "plan"
+  },
+  "NextStep.dc.html": {
+   "x": 1410,
+   "y": 2670,
+   "w": 390,
+   "h": 1500,
+   "title": "Next step",
+   "page": "plan"
+  },
+  "CoachSheet.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1290,
+   "title": "Coach popup over Today",
+   "page": "coach"
+  },
+  "CoachChat.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1800,
+   "title": "Coach tab · full chat",
+   "page": "coach"
+  },
+  "PhotoTask.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "Photo · what is this?",
+   "page": "coach"
+  },
+  "CoachPhoto.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1300,
+   "title": "Coach · meal from a photo",
+   "page": "coach"
+  },
+  "Emergency.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1200,
+   "title": "Safety · emergency",
+   "page": "coach"
+  },
+  "CommunityIntro.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "Community · not joined",
+   "page": "community"
+  },
+  "CommunityFeed.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 2100,
+   "title": "Community · feed",
+   "page": "community"
+  },
+  "ShareComposer.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1500,
+   "title": "Share composer",
+   "page": "community"
+  },
+  "You.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1500,
+   "title": "You",
+   "page": "you"
+  },
+  "GoalSchedule.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1600,
+   "title": "You · Goal & schedule",
+   "page": "you"
+  },
+  "Profile.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1500,
+   "title": "You · Profile",
+   "page": "you"
+  },
+  "ProfileSection.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1300,
+   "title": "You · Profile section",
+   "page": "you"
+  },
+  "Facts.dc.html": {
+   "x": 0,
+   "y": 2070,
+   "w": 390,
+   "h": 1300,
+   "title": "You · What your coach knows",
+   "page": "you"
+  },
+  "Devices.dc.html": {
+   "x": 470,
+   "y": 2070,
+   "w": 390,
+   "h": 1500,
+   "title": "You · Devices & Apple Health",
+   "page": "you"
+  },
+  "Privacy.dc.html": {
+   "x": 940,
+   "y": 2070,
+   "w": 390,
+   "h": 1900,
+   "title": "You · Privacy & data",
+   "page": "you"
+  },
+  "Cycle.dc.html": {
+   "x": 1410,
+   "y": 2070,
+   "w": 390,
+   "h": 1900,
+   "title": "You · Cycle",
+   "page": "you"
+  },
+  "TodayRecovered.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "Today · morning check",
+   "page": "new"
+  },
+  "ProactiveCards.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1260,
+   "title": "Coach cards · all moments",
+   "page": "new"
+  },
+  "WeeklyReview.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "Weekly review (sheet)",
+   "page": "new"
+  },
+  "Celebration.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Celebration (sheet)",
+   "page": "new"
+  },
+  "SessionFuel.dc.html": {
+   "x": 0,
+   "y": 1730,
+   "w": 390,
+   "h": 1640,
+   "title": "Session · fuel, recovery, Watch",
+   "page": "new"
+  },
+  "WatchSend.dc.html": {
+   "x": 470,
+   "y": 1730,
+   "w": 390,
+   "h": 844,
+   "title": "Send to Watch (sheet)",
+   "page": "new"
+  },
+  "WatchStep.dc.html": {
+   "x": 940,
+   "y": 1730,
+   "w": 208,
+   "h": 248,
+   "title": "Watch · interval",
+   "page": "new"
+  },
+  "WatchCue.dc.html": {
+   "x": 1410,
+   "y": 1730,
+   "w": 208,
+   "h": 248,
+   "title": "Watch · heart-rate cue",
+   "page": "new"
+  },
+  "PrivacyData.dc.html": {
+   "x": 0,
+   "y": 3840,
+   "w": 390,
+   "h": 1000,
+   "title": "Privacy & data",
+   "page": "new"
+  },
+  "DeleteEverywhere.dc.html": {
+   "x": 470,
+   "y": 3840,
+   "w": 390,
+   "h": 844,
+   "title": "Delete everywhere (sheet)",
+   "page": "new"
+  },
+  "ExportData.dc.html": {
+   "x": 940,
+   "y": 3840,
+   "w": 390,
+   "h": 844,
+   "title": "Export (sheet)",
+   "page": "new"
+  },
+  "Help.dc.html": {
+   "x": 1410,
+   "y": 3840,
+   "w": 390,
+   "h": 1180,
+   "title": "Help (support agent)",
+   "page": "new"
+  },
+  "ReportProblem.dc.html": {
+   "x": 1880,
+   "y": 3840,
+   "w": 390,
+   "h": 844,
+   "title": "Report a problem (sheet)",
+   "page": "new"
+  },
+  "Subscription.dc.html": {
+   "x": 2350,
+   "y": 3840,
+   "w": 390,
+   "h": 1060,
+   "title": "Subscription",
+   "page": "new"
+  },
+  "Notifications.dc.html": {
+   "x": 2820,
+   "y": 3840,
+   "w": 390,
+   "h": 900,
+   "title": "Notifications",
+   "page": "new"
+  },
+  "ComposerPhoto.dc.html": {
+   "x": 0,
+   "y": 5490,
+   "w": 390,
+   "h": 900,
+   "title": "Share with a photo",
+   "page": "new"
+  },
+  "PhotoConfirm.dc.html": {
+   "x": 470,
+   "y": 5490,
+   "w": 390,
+   "h": 844,
+   "title": "Photo check (sheet)",
+   "page": "new"
+  },
+  "FeedOffline.dc.html": {
+   "x": 940,
+   "y": 5490,
+   "w": 390,
+   "h": 1100,
+   "title": "Community · offline",
+   "page": "new"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "OnWelcome.dc.html",
+  "OnAge.dc.html",
+  "OnEvent.dc.html",
+  "OnDate.dc.html",
+  "OnFitness.dc.html",
+  "OnDays.dc.html",
+  "OnHealth.dc.html",
+  "OnNeeds.dc.html",
+  "OnQuestion.dc.html",
+  "OnFood.dc.html",
+  "OnMotive.dc.html",
+  "OnSummary.dc.html",
+  "Today.dc.html",
+  "TodayHyrox.dc.html",
+  "TodayFirstDay.dc.html",
+  "CheckIn.dc.html",
+  "Weather.dc.html",
+  "Session.dc.html",
+  "WhySession.dc.html",
+  "WorkoutLive.dc.html",
+  "PostWorkout.dc.html",
+  "Recipe.dc.html",
+  "FuelWeek.dc.html",
+  "PlanWeek.dc.html",
+  "PlanRoad.dc.html",
+  "PlanProgress.dc.html",
+  "ChangePreview.dc.html",
+  "RaceDay.dc.html",
+  "PostRaceHome.dc.html",
+  "RaceFeedback.dc.html",
+  "NextStep.dc.html",
+  "CoachSheet.dc.html",
+  "CoachChat.dc.html",
+  "PhotoTask.dc.html",
+  "CoachPhoto.dc.html",
+  "Emergency.dc.html",
+  "CommunityIntro.dc.html",
+  "CommunityFeed.dc.html",
+  "ShareComposer.dc.html",
+  "You.dc.html",
+  "GoalSchedule.dc.html",
+  "Profile.dc.html",
+  "ProfileSection.dc.html",
+  "Facts.dc.html",
+  "Devices.dc.html",
+  "Privacy.dc.html",
+  "Cycle.dc.html",
+  "TodayRecovered.dc.html",
+  "ProactiveCards.dc.html",
+  "WeeklyReview.dc.html",
+  "Celebration.dc.html",
+  "SessionFuel.dc.html",
+  "WatchSend.dc.html",
+  "WatchStep.dc.html",
+  "WatchCue.dc.html",
+  "PrivacyData.dc.html",
+  "DeleteEverywhere.dc.html",
+  "ExportData.dc.html",
+  "Help.dc.html",
+  "ReportProblem.dc.html",
+  "Subscription.dc.html",
+  "Notifications.dc.html",
+  "ComposerPhoto.dc.html",
+  "PhotoConfirm.dc.html",
+  "FeedOffline.dc.html"
+ ],
+ "notes": {
+  "t-style-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Style and system",
+   "kind": "title1",
+   "maxW": 390,
+   "page": "style"
+  },
+  "n-Main": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "Tokens, type and the shared components every screen is built from. Hand this to the builder with docs/UX_REDESIGN_2026-11-04.md §3.",
+   "size": "s",
+   "fill": "gray",
+   "page": "style"
+  },
+  "t-onboarding-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Onboarding, steps 0–5",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "onboarding"
+  },
+  "n-OnWelcome": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "Unchanged in content. Language is also changeable later in You → Goal & schedule, so this is no longer the only place.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnAge": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "Fix: under 16 the screen shows a plain panel with a Close button instead of a disabled Continue with no way out.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnEvent": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "Your Volt artboard, completed with all eight events from the code. Tapping a row advances, as today.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnDate": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "Unchanged. The feasibility note stays positive when the window is realistic and honest when it is not.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnFitness": {
+   "x": 1880,
+   "y": -170,
+   "w": 390,
+   "text": "Unchanged. Apple Health can prefill this later (You → Devices).",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnDays": {
+   "x": 2350,
+   "y": -170,
+   "w": 390,
+   "text": "Unchanged. These days become editable in You → Goal & schedule (new).",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "t-onboarding-1": {
+   "x": 0,
+   "y": 1150,
+   "text": "Onboarding, steps 6–11",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "onboarding"
+  },
+  "n-OnHealth": {
+   "x": 0,
+   "y": 1280,
+   "w": 390,
+   "text": "Unchanged. Answers become editable in You → Goal & schedule.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnNeeds": {
+   "x": 470,
+   "y": 1280,
+   "w": 390,
+   "text": "Unchanged. The injury detail step (area, since when) follows when an injury is picked.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnQuestion": {
+   "x": 940,
+   "y": 1280,
+   "w": 390,
+   "text": "The same card serves Profile answers and the coach's profiling bubble. Single choice advances on tap.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnFood": {
+   "x": 1410,
+   "y": 1280,
+   "w": 390,
+   "text": "Allergies use the signal colour (hard rule); dislikes stay neutral. Editable later in You → Profile → Food.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnMotive": {
+   "x": 1880,
+   "y": 1280,
+   "w": 390,
+   "text": "Unchanged.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "n-OnSummary": {
+   "x": 2350,
+   "y": 1280,
+   "w": 390,
+   "text": "Fix: the copy points to You → Goal & schedule (new, real). Build my plan stays enabled; gate rows offer Answer or Skip inline instead of a greyed button.",
+   "size": "s",
+   "fill": "gray",
+   "page": "onboarding"
+  },
+  "t-today-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Today",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "today"
+  },
+  "n-Today": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "The D-045 blocks in the Volt layout. Gone: the collapsed More, the dead bell, the mock fuel and mind blocks. Check-in and Health are on the surface.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-TodayHyrox": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "Same skeleton, goal-specific tile: the 8-station grid with Set station goals and Log a result (existing sheets).",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-TodayFirstDay": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "New designed empty state for day one: Health connect card on the surface, first session, set-up rows. Replaces the auto-expanded More.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-CheckIn": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "Promoted from the collapsed More card to a sheet opened by Tired or Sore. The verdict is shown before saving. Cancel added.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-Weather": {
+   "x": 1880,
+   "y": -170,
+   "w": 390,
+   "text": "As built (F24, D-046) with a Done button and the session-change note moved here from the dashboard.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "t-today-1": {
+   "x": 0,
+   "y": 2070,
+   "text": "Today: sheets and sessions",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "today"
+  },
+  "n-Session": {
+   "x": 0,
+   "y": 2200,
+   "w": 390,
+   "text": "One screen for Today's session sheet and Plan → Day. Close added; Change opens the change preview (replaces the three dead context-menu items).",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-WhySession": {
+   "x": 470,
+   "y": 2200,
+   "w": 390,
+   "text": "WhySheet and CitationSheet in one style, with Done and a readable empty state.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-WorkoutLive": {
+   "x": 940,
+   "y": 2200,
+   "w": 390,
+   "text": "Existing WorkoutLiveCard as a full screen. Stop leads to the post-workout review.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-PostWorkout": {
+   "x": 1410,
+   "y": 2200,
+   "w": 390,
+   "text": "Replaces the RPE sheet and WorkoutReviewSheet: one review with effort, body, note, Health rows and the recovery meal. Back keeps the recording; Discard confirms.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-Recipe": {
+   "x": 1880,
+   "y": 2200,
+   "w": 390,
+   "text": "RecipeDetailSheet in Volt. Demo photo (Creative Commons) in the slot falkemedia's images will take.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "n-FuelWeek": {
+   "x": 2350,
+   "y": 2200,
+   "w": 390,
+   "text": "FuelWeekView in Volt, reached from Plan → Week ('Menu') and from Today's menu header.",
+   "size": "s",
+   "fill": "gray",
+   "page": "today"
+  },
+  "t-plan-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Plan: week, road, progress, changes",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "plan"
+  },
+  "n-PlanWeek": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "Replaces Roadmap's 'This week' and the WeekView sheet: the week is the Plan tab's first segment. Day rows push the session; Undo works per change.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-PlanRoad": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "Roadmap's content as the second segment. Fix: the weeks list shows real done, adapted and skipped states (today every square is 'planned').",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-PlanProgress": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "Your Volt Progress artboard, extended with Insights, Disciplines, body trends and recorded workouts (all exist in code). The 'On track' card and the race-distance bars are new logic: designed only until scoped.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-ChangePreview": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "One sheet for every plan change: the session's Change, the week long-press, the coach's proposal and calendar trips. Replaces the three dead context-menu items.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "t-plan-1": {
+   "x": 0,
+   "y": 2370,
+   "text": "Plan: race day and after",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "plan"
+  },
+  "n-RaceDay": {
+   "x": 0,
+   "y": 2500,
+   "w": 390,
+   "text": "RaceDayCard as the whole Today screen. 'Race moved?' goes to Goal & schedule, the one place to change the date.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-PostRaceHome": {
+   "x": 470,
+   "y": 2500,
+   "w": 390,
+   "text": "PostRaceHomeView in Volt; the recovery session is a card, not a bare system List.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-RaceFeedback": {
+   "x": 940,
+   "y": 2500,
+   "w": 390,
+   "text": "One of up to 18 steps; the same shell as onboarding (Back, Skip, progress).",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "n-NextStep": {
+   "x": 1410,
+   "y": 2500,
+   "w": 390,
+   "text": "NextStepView in the design system (today a system Form). Event names come from the localised event list.",
+   "size": "s",
+   "fill": "gray",
+   "page": "plan"
+  },
+  "t-coach-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Coach: popup, tab, photo, safety",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "coach"
+  },
+  "n-CoachSheet": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "The Coach popup: the round button above the tab bar opens it on every screen, with that screen's session as context, so plan changes happen anywhere. Pull up for the full chat (also the Coach tab).",
+   "size": "s",
+   "fill": "gray",
+   "page": "coach"
+  },
+  "n-CoachChat": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "Every existing message type in Volt: opener with citations, safety check, profiling bubble, change card with a working Undo, recipe cards, calendar offer. History persists; an empty day gets an opener too.",
+   "size": "s",
+   "fill": "gray",
+   "page": "coach"
+  },
+  "n-PhotoTask": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "VisionTaskSheet with Cancel. Today's MealPhotoButton uses the same sheet instead of a bare 'Meal' sheet.",
+   "size": "s",
+   "fill": "gray",
+   "page": "coach"
+  },
+  "n-CoachPhoto": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "MealResultCard in chat. Fix: a logged meal becomes visible (Today's menu row 'logged'); today the fuel log is write-only.",
+   "size": "s",
+   "fill": "gray",
+   "page": "coach"
+  },
+  "n-Emergency": {
+   "x": 1880,
+   "y": -170,
+   "w": 390,
+   "text": "EmergencyView in Volt with the signal colour for the call button. Swipe stays disabled; headings get German strings. The lighter SafetySheet uses the same layout with 'Got it'.",
+   "size": "s",
+   "fill": "gray",
+   "page": "coach"
+  },
+  "t-community-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Community",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "community"
+  },
+  "n-CommunityIntro": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "CommunityIntro in Volt. Joining leads to the display-name step (same card style), then the feed.",
+   "size": "s",
+   "fill": "gray",
+   "page": "community"
+  },
+  "n-CommunityFeed": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "Feed, Groups and Challenges as segments; Share in the header. Demo content with Creative Commons photos (credited) until posting is real.",
+   "size": "s",
+   "fill": "gray",
+   "page": "community"
+  },
+  "n-ShareComposer": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "ShareComposer in Volt with Cancel and the honest 'nothing is sent yet' note kept visible.",
+   "size": "s",
+   "fill": "gray",
+   "page": "community"
+  },
+  "t-you-0": {
+   "x": 0,
+   "y": -300,
+   "text": "You: goal, profile, facts",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "you"
+  },
+  "n-You": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "Your Volt Profile artboard, completed. New row: Goal & schedule. Facts move to their own screen. Debug is gone from release builds; no mock facts are seeded.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-GoalSchedule": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "NEW. Fixes the biggest dead end: event, date, days, time, language, health answers and needs were not editable after onboarding. Rows reuse the onboarding steps.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-Profile": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "ProfileView in Volt with completeness rings. The disabled 'coming soon' mic is hidden until it works.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-ProfileSection": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "SectionView in Volt: answered rows, open questions with inline Answer, the 'Plan updated' toast.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "t-you-1": {
+   "x": 0,
+   "y": 1770,
+   "text": "You: facts, devices, privacy, cycle",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "you"
+  },
+  "n-Facts": {
+   "x": 0,
+   "y": 1900,
+   "w": 390,
+   "text": "Moved out of the You list into its own screen. One row shown mid-swipe (Forget in the signal colour).",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-Devices": {
+   "x": 470,
+   "y": 1900,
+   "w": 390,
+   "text": "Replaces the static Devices text and the mock data level: real status, a Settings link for re-connecting, the Garmin-via-Health path, the real level.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-Privacy": {
+   "x": 940,
+   "y": 1900,
+   "w": 390,
+   "text": "PrivacyView in Volt. Fix: the three cloud toggles persist and do something; 'What we would send' is built from the real profile, not a HYROX sample string.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "n-Cycle": {
+   "x": 1410,
+   "y": 1900,
+   "w": 390,
+   "text": "Your v1 Cycle artboard carried into Volt. Reached from You and from the Today cycle card.",
+   "size": "s",
+   "fill": "gray",
+   "page": "you"
+  },
+  "t-new-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Proactive coach and weekly loop",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "new"
+  },
+  "n-TodayRecovered": {
+   "x": 0,
+   "y": -170,
+   "w": 390,
+   "text": "ProactiveCoach `morningRecovered`: before noon, after a key or ≥ 90-min session she did. One card at a time, above today's session. 'Still heavy' or 'Sore' eases today (automatic, with Undo) and counts in the weekly loop.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-ProactiveCards": {
+   "x": 470,
+   "y": -170,
+   "w": 390,
+   "text": "The same card pattern for every proactive moment: reason first, then one tap. Declined moments stay quiet for 7 days. A red flag interrupts everything.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-WeeklyReview": {
+   "x": 940,
+   "y": -170,
+   "w": 390,
+   "text": "TrainingFeedback decision with its reasons (hold here). On an 'easy-feeling' week the second card offers 'A little more this week?' instead: yes adds up to 5% to long sessions, never past the 10% rule or with a health flag open.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-Celebration": {
+   "x": 1410,
+   "y": -170,
+   "w": 390,
+   "text": "Celebrations fire once each: first week, first brick, longest run or ride, halfway, taper, race done, 10/25/50/100 sessions. Never weight, appearance or streaks; missed days never reset anything.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "t-new-1": {
+   "x": 0,
+   "y": 1430,
+   "text": "Session and Apple Watch",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "new"
+  },
+  "n-SessionFuel": {
+   "x": 0,
+   "y": 1560,
+   "w": 390,
+   "text": "Extends Session: the plan's own fuel lines (PlanCompleteness) and up to three recipes filtered by diet and allergies, the recovery line, and Send to Watch.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-WatchSend": {
+   "x": 470,
+   "y": 1560,
+   "w": 390,
+   "text": "WatchWorkoutBuilder + WorkoutKitAdapter: warm-up, blocks with recoveries only between reps, cool-down, heart-rate range alerts; none for strength, HIIT or a spinal cord injury at T6 or above.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-WatchStep": {
+   "x": 940,
+   "y": 1560,
+   "w": 390,
+   "text": "LiveWorkoutTracker: current step, rep x of n, time left, next step.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-WatchCue": {
+   "x": 1410,
+   "y": 1560,
+   "w": 390,
+   "text": "A cue only after 20 s outside the range; no nagging on a spike.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "t-new-2": {
+   "x": 0,
+   "y": 3540,
+   "text": "Data, help, subscription, notifications",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "new"
+  },
+  "n-PrivacyData": {
+   "x": 0,
+   "y": 3670,
+   "w": 390,
+   "text": "OffPhoneFlow: every flow that can leave the phone, with what, to whom and how long; off by default. Export and Delete everywhere run DataControl.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-DeleteEverywhere": {
+   "x": 470,
+   "y": 3670,
+   "w": 390,
+   "text": "Two steps. Offline: the phone wipe happens now; the server request is sent at the next connection.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-Help": {
+   "x": 1410,
+   "y": 3670,
+   "w": 390,
+   "text": "SupportAgent: Safety Guard first, help article with its action button, coaching handed to the coach, a person last. Reads app state only.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-ReportProblem": {
+   "x": 1880,
+   "y": 3670,
+   "w": 390,
+   "text": "Content-free diagnostic bundle, shown before anything is sent. Support email address: open decision for falkemedia.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-Subscription": {
+   "x": 2350,
+   "y": 3670,
+   "w": 390,
+   "text": "Entitlements: trial, active, grace, expired. Safety, export, delete and help stay free in code. No prices in the design until falkemedia decides.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-Notifications": {
+   "x": 2820,
+   "y": 3670,
+   "w": 390,
+   "text": "NotificationPlanner: each type off until switched on, 1 a day and 3 a week, quiet hours, nothing while a red flag is open.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "t-new-3": {
+   "x": 0,
+   "y": 5190,
+   "text": "Community photos and offline",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "new"
+  },
+  "n-ComposerPhoto": {
+   "x": 0,
+   "y": 5320,
+   "w": 390,
+   "text": "CommunityPhoto: re-drawn pixels only, ≤ 1600 px, metadata check before sending; the post is exactly this preview.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-PhotoConfirm": {
+   "x": 470,
+   "y": 5320,
+   "w": 390,
+   "text": "Shown only when Apple's sensitive-content check is unavailable; a flagged photo is never attached.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  },
+  "n-FeedOffline": {
+   "x": 940,
+   "y": 5320,
+   "w": 390,
+   "text": "Offline layer: the feed keeps what it has (24 h), posts wait in the outbox and send once on reconnect.",
+   "size": "s",
+   "fill": "gray",
+   "page": "new"
+  }
+ },
+ "designSystems": []
+}

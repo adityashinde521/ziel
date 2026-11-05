@@ -1,0 +1,1359 @@
+{
+ "version": 1,
+ "date": "2026-11-04",
+ "status": "needs_review",
+ "research": "docs/research/event_demand/ (RUNNING.md, TRIATHLON_CYCLING.md, HYROX.md, NUTRITION.md, RECOVERY_STRENGTH.md); source ids refer to those files",
+ "notes": [
+  "Levels: new (0-12 months in the sport), recreational (regular, 1+ race), competitive (speedwork experience, 5+ days).",
+  "weekly_minimums_by_days: sessions per week the plan must contain for that many training days (days above 6 use the 6 row). A brick counts as a run and a ride.",
+  "long: targets before the taper; ratio = share of the race distance (run, swim) or race time (bike). The 10% single-session cap (ENDUR-0001) still bounds growth, so a short plan may not reach the target; then the plan must say so.",
+  "min_build_weeks: fewer weeks than this from that start point is a 'tight' or 'unrealistic' plan (feasibility note, step 2 asks the athlete to choose)."
+ ],
+ "events": {
+  "5K": {
+   "kind": "run",
+   "race": {
+    "run_km": 5
+   },
+   "min_days": 2,
+   "min_build_weeks": {
+    "new": 9,
+    "recreational": 6,
+    "competitive": 6
+   },
+   "weekly_minimums_by_days": {
+    "2": {
+     "run": 2,
+     "long_run": 1
+    },
+    "3": {
+     "run": 3,
+     "long_run": 1
+    },
+    "4": {
+     "run": 3,
+     "long_run": 1,
+     "strength": 1
+    },
+    "5": {
+     "run": 4,
+     "long_run": 1,
+     "strength": 1
+    },
+    "6": {
+     "run": 5,
+     "long_run": 1,
+     "strength": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "run": {
+     "start_new_km": 2.4,
+     "target_km": {
+      "new": 5,
+      "recreational": 8,
+      "competitive": 12
+     },
+     "max_minutes": 90
+    }
+   },
+   "taper": {
+    "days": [
+     3,
+     7
+    ],
+    "volume_cut": [
+     0.2,
+     0.3
+    ]
+   },
+   "weekly_km_peak": {
+    "new": [
+     10,
+     15
+    ],
+    "recreational": [
+     20,
+     35
+    ],
+    "competitive": [
+     40,
+     70
+    ]
+   },
+   "sources": [
+    "RUNNING N1 H1 H8 T1"
+   ]
+  },
+  "10K": {
+   "kind": "run",
+   "race": {
+    "run_km": 10
+   },
+   "min_days": 2,
+   "min_build_weeks": {
+    "new": 10,
+    "recreational": 8,
+    "competitive": 6
+   },
+   "weekly_minimums_by_days": {
+    "2": {
+     "run": 2,
+     "long_run": 1
+    },
+    "3": {
+     "run": 3,
+     "long_run": 1
+    },
+    "4": {
+     "run": 3,
+     "long_run": 1,
+     "strength": 1
+    },
+    "5": {
+     "run": 4,
+     "long_run": 1,
+     "strength": 1
+    },
+    "6": {
+     "run": 5,
+     "long_run": 1,
+     "strength": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "run": {
+     "start_new_km": 4.8,
+     "target_km": {
+      "new": 9,
+      "recreational": 12,
+      "competitive": 14
+     },
+     "max_minutes": 100
+    }
+   },
+   "taper": {
+    "days": [
+     7,
+     10
+    ],
+    "volume_cut": [
+     0.25,
+     0.35
+    ]
+   },
+   "weekly_km_peak": {
+    "new": [
+     12,
+     22
+    ],
+    "recreational": [
+     30,
+     45
+    ],
+    "competitive": [
+     50,
+     80
+    ]
+   },
+   "sources": [
+    "RUNNING H2 R1 GA1 T1"
+   ]
+  },
+  "Half marathon": {
+   "kind": "run",
+   "race": {
+    "run_km": 21.1
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 12,
+    "recreational": 10,
+    "competitive": 8
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "run": 3,
+     "long_run": 1
+    },
+    "4": {
+     "run": 3,
+     "long_run": 1,
+     "strength": 1
+    },
+    "5": {
+     "run": 4,
+     "long_run": 1,
+     "strength": 1
+    },
+    "6": {
+     "run": 5,
+     "long_run": 1,
+     "strength": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "run": {
+     "start_new_km": 6.4,
+     "target_km": {
+      "new": 16,
+      "recreational": 18,
+      "competitive": 20
+     },
+     "target_ratio": 0.75,
+     "max_minutes": 150
+    }
+   },
+   "taper": {
+    "days": [
+     10,
+     14
+    ],
+    "volume_cut": [
+     0.35,
+     0.5
+    ]
+   },
+   "weekly_km_peak": {
+    "new": [
+     20,
+     32
+    ],
+    "recreational": [
+     35,
+     50
+    ],
+    "competitive": [
+     55,
+     90
+    ]
+   },
+   "sources": [
+    "RUNNING H3 H6 GA1 T1 B1"
+   ]
+  },
+  "Marathon": {
+   "kind": "run",
+   "race": {
+    "run_km": 42.2
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 24,
+    "recreational": 16,
+    "competitive": 12
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "run": 3,
+     "long_run": 1
+    },
+    "4": {
+     "run": 3,
+     "long_run": 1,
+     "strength": 1
+    },
+    "5": {
+     "run": 4,
+     "long_run": 1,
+     "strength": 1
+    },
+    "6": {
+     "run": 5,
+     "long_run": 1,
+     "strength": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     0
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "run": {
+     "start_new_km": 9.7,
+     "target_km": {
+      "new": 30,
+      "recreational": 32,
+      "competitive": 35
+     },
+     "target_ratio": 0.7,
+     "max_minutes": 210
+    }
+   },
+   "taper": {
+    "days": [
+     14,
+     21
+    ],
+    "volume_cut": [
+     0.4,
+     0.6
+    ]
+   },
+   "weekly_km_peak": {
+    "new": [
+     40,
+     65
+    ],
+    "recreational": [
+     55,
+     75
+    ],
+    "competitive": [
+     80,
+     115
+    ]
+   },
+   "sources": [
+    "RUNNING H4 H5 H7 P1 P2 D2 B1 A1 G1"
+   ]
+  },
+  "HYROX": {
+   "kind": "hyrox",
+   "race": {
+    "run_km": 8,
+    "stations": 8
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 16,
+    "recreational": 12,
+    "competitive": 8
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "run": 2,
+     "station_or_strength": 1
+    },
+    "4": {
+     "run": 2,
+     "strength": 1,
+     "station": 1
+    },
+    "5": {
+     "run": 3,
+     "strength": 1,
+     "station": 1
+    },
+    "6": {
+     "run": 3,
+     "strength": 2,
+     "station": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "run": {
+     "start_new_km": 5,
+     "target_km": {
+      "new": 10,
+      "recreational": 12,
+      "competitive": 14
+     },
+     "target_minutes": [
+      60,
+      90
+     ],
+     "max_minutes": 90
+    }
+   },
+   "phases": {
+    "compromised_running_from": "build",
+    "full_simulation": "peak",
+    "simulations_max": 1
+   },
+   "taper": {
+    "days": [
+     7,
+     14
+    ],
+    "volume_cut": [
+     0.2,
+     0.4
+    ]
+   },
+   "weekly_hours": {
+    "new": [
+     3,
+     4
+    ],
+    "recreational": [
+     5,
+     8
+    ],
+    "competitive": [
+     9,
+     12
+    ]
+   },
+   "station_loads_kg": {
+    "women_open": {
+     "sled_push": 102,
+     "sled_pull": 78,
+     "farmers_each": 16,
+     "sandbag": 10,
+     "wall_ball": 4,
+     "wall_balls": 100
+    },
+    "men_open": {
+     "sled_push": 152,
+     "sled_pull": 103,
+     "farmers_each": 24,
+     "sandbag": 20,
+     "wall_ball": 6,
+     "wall_balls": 100
+    },
+    "men_pro": {
+     "sled_push": 202,
+     "sled_pull": 153,
+     "farmers_each": 32,
+     "sandbag": 30,
+     "wall_ball": 9,
+     "wall_balls": 100
+    }
+   },
+   "sources": [
+    "HYROX S1 S2 S8 S10 S12 S13 S17 S18 S20 S21"
+   ],
+   "typical_minutes": {
+    "open_women": 96,
+    "open_men": 88,
+    "pro": 75
+   }
+  },
+  "Sprint triathlon": {
+   "kind": "tri",
+   "race": {
+    "swim_m": 750,
+    "bike_km": 20,
+    "run_km": 5
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 12,
+    "recreational": 8,
+    "competitive": 6
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "swim": 1,
+     "bike": 1,
+     "run": 1
+    },
+    "4": {
+     "swim": 1,
+     "bike": 1,
+     "run": 1
+    },
+    "5": {
+     "swim": 2,
+     "bike": 1,
+     "run": 2
+    },
+    "6": {
+     "swim": 2,
+     "bike": 2,
+     "run": 2
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "swim": {
+     "target_ratio": 1.0
+    },
+    "bike": {
+     "target_ratio_time": 0.9,
+     "start_new_minutes": 45,
+     "max_minutes": 120
+    },
+    "run": {
+     "target_ratio": 0.75,
+     "start_new_km": 3,
+     "max_minutes": 60
+    }
+   },
+   "phases": {
+    "brick_from": "build"
+   },
+   "taper": {
+    "days": [
+     7,
+     10
+    ],
+    "volume_cut": [
+     0.3,
+     0.5
+    ]
+   },
+   "weekly_hours": {
+    "new": [
+     4,
+     6
+    ],
+    "recreational": [
+     5,
+     7
+    ],
+    "competitive": [
+     7,
+     10
+    ]
+   },
+   "sources": [
+    "TRIATHLON_CYCLING 1 2 6 16 22"
+   ]
+  },
+  "Olympic triathlon": {
+   "kind": "tri",
+   "race": {
+    "swim_m": 1500,
+    "bike_km": 40,
+    "run_km": 10
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 16,
+    "recreational": 12,
+    "competitive": 8
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "swim": 1,
+     "bike": 1,
+     "run": 1
+    },
+    "4": {
+     "swim": 1,
+     "bike": 1,
+     "run": 1
+    },
+    "5": {
+     "swim": 2,
+     "bike": 2,
+     "run": 2
+    },
+    "6": {
+     "swim": 2,
+     "bike": 2,
+     "run": 2
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "swim": {
+     "target_ratio": 1.0
+    },
+    "bike": {
+     "target_ratio_time": 0.9,
+     "start_new_minutes": 60,
+     "max_minutes": 180
+    },
+    "run": {
+     "target_ratio": 0.75,
+     "start_new_km": 3,
+     "max_minutes": 80
+    }
+   },
+   "phases": {
+    "brick_from": "build"
+   },
+   "taper": {
+    "days": [
+     10,
+     14
+    ],
+    "volume_cut": [
+     0.4,
+     0.6
+    ]
+   },
+   "weekly_hours": {
+    "new": [
+     3,
+     7
+    ],
+    "recreational": [
+     5,
+     10
+    ],
+    "competitive": [
+     7,
+     14
+    ]
+   },
+   "sources": [
+    "TRIATHLON_CYCLING 3 4 5 8 17 22 24 25"
+   ]
+  },
+  "Cycling event": {
+   "kind": "bike",
+   "race": {
+    "bike_km": 100
+   },
+   "min_days": 3,
+   "min_build_weeks": {
+    "new": 16,
+    "recreational": 12,
+    "competitive": 8
+   },
+   "weekly_minimums_by_days": {
+    "3": {
+     "bike": 3,
+     "long_ride": 1
+    },
+    "4": {
+     "bike": 3,
+     "long_ride": 1
+    },
+    "5": {
+     "bike": 4,
+     "long_ride": 1
+    },
+    "6": {
+     "bike": 4,
+     "long_ride": 1,
+     "strength": 1
+    }
+   },
+   "quality_per_week": {
+    "new": [
+     0,
+     1
+    ],
+    "recreational": [
+     1,
+     2
+    ],
+    "competitive": [
+     2,
+     3
+    ]
+   },
+   "long": {
+    "bike": {
+     "target_ratio_time": 0.75,
+     "start_new_minutes": 60,
+     "max_minutes": 300
+    }
+   },
+   "taper": {
+    "days": [
+     7,
+     14
+    ],
+    "volume_cut": [
+     0.3,
+     0.5
+    ]
+   },
+   "weekly_hours": {
+    "new": [
+     5,
+     8
+    ],
+    "recreational": [
+     8,
+     10
+    ],
+    "competitive": [
+     10,
+     12
+    ]
+   },
+   "sources": [
+    "TRIATHLON_CYCLING 10 11 12 13 14 15"
+   ]
+  }
+ },
+ "rules_never_broken": [
+  {
+   "id": "APP-DEMAND-HARD-SPACING",
+   "text": "Never two hard days back to back; a recovery week every 3rd or 4th week.",
+   "sources": [
+    "RUNNING H4 D1",
+    "TRIATHLON_CYCLING 8a 1"
+   ]
+  },
+  {
+   "id": "APP-DEMAND-REST-DAY",
+   "text": "At least one full rest day a week.",
+   "sources": [
+    "TRIATHLON_CYCLING: every plan found",
+    "RUNNING N1"
+   ]
+  },
+  {
+   "id": "APP-DEMAND-SINGLE-JUMP",
+   "text": "No single session more than 10% longer than the longest of the same sport in the last 30 days (the evidenced rule; weekly % change did not predict injury).",
+   "sources": [
+    "TRIATHLON_CYCLING 21 (BJSM 2025)",
+    "RUNNING E1 BU1"
+   ]
+  },
+  {
+   "id": "APP-DEMAND-TAPER",
+   "text": "The taper cuts volume, never intensity or frequency.",
+   "sources": [
+    "RUNNING B1",
+    "TRIATHLON_CYCLING 22"
+   ]
+  },
+  {
+   "id": "APP-DEMAND-NOTHING-NEW",
+   "text": "Nothing new on race day; never open water alone.",
+   "sources": [
+    "TRIATHLON_CYCLING 1 29"
+   ]
+  }
+ ],
+ "nutrition": {
+  "status": "needs_review",
+  "principles": [
+   "Never calories or body-weight targets.",
+   "Fuel for the work required: the day's carbohydrate band follows the day's load.",
+   "Nothing new on race day; rehearse race fuel in the last 4–6 long sessions.",
+   "Medical conditions (diabetes, eating disorders, pregnancy) are referred, not coached."
+  ],
+  "session": {
+   "easy": {
+    "max_minutes": 60,
+    "before": "A normal meal 1–4 h before, or nothing if early; water.",
+    "during": "Nothing needed; water if it is hot.",
+    "after": "Your next normal meal with a palm-sized portion of protein (about 0.25–0.3 g/kg).",
+    "sources": [
+     "NUTRITION Jeukendrup 2014",
+     "Sawka 2007",
+     "ISSN 2017"
+    ],
+    "before_de": "Eine normale Mahlzeit 1–4 h vorher, oder nichts, wenn es früh ist; Wasser.",
+    "during_de": "Nichts nötig; Wasser, wenn es heiß ist.",
+    "after_de": "Deine nächste normale Mahlzeit mit einer handtellergroßen Portion Eiweiß (etwa 0,25–0,3 g/kg)."
+   },
+   "long": {
+    "min_minutes": 60,
+    "max_minutes": 150,
+    "before": "Carbohydrate 1–4 h before (1–4 g/kg): porridge, toast, rice. 5–7 mL/kg of fluid in the 4 h before.",
+    "during": "After the first hour, 30–60 g of carbohydrate an hour: a banana, a gel or a sports drink. Drink to thirst; add sodium (0.5–0.7 g/L) when it is hot or over an hour.",
+    "after": "Carbohydrate and protein (0.25–0.3 g/kg) within about 2 h; 1.25–1.5 L of fluid per kg lost.",
+    "sources": [
+     "NUTRITION Burke 2011",
+     "Thomas 2016",
+     "Jeukendrup 2014",
+     "ACSM 2007"
+    ],
+    "before_de": "Kohlenhydrate 1–4 h vorher (1–4 g/kg): Haferbrei, Toast, Reis. 5–7 mL/kg Flüssigkeit in den 4 h davor.",
+    "during_de": "Nach der ersten Stunde 30–60 g Kohlenhydrate pro Stunde: eine Banane, ein Gel oder ein Sportgetränk. Nach Durst trinken; Natrium (0,5–0,7 g/L) dazu, wenn es heiß ist oder länger als eine Stunde dauert.",
+    "after_de": "Kohlenhydrate und Eiweiß (0,25–0,3 g/kg) innerhalb von etwa 2 h; 1,25–1,5 L Flüssigkeit pro kg Gewichtsverlust."
+   },
+   "very_long": {
+    "min_minutes": 150,
+    "before": "As a long session; this is where you rehearse race-day fuel.",
+    "during": "60–90 g of carbohydrate an hour from a glucose–fructose mix, starting early; drink to thirst, never gain weight during the session.",
+    "after": "Carbohydrate and protein (0.3–0.4 g/kg) within about 2 h; rehydrate 1.25–1.5 L per kg lost.",
+    "sources": [
+     "NUTRITION Jeukendrup 2014",
+     "Betts & Williams 2010",
+     "Hew-Butler 2015"
+    ],
+    "before_de": "Wie bei einer langen Einheit; hier probst du die Verpflegung für den Wettkampftag.",
+    "during_de": "60–90 g Kohlenhydrate pro Stunde aus einer Glukose-Fruktose-Mischung, früh beginnen; nach Durst trinken, während der Einheit nie an Gewicht zunehmen.",
+    "after_de": "Kohlenhydrate und Eiweiß (0,3–0,4 g/kg) innerhalb von etwa 2 h; 1,25–1,5 L pro kg Gewichtsverlust nachtrinken."
+   },
+   "quality": {
+    "before": "Carbohydrate 1–4 h before (1–4 g/kg); never do this session fasted or low-carb.",
+    "during": "Water; a carbohydrate mouth rinse helps from 45 min.",
+    "after": "Carbohydrate and protein (0.3 g/kg) within about 2 h.",
+    "sources": [
+     "NUTRITION Burke 2018",
+     "Impey 2018",
+     "Jeukendrup 2014"
+    ],
+    "before_de": "Kohlenhydrate 1–4 h vorher (1–4 g/kg); diese Einheit nie nüchtern oder kohlenhydratarm.",
+    "during_de": "Wasser; ab 45 min hilft eine Kohlenhydrat-Mundspülung.",
+    "after_de": "Kohlenhydrate und Eiweiß (0,3 g/kg) innerhalb von etwa 2 h."
+   },
+   "brick": {
+    "before": "As a long session.",
+    "during": "Fuel on the bike (30–60 g/h); sip on the run.",
+    "after": "As a long session.",
+    "sources": [
+     "NUTRITION Jeukendrup 2014"
+    ],
+    "before_de": "Wie bei einer langen Einheit.",
+    "during_de": "Auf dem Rad verpflegen (30–60 g/h); beim Laufen in kleinen Schlucken trinken.",
+    "after_de": "Wie bei einer langen Einheit."
+   },
+   "strength": {
+    "before": "A normal meal; no special carbohydrate load.",
+    "during": "Water.",
+    "after": "Protein 0.25–0.4 g/kg (20–40 g); daily total matters more than timing.",
+    "sources": [
+     "NUTRITION ISSN 2017",
+     "Morton 2018"
+    ],
+    "before_de": "Eine normale Mahlzeit; keine besondere Kohlenhydratzufuhr.",
+    "during_de": "Wasser.",
+    "after_de": "Eiweiß 0,25–0,4 g/kg (20–40 g); die Tagesmenge zählt mehr als der Zeitpunkt."
+   },
+   "rest": {
+    "before": "",
+    "during": "",
+    "after": "A lower-carbohydrate day; protein unchanged, spread over 3–4 meals.",
+    "sources": [
+     "NUTRITION Thomas 2016"
+    ],
+    "before_de": "",
+    "during_de": "",
+    "after_de": "Ein Tag mit weniger Kohlenhydraten; Eiweiß unverändert, auf 3–4 Mahlzeiten verteilt."
+   }
+  },
+  "daily_fuel_level": {
+   "rest": {
+    "carb_g_per_kg": [
+     3,
+     5
+    ],
+    "label": "light"
+   },
+   "easy": {
+    "carb_g_per_kg": [
+     5,
+     7
+    ],
+    "label": "moderate"
+   },
+   "key": {
+    "carb_g_per_kg": [
+     6,
+     10
+    ],
+    "label": "high"
+   },
+   "long": {
+    "carb_g_per_kg": [
+     8,
+     12
+    ],
+    "label": "very high"
+   },
+   "protein_g_per_kg_day": {
+    "adult": [
+     1.4,
+     2.0
+    ],
+    "masters": [
+     1.6,
+     1.9
+    ],
+    "youth": [
+     1.35,
+     1.6
+    ]
+   },
+   "fat_min_energy_share": 0.2,
+   "sources": [
+    "NUTRITION Thomas 2016",
+    "Burke 2011",
+    "ISSN 2017",
+    "Moore 2021",
+    "Desbrow 2014"
+   ]
+  },
+  "race": {
+   "carb_load": {
+    "min_race_minutes": 90,
+    "g_per_kg_day": [
+     10,
+     12
+    ],
+    "days": [
+     2,
+     2
+    ],
+    "shorter_events": "7–12 g/kg in the 24 h before"
+   },
+   "pre_race_meal": "1–4 g/kg carbohydrate 1–4 h before, low-fibre, familiar.",
+   "during_by_race_minutes": [
+    {
+     "max_minutes": 45,
+     "rule": "No carbohydrate needed; water.",
+     "rule_de": "Keine Kohlenhydrate nötig; Wasser."
+    },
+    {
+     "max_minutes": 150,
+     "rule": "30–60 g/h after 45–60 min, practised in training.",
+     "rule_de": "30–60 g/h nach 45–60 min, im Training geübt."
+    },
+    {
+     "max_minutes": 9999,
+     "rule": "60–90 g/h from a glucose–fructose mix, starting early.",
+     "rule_de": "60–90 g/h aus einer Glukose-Fruktose-Mischung, früh beginnen."
+    }
+   ],
+   "hydration": "Drink to thirst; keep weight loss under 2%; never gain weight during the race.",
+   "caffeine": {
+    "mg_per_kg": [
+     3,
+     6
+    ],
+    "minutes_before": 60,
+    "adults_only": true
+   },
+   "gut_training_long_sessions": [
+    4,
+    6
+   ],
+   "sources": [
+    "NUTRITION Burke 2011",
+    "Bussau 2002",
+    "Jeukendrup 2014",
+    "Hew-Butler 2015",
+    "ISSN 2021"
+   ],
+   "pre_race_meal_de": "1–4 g/kg Kohlenhydrate 1–4 h vorher, ballaststoffarm, vertraut.",
+   "hydration_de": "Nach Durst trinken; Gewichtsverlust unter 2 % halten; während des Rennens nie an Gewicht zunehmen."
+  },
+  "energy_availability_flags": [
+   "missed or irregular periods",
+   "recurrent illness",
+   "bone stress injury",
+   "persistent fatigue or unexplained decline",
+   "weight or leanness talk, skipping post-session fuel, fasting on hard days"
+  ],
+  "energy_availability_action": "Refer to a sports physician or dietitian; pause intensification; never show calories or weight targets.",
+  "special": {
+   "female": "Iron: test before supplementing; iron-rich food with vitamin C. No phase-based fuelling rules; track and personalise.",
+   "vegetarian_vegan": "Protein in the upper band from varied sources; plan B12, iron, zinc, calcium, vitamin D, omega-3.",
+   "masters": "Protein 0.4–0.5 g/kg per meal.",
+   "youth": "Food first; no supplements, no caffeine, no weight talk.",
+   "ramadan": "Key sessions after iftar or before suhoor; no fasted quality sessions.",
+   "diabetes": "Fuel decisions belong to the diabetes team.",
+   "heat": "1–2 weeks to acclimatise; 6 mL/kg fluid every 2–3 h before; sodium 0.5–0.7 g/L."
+  },
+  "never": [
+   "calorie or weight targets",
+   "supplement or caffeine advice to under-18s",
+   "train-low with REDs flags, illness or in race week",
+   "sodium pills as a hyponatraemia cure",
+   "anything new on race day"
+  ],
+  "special_de": {
+   "female": "Eisen: vor einer Einnahme testen lassen; eisenreiche Lebensmittel mit Vitamin C. Keine zyklusphasenbasierten Ernährungsregeln; beobachten und anpassen.",
+   "vegetarian_vegan": "Eiweiß im oberen Bereich aus verschiedenen Quellen; an B12, Eisen, Zink, Kalzium, Vitamin D und Omega-3 denken.",
+   "masters": "Eiweiß 0,4–0,5 g/kg pro Mahlzeit.",
+   "youth": "Lebensmittel zuerst; keine Nahrungsergänzungsmittel, kein Koffein, kein Gerede über Gewicht.",
+   "ramadan": "Schlüsseleinheiten nach dem Iftar oder vor dem Suhur; keine Qualitätseinheiten nüchtern.",
+   "diabetes": "Entscheidungen zur Verpflegung trifft dein Diabetes-Team.",
+   "heat": "1–2 Wochen zur Hitzeanpassung; alle 2–3 h vorher 6 mL/kg Flüssigkeit; Natrium 0,5–0,7 g/L."
+  }
+ },
+ "recovery": {
+  "status": "needs_review",
+  "structure": {
+   "hard_sessions_per_week_max": 3,
+   "easy_share_min": 0.8,
+   "consecutive_hard_days_max": 2,
+   "consecutive_rest_days_max": 2,
+   "rest_days_min": {
+    "adult": 1,
+    "masters": 2,
+    "youth": 2
+   },
+   "down_week_every": [
+    3,
+    4
+   ],
+   "down_week_cut": [
+    0.2,
+    0.3
+   ],
+   "taper": {
+    "days": [
+     8,
+     14
+    ],
+    "volume_cut": [
+     0.41,
+     0.6
+    ],
+    "keep": "intensity and frequency"
+   },
+   "after_hard": "Rest or easy aerobic only; no quality the day after a long or hard session.",
+   "sources": [
+    "RECOVERY_STRENGTH Seiler 2010",
+    "Javaloyes 2019",
+    "Nielsen 2014",
+    "Bosquet 2007"
+   ]
+  },
+  "post_race_easy_days": {
+   "5K": [
+    2,
+    4
+   ],
+   "10K": [
+    4,
+    7
+   ],
+   "Half marathon": [
+    7,
+    10
+   ],
+   "HYROX": [
+    7,
+    10
+   ],
+   "Sprint triathlon": [
+    4,
+    7
+   ],
+   "Olympic triathlon": [
+    7,
+    10
+   ],
+   "Cycling event": [
+    4,
+    7
+   ],
+   "Marathon": [
+    7,
+    10
+   ],
+   "marathon_full_training_weeks": 4,
+   "sources": [
+    "RECOVERY_STRENGTH Pfitzinger rule (R)",
+    "Warhol 1985",
+    "Nieman 1990"
+   ]
+  },
+  "sleep": {
+   "hours": {
+    "adult": [
+     7,
+     9
+    ],
+    "youth": [
+     8,
+     10
+    ]
+   },
+   "individualised": true,
+   "before_key_day": "Protect a full night before key and long sessions.",
+   "may_claim": "Athletes who regularly sleep under 7–8 h get injured and ill more often (observational).",
+   "may_not_claim": "That sleep prevents injury causally or that a number of hours cures fatigue.",
+   "sources": [
+    "RECOVERY_STRENGTH Walsh 2021",
+    "Milewski 2014",
+    "Prather 2015"
+   ]
+  },
+  "wearable_decisions": {
+   "method": "7-day rolling mean of log rMSSD (Apple Health gives SDNN: use sleep-period averages, wider bands) against a 4-week baseline; band = mean ± 0.5 SD; single readings never decide.",
+   "rules": [
+    {
+     "when": "7-day HRV below band OR 7-day resting HR > baseline + 5 bpm",
+     "action": "downgrade today's quality to easy; re-check tomorrow"
+    },
+    {
+     "when": "both below band ≥ 2 days OR wellness poor ≥ 3 days",
+     "action": "insert a rest day; shift quality ≥ 48 h; max 2 rest days in a row"
+    },
+    {
+     "when": "single night < 6 h or single low HRV, rolling means normal",
+     "action": "no change; ask how they feel"
+    },
+    {
+     "when": "sleep 7-day mean < 6.5 h OR 3 nights < 6 h",
+     "action": "downgrade the next hard day; sleep advice"
+    },
+    {
+     "when": "HRV above band + fatigue or performance complaint",
+     "action": "possible overreaching: easy week, watch list"
+    },
+    {
+     "when": "illness below the neck (fever, chest, GI)",
+     "action": "stop; resume easy after 24 h symptom-free"
+    },
+    {
+     "when": "chest pain, fainting, palpitations",
+     "action": "stop; medical care now"
+    }
+   ],
+   "thresholds_status": "our implementation choices, needs_review",
+   "sources": [
+    "RECOVERY_STRENGTH Plews 2013",
+    "Buchheit 2014",
+    "Kiviniemi 2007",
+    "Vesterinen 2016",
+    "Javaloyes 2019",
+    "Düking 2021",
+    "Le Meur 2013"
+   ]
+  },
+  "capacity_factors": [
+   "logged menstrual symptoms or heavy flow (individual, never phase-based)",
+   "short sleep",
+   "age (masters, youth)",
+   "life load: night shifts, small children, physical work",
+   "recent illness",
+   "injury or return to sport",
+   "postpartum, pregnancy, perimenopause",
+   "medication that blunts heart rate (beta blockers: HR rules invalid)",
+   "next-morning resting HR and HRV against the athlete's own band",
+   "how the last session felt vs how it was planned"
+  ],
+  "overtraining_watch": [
+   "pace at a given heart rate worse for ≥ 2 weeks",
+   "RPE up for the same sessions",
+   "sleep or mood low ≥ 1 week",
+   "resting HR trending up",
+   "≥ 2 infections in 8 weeks",
+   "missed periods"
+  ],
+  "referral": "performance drop + fatigue persisting > 2 weeks after ≥ 2 weeks of reduced load → see a doctor, plan frozen; red-flag symptoms → immediately",
+  "never": [
+   "more than 2 consecutive hard days",
+   "no easy or rest day after a long or hard one",
+   "> 30% volume rise over 2 weeks",
+   "skipping the taper",
+   "a plan change from one wearable reading",
+   "hard-coded phase-based menstrual periodisation"
+  ]
+ },
+ "strength": {
+  "status": "needs_review",
+  "sessions_per_week": {
+   "new": [
+    1,
+    2
+   ],
+   "recreational": [
+    2,
+    2
+   ],
+   "competitive": [
+    2,
+    3
+   ],
+   "masters_min": 2,
+   "youth": [
+    2,
+    3
+   ]
+  },
+  "minutes": [
+   20,
+   45
+  ],
+  "placement": "On or near hard days, so easy days stay easy; not the day before the long session; strength before endurance in the same session.",
+  "effect": "Strength training cuts injuries to under a third and overuse injuries by about half; stretching does not (Lauersen 2014).",
+  "prehab_by_event": {
+   "run": "foot and calf, hip",
+   "bike": "core, back, neck",
+   "tri": "shoulder (swim), foot and calf (run), core",
+   "hyrox": "knee, back, shoulder (assumption, no data)"
+  },
+  "warm_up": "5–10 min dynamic before every quality session; static stretching optional, never promised as injury prevention.",
+  "sources": [
+   "RECOVERY_STRENGTH Lauersen 2014",
+   "Lauersen 2018",
+   "Beck 2017",
+   "Lloyd 2014",
+   "Schumann 2022",
+   "Taddei 2020",
+   "Behm 2016"
+  ]
+ },
+ "capacity_mapping": {
+  "status": "first pass, 4 Nov 2026; checked by EventDemandSelfTest against the question bank",
+  "rows": [
+   {
+    "demand": "nutrition.daily_fuel_level (g/kg)",
+    "capacity_key": "body.weight_kg",
+    "stage": "profile"
+   },
+   {
+    "demand": "nutrition.special.vegetarian_vegan",
+    "capacity_key": "food.diet_pattern",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "nutrition.session.* allergens",
+    "capacity_key": "food.allergies",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "nutrition.special.ramadan",
+    "capacity_key": "fuel.fasting",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "nutrition.special.female iron, recovery.capacity_factors cycle",
+    "capacity_key": "profile.sex",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "recovery.capacity_factors cycle",
+    "capacity_key": "cycle.status",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "recovery.capacity_factors cycle symptoms",
+    "capacity_key": "cycle.symptoms_impact",
+    "stage": "profile"
+   },
+   {
+    "demand": "recovery.capacity_factors heavy flow, nutrition.special.female iron",
+    "capacity_key": "cycle.heavy_bleeding",
+    "stage": "profile"
+   },
+   {
+    "demand": "recovery.sleep",
+    "capacity_key": "body.sleep_habit_h",
+    "stage": "profile"
+   },
+   {
+    "demand": "recovery.sleep",
+    "capacity_key": "sleep.quality",
+    "stage": "profile"
+   },
+   {
+    "demand": "recovery.capacity_factors life load",
+    "capacity_key": "life.occupation_pattern",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "recovery.capacity_factors life load",
+    "capacity_key": "life.caring_responsibilities",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "recovery.capacity_factors injury",
+    "capacity_key": "history.injury_12m",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "recovery.capacity_factors medication",
+    "capacity_key": "health.medications_detail",
+    "stage": "profile"
+   },
+   {
+    "demand": "strength.sessions_per_week",
+    "capacity_key": "strength.current_frequency",
+    "stage": "profile"
+   },
+   {
+    "demand": "event.min_build_weeks, long.start",
+    "capacity_key": "history.level",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "long.run start",
+    "capacity_key": "profile.longest_run_km",
+    "stage": "onboarding",
+    "fixed_screen": "fitness (AthleteProfile.longestRunKm)"
+   },
+   {
+    "demand": "long.bike start",
+    "capacity_key": "bike.comfortable_ride_km",
+    "stage": "onboarding"
+   },
+   {
+    "demand": "long.swim start",
+    "capacity_key": "swim.longest_continuous_m",
+    "stage": "onboarding"
+   }
+  ]
+ }
+}

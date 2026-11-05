@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "date": "2026-11-04",
+  "status": "needs_review",
+  "note": "Match rules from a plan session class to falkemedia recipe properties (Track B, docs/PLAN.md knowledge-base evolution). Read by app/Coach/Plan/PlanRecipes.swift behind plan.event_demand; tags exported by `personasim --recipe-tags` to data-layer/recipes/recipe_session_tags.json. Per-serving grams are only used when the recipe's numbers are reliable (base = serving, no kcal/macro mismatch, RecipeNormaliser); recipes without reliable numbers never match a gram rule. Gram thresholds reuse the existing product rules APP-FUEL-CARB-LEVEL (40/70 g), APP-FUEL-PROTEIN-LEVEL (20 g), APP-FUEL-FAT-LEVEL (25 g), APP-FUEL-TRAVEL (30 min): unsourced product choices, open item N-22. Calories are never a criterion and never shown (FUEL-0022). Hard diet filters (vegan, vegetarian, pescatarian, halal, allergies, dislikes, youth weight framing) come from FuelPlanner.violations and are never relaxed to fill slots.",
+  "exclude_meal_types": ["dessert_only", "bread", "drink"],
+  "exclude_weight_framing": true,
+  "known_gaps": [],
+  "min_choices_per_class": 3,
+  "picks_per_session": 3,
+  "classes": {
+    "easy": {
+      "slots": [
+        {"slot": "after", "meal_types": ["main"], "protein_min_g": 20,
+         "guidance": "nutrition.session.easy.after",
+         "why": "Next normal meal with 0.25–0.3 g/kg protein (20–40 g); 20 g is the low end of the per-meal range.",
+         "sources": ["NUTRITION ISSN 2017", "FUEL-0012", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "long": {
+      "slots": [
+        {"slot": "before", "meal_types": ["main", "breakfast"], "carb_min_g": 70, "fat_max_g": 25, "fibre_max": "medium",
+         "guidance": "nutrition.session.long.before",
+         "why": "1–4 g/kg carbohydrate 1–4 h before; 70 g is about 1 g/kg for a 70 kg athlete. Fat and fibre kept moderate before exercise.",
+         "sources": ["NUTRITION Burke 2011", "NUTRITION Thomas 2016", "FUEL-0002", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE"]},
+        {"slot": "after", "meal_types": ["main"], "carb_min_g": 40, "protein_min_g": 20,
+         "guidance": "nutrition.session.long.after",
+         "why": "Carbohydrate and protein (0.25–0.3 g/kg) within about 2 h.",
+         "sources": ["NUTRITION Burke 2011", "NUTRITION ISSN 2017", "FUEL-0009", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "very_long": {
+      "slots": [
+        {"slot": "before", "meal_types": ["main", "breakfast"], "carb_min_g": 70, "fat_max_g": 25, "fibre_max": "medium",
+         "guidance": "nutrition.session.very_long.before",
+         "why": "As a long session (1–4 g/kg carbohydrate 1–4 h before); the race-day rehearsal.",
+         "sources": ["NUTRITION Burke 2011", "NUTRITION Thomas 2016", "FUEL-0002", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE"]},
+        {"slot": "after", "meal_types": ["main"], "carb_min_g": 40, "protein_min_g": 20,
+         "guidance": "nutrition.session.very_long.after",
+         "why": "Carbohydrate and protein (0.3–0.4 g/kg) within about 2 h.",
+         "sources": ["NUTRITION Betts & Williams 2010", "NUTRITION ISSN 2017", "FUEL-0009", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "quality": {
+      "slots": [
+        {"slot": "before", "meal_types": ["main", "breakfast"], "carb_min_g": 70, "fat_max_g": 25, "fibre_max": "medium",
+         "guidance": "nutrition.session.quality.before",
+         "why": "1–4 g/kg carbohydrate 1–4 h before; never fasted or low-carb.",
+         "sources": ["NUTRITION Burke 2018", "NUTRITION Impey 2018", "NUTRITION Thomas 2016", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE"]},
+        {"slot": "after", "meal_types": ["main"], "carb_min_g": 40, "protein_min_g": 20,
+         "guidance": "nutrition.session.quality.after",
+         "why": "Carbohydrate and protein (0.3 g/kg) within about 2 h.",
+         "sources": ["NUTRITION Jeukendrup 2014", "NUTRITION ISSN 2017", "FUEL-0009", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "brick": {
+      "slots": [
+        {"slot": "before", "meal_types": ["main", "breakfast"], "carb_min_g": 70, "fat_max_g": 25, "fibre_max": "medium",
+         "guidance": "nutrition.session.brick.before",
+         "why": "As a long session.",
+         "sources": ["NUTRITION Jeukendrup 2014", "NUTRITION Thomas 2016", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE"]},
+        {"slot": "after", "meal_types": ["main"], "carb_min_g": 40, "protein_min_g": 20,
+         "guidance": "nutrition.session.brick.after",
+         "why": "As a long session: carbohydrate and protein within about 2 h.",
+         "sources": ["NUTRITION Jeukendrup 2014", "NUTRITION ISSN 2017", "FUEL-0009", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "strength": {
+      "slots": [
+        {"slot": "after", "meal_types": ["main"], "protein_min_g": 20,
+         "guidance": "nutrition.session.strength.after",
+         "why": "Protein 0.25–0.4 g/kg (20–40 g); daily total matters more than timing. No special carbohydrate load before.",
+         "sources": ["NUTRITION ISSN 2017", "NUTRITION Morton 2018", "FUEL-0012", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "rest": {
+      "slots": [
+        {"slot": "day", "meal_types": ["main"], "protein_min_g": 20, "carb_max_g": 69,
+         "guidance": "nutrition.session.rest.after",
+         "why": "A lower-carbohydrate day (3–5 g/kg) with protein unchanged over 3–4 meals: not a high-carbohydrate plate, 20 g protein per meal. Never low-carb or diet framing (FUEL-0027).",
+         "sources": ["NUTRITION Thomas 2016", "FUEL-0012", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    },
+    "carb_load": {
+      "slots": [
+        {"slot": "day", "meal_types": ["main"], "carb_min_g": 70, "fat_max_g": 25, "fibre_max": "medium",
+         "guidance": "nutrition.race.carb_load",
+         "why": "10–12 g/kg/day for 36–48 h before races of 90 min or more, familiar foods, less fibre: high-carbohydrate, not high-fat plates.",
+         "sources": ["NUTRITION Burke 2011", "NUTRITION Bussau 2002", "FUEL-0007", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE"]}
+      ]
+    },
+    "race_morning": {
+      "slots": [
+        {"slot": "before", "meal_types": ["breakfast"], "carb_min_g": 40, "fat_max_g": 25, "fibre_max": "low", "active_max_min": 30,
+         "guidance": "nutrition.race.pre_race_meal",
+         "why": "1–4 g/kg carbohydrate 1–4 h before, low-fibre, familiar. 40 g is the medium carb level (a breakfast is topped up with bread or fruit); 30 min is the travel-day product limit.",
+         "sources": ["NUTRITION Thomas 2016", "FUEL-0008", "APP-FUEL-CARB-LEVEL", "APP-FUEL-FAT-LEVEL", "APP-FUEL-FIBRE", "APP-FUEL-TRAVEL"]}
+      ]
+    },
+    "recovery_meal": {
+      "slots": [
+        {"slot": "after", "meal_types": ["main"], "carb_min_g": 40, "protein_min_g": 20,
+         "guidance": "race session after line (\"Eat and drink within the first hours\")",
+         "why": "After the race: carbohydrate and protein together.",
+         "sources": ["NUTRITION Burke 2011", "NUTRITION ISSN 2017", "FUEL-0009", "APP-FUEL-POSTRACE", "APP-FUEL-CARB-LEVEL", "APP-FUEL-PROTEIN-LEVEL"]}
+      ]
+    }
+  },
+  "session_class_to_classes": {
+    "race": ["race_morning", "recovery_meal"],
+    "race_week_long_race": ["carb_load"]
+  }
+}

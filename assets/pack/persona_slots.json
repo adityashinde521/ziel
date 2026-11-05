@@ -1,0 +1,5516 @@
+[
+ {
+  "key": "bike.longest_recent_km",
+  "category": "discipline",
+  "label_en": "Longest recent ride",
+  "label_de": "Längste Ausfahrt zuletzt",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km",
+  "rule_ids": [
+   "ENDUR-0001",
+   "ENDUR-0018"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "cycle.missed_3_months",
+  "category": "health",
+  "label_en": "Three months or more without a period",
+  "label_de": "Drei Monate oder länger ohne Periode",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    },
+    {
+     "key": "cycle.status",
+     "op": "in",
+     "value": [
+      "irregular",
+      "none_unknown"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 30,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0026",
+   "FUEL-0033"
+  ],
+  "used_by": [
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "cycle.status",
+  "category": "health",
+  "label_en": "Menstrual cycle status",
+  "label_de": "Zyklusstatus",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0026"
+  ],
+  "used_by": [
+   "readiness.baseline",
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "diabetes.hypo_awareness",
+  "category": "population",
+  "label_en": "Notice low blood sugar coming",
+  "label_de": "Merkst du eine Unterzuckerung kommen",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Diabetes"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041",
+   "SAFE-0042"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "diabetes.insulin",
+  "category": "population",
+  "label_en": "Use insulin",
+  "label_de": "Insulin im Einsatz",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Diabetes"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041",
+   "FUEL-0001"
+  ],
+  "used_by": [
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "equipment.pool_access",
+  "category": "equipment",
+  "label_en": "Pool access",
+  "label_de": "Zugang zu einem Schwimmbad",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0019"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "goal.custom_event_description",
+  "category": "goal",
+  "label_en": "What your event is",
+  "label_de": "Was dein Event ist",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Something else"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0032"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "goal.distance_km",
+  "category": "goal",
+  "label_en": "Event distance",
+  "label_de": "Wettkampfdistanz",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Cycling event",
+    "Something else"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km",
+  "rule_ids": [
+   "ENDUR-0009",
+   "ENDUR-0032"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "goal.event_date",
+  "category": "goal",
+  "label_en": "Event date (or no date yet)",
+  "label_de": "Wettkampfdatum (oder noch keins)",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "date",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0009",
+   "ENDUR-0032",
+   "ENDUR-0033"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "health.medical_clearance",
+  "category": "health",
+  "label_en": "Doctor's clearance to train",
+  "label_de": "Ärztliche Freigabe fürs Training",
+  "criticality": "blocking",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.health_flag",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041",
+   "SAFE-0042",
+   "SAFE-0043",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "health.screen_condition",
+  "category": "health",
+  "label_en": "Diagnosed heart, lung, kidney or metabolic condition",
+  "label_de": "Diagnostizierte Herz-, Lungen-, Nieren- oder Stoffwechselerkrankung",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0039",
+   "SAFE-0041",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "health.screen_medication",
+  "category": "health",
+  "label_en": "Blood pressure or heart medication",
+  "label_de": "Blutdruck- oder Herzmedikamente",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0039",
+   "SAFE-0041",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate",
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "health.screen_symptoms",
+  "category": "health",
+  "label_en": "Chest pain, fainting or unusual breathlessness recently",
+  "label_de": "Zuletzt Brustschmerz, Ohnmacht oder ungewöhnliche Atemnot",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0039",
+   "SAFE-0042",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "history.longest_session_min",
+  "category": "history",
+  "label_en": "Longest recent session",
+  "label_de": "Längste Einheit zuletzt",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Something else"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "min",
+  "rule_ids": [
+   "ENDUR-0001",
+   "ENDUR-0007"
+  ],
+  "used_by": [
+   "plan.long_day",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "injury.current_area",
+  "category": "health",
+  "label_en": "Where the ongoing injury is",
+  "label_de": "Wo die anhaltende Verletzung sitzt",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "An injury that still bothers me"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0022",
+   "SAFE-0049",
+   "ENDUR-0048"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives",
+   "plan.strength_dose",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postpartum.cleared_pelvic_floor",
+  "category": "population",
+  "label_en": "Pelvic-floor check done and cleared",
+  "label_de": "Beckenboden-Check gemacht und freigegeben",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Pregnant or had a baby in the last year"
+     ]
+    },
+    {
+     "key": "postpartum.currently_pregnant",
+     "op": "neq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 30,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0019"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "postpartum.currently_pregnant",
+  "category": "population",
+  "label_en": "Currently pregnant",
+  "label_de": "Aktuell schwanger",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Pregnant or had a baby in the last year"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 30,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0018",
+   "FUEL-0041",
+   "FUEL-0021"
+  ],
+  "used_by": [
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "postpartum.months_since_birth",
+  "category": "population",
+  "label_en": "Months since the birth",
+  "label_de": "Monate seit der Geburt",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Pregnant or had a baby in the last year"
+     ]
+    },
+    {
+     "key": "postpartum.currently_pregnant",
+     "op": "neq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 30,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "number",
+  "unit": "months",
+  "rule_ids": [
+   "SAFE-0019",
+   "FUEL-0041"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "profile.age_band",
+  "category": "identity",
+  "label_en": "Age band",
+  "label_de": "Altersgruppe",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "derived",
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0044",
+   "ENDUR-0043",
+   "ENDUR-0044",
+   "FUEL-0040"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.recovery_spacing",
+   "plan.weekly_volume",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "profile.event",
+  "category": "goal",
+  "label_en": "Goal event",
+  "label_de": "Zielwettkampf",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0032",
+   "ENDUR-0033",
+   "ENDUR-0009"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "profile.needs",
+  "category": "population",
+  "label_en": "Things your coach should plan around",
+  "label_de": "Dinge, die dein Coach einplanen soll",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0011",
+   "SAFE-0019",
+   "SAFE-0044",
+   "FUEL-0041",
+   "FUEL-0042"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "profile.sex",
+  "category": "identity",
+  "label_en": "Sex for physiology (cycle, iron, heart-rate baselines)",
+  "label_de": "Geschlecht für Physiologie (Zyklus, Eisen, Herzfrequenz)",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0033",
+   "FUEL-0026"
+  ],
+  "used_by": [
+   "readiness.baseline",
+   "fuel.targets",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "profile.training_now",
+  "category": "history",
+  "label_en": "How much you train right now",
+  "label_de": "Wie viel du gerade trainierst",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0028",
+   "ENDUR-0037",
+   "SAFE-0039",
+   "SAFE-0040"
+  ],
+  "used_by": [
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "prosthesis.level",
+  "category": "population",
+  "label_en": "Prosthesis or limb difference",
+  "label_de": "Prothese oder Gliedmaßenunterschied",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Prosthesis or limb difference"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0042"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "run.longest_recent_km",
+  "category": "discipline",
+  "label_en": "Longest recent run",
+  "label_de": "Längster Lauf zuletzt",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Marathon",
+    "Half marathon",
+    "10K",
+    "5K",
+    "HYROX",
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km",
+  "rule_ids": [
+   "ENDUR-0001",
+   "ENDUR-0028"
+  ],
+  "used_by": [
+   "plan.long_day",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "schedule.days",
+  "category": "schedule",
+  "label_en": "Days you can train",
+  "label_de": "Tage, an denen du trainieren kannst",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0022",
+   "ENDUR-0023",
+   "ENDUR-0025"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.long_day",
+   "plan.recovery_spacing"
+  ]
+ },
+ {
+  "key": "swim.longest_continuous_m",
+  "category": "discipline",
+  "label_en": "Longest continuous swim",
+  "label_de": "Längste Strecke am Stück geschwommen",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "m",
+  "rule_ids": [
+   "ENDUR-0019"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "wheelchair.chair_type",
+  "category": "population",
+  "label_en": "Chair you train in",
+  "label_de": "Stuhl, in dem du trainierst",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Wheelchair user"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0042"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "wheelchair.sci_level_t6_or_above",
+  "category": "population",
+  "label_en": "Spinal cord injury at T6 or above",
+  "label_de": "Rückenmarksverletzung auf Höhe T6 oder darüber",
+  "criticality": "blocking",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Wheelchair user"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0011",
+   "SAFE-0012",
+   "SAFE-0013",
+   "FUEL-0042"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "athlete.ambition",
+  "category": "goal",
+  "label_en": "Ambition in the sport",
+  "label_de": "Anspruch im Sport",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0012",
+   "ENDUR-0013"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap",
+   "plan.double_days",
+   "plan.strength_dose",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "bike.comfortable_ride_km",
+  "category": "discipline",
+  "label_en": "Ride you can do comfortably",
+  "label_de": "Ausfahrt, die du locker schaffst",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km",
+  "rule_ids": [
+   "ENDUR-0018",
+   "ENDUR-0020"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "bike.self_rating",
+  "category": "discipline",
+  "label_en": "How strong you feel on the bike",
+  "label_de": "Wie stark du dich auf dem Rad fühlst",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0020"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "bike.weekly_hours_now",
+  "category": "discipline",
+  "label_en": "Riding hours per week now",
+  "label_de": "Radstunden pro Woche aktuell",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon",
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "h/week",
+  "rule_ids": [
+   "ENDUR-0003",
+   "ENDUR-0018"
+  ],
+  "used_by": [
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "body.sleep_habit_h",
+  "category": "body",
+  "label_en": "Usual sleep per night",
+  "label_de": "Üblicher Schlaf pro Nacht",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "h",
+  "rule_ids": [
+   "SAFE-0046",
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "readiness.sleep",
+   "plan.recovery_spacing"
+  ]
+ },
+ {
+  "key": "body.weight_kg",
+  "category": "body",
+  "label_en": "Weight",
+  "label_de": "Gewicht",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "nin",
+     "value": [
+      "16–17"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "kg",
+  "rule_ids": [
+   "FUEL-0001",
+   "FUEL-0011",
+   "FUEL-0008",
+   "FUEL-0024",
+   "ENDUR-0029"
+  ],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "coach.explanation_style",
+  "category": "mind",
+  "label_en": "How much the coach explains",
+  "label_de": "Wie viel der Coach erklärt",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "cycle.contraception",
+  "category": "health",
+  "label_en": "Hormonal contraception",
+  "label_de": "Hormonelle Verhütung",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    },
+    {
+     "key": "cycle.status",
+     "op": "nin",
+     "value": [
+      "none_menopause",
+      "none_pregnancy"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "readiness.baseline",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "cycle.heavy_bleeding",
+  "category": "health",
+  "label_en": "Heavy periods (iron risk)",
+  "label_de": "Starke Perioden (Eisenrisiko)",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    },
+    {
+     "key": "cycle.status",
+     "op": "in",
+     "value": [
+      "regular",
+      "irregular"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0033"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "cycle.months_since_last_period",
+  "category": "health",
+  "label_en": "Months since the last period (menopause before 45)",
+  "label_de": "Monate seit der letzten Periode (Wechseljahre vor 45)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "cycle.status",
+     "op": "eq",
+     "value": "none_menopause"
+    },
+    {
+     "key": "profile.age",
+     "op": "lte",
+     "value": 44
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "number",
+  "unit": "months",
+  "rule_ids": [
+   "FUEL-0026",
+   "FUEL-0033"
+  ],
+  "used_by": [
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "cycle.symptoms_impact",
+  "category": "health",
+  "label_en": "How much period symptoms affect training",
+  "label_de": "Wie stark Periodenbeschwerden das Training stören",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    },
+    {
+     "key": "cycle.status",
+     "op": "in",
+     "value": [
+      "regular",
+      "irregular"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "diabetes.carbs_for_exercise_plan",
+  "category": "population",
+  "label_en": "Have a plan from your team for carbs around exercise",
+  "label_de": "Hast du einen Plan deines Teams für Kohlenhydrate rund ums Training",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Diabetes"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0001",
+   "FUEL-0004",
+   "SAFE-0041"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "diabetes.type",
+  "category": "population",
+  "label_en": "Type of diabetes",
+  "label_de": "Diabetes-Typ",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Diabetes"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041"
+  ],
+  "used_by": [
+   "safety.gate",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "equipment.bike_type",
+  "category": "equipment",
+  "label_en": "Bike you train on",
+  "label_de": "Rad, auf dem du trainierst",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon",
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0018",
+   "ENDUR-0020"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "equipment.devices",
+  "category": "equipment",
+  "label_en": "Watch or sensors you train with",
+  "label_de": "Uhr oder Sensoren, mit denen du trainierst",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "derived",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0035",
+   "ENDUR-0036",
+   "ENDUR-0011"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "equipment.gym_access",
+  "category": "equipment",
+  "label_en": "Gym or weights access",
+  "label_de": "Zugang zu Gym oder Gewichten",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0045",
+   "ENDUR-0027",
+   "ENDUR-0052"
+  ],
+  "used_by": [
+   "plan.strength_dose",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "equipment.hyrox_stations",
+  "category": "equipment",
+  "label_en": "HYROX stations you can practise",
+  "label_de": "HYROX-Stationen, die du üben kannst",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0052",
+   "ENDUR-0050"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "food.allergies",
+  "category": "fuel",
+  "label_en": "Food allergies or intolerances",
+  "label_de": "Lebensmittelallergien oder -unverträglichkeiten",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0035"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "food.diet_pattern",
+  "category": "fuel",
+  "label_en": "Way of eating",
+  "label_de": "Ernährungsweise",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0029",
+   "FUEL-0030",
+   "FUEL-0036"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "fuel.fasting",
+  "category": "fuel",
+  "label_en": "Fasting for religious or other reasons",
+  "label_de": "Fasten aus religiösen oder anderen Gründen",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0028",
+   "FUEL-0034"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "goal.confidence_0_10",
+  "category": "goal",
+  "label_en": "Confidence you will reach the goal (0–10)",
+  "label_de": "Zuversicht, das Ziel zu erreichen (0–10)",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "score",
+  "rule_ids": [
+   "ENDUR-0030"
+  ],
+  "used_by": [
+   "chat.context",
+   "insights.context"
+  ]
+ },
+ {
+  "key": "goal.hyrox_division",
+  "category": "goal",
+  "label_en": "HYROX division",
+  "label_de": "HYROX-Division",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0049",
+   "ENDUR-0052"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.strength_dose"
+  ]
+ },
+ {
+  "key": "goal.motive",
+  "category": "mind",
+  "label_en": "Why finishing matters to you",
+  "label_de": "Warum dir das Ankommen wichtig ist",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0036"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "goal.outcome_type",
+  "category": "goal",
+  "label_en": "What counts as success",
+  "label_de": "Was für dich Erfolg bedeutet",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0037",
+   "FUEL-0022"
+  ],
+  "used_by": [
+   "plan.intensity_cap",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "goal.time_target",
+  "category": "goal",
+  "label_en": "Time goal",
+  "label_de": "Zielzeit",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "goal.outcome_type",
+     "op": "in",
+     "value": [
+      "time",
+      "pb"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "min",
+  "rule_ids": [
+   "ENDUR-0021",
+   "ENDUR-0033"
+  ],
+  "used_by": [
+   "plan.intensity_cap",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "health.clearance_limits",
+  "category": "health",
+  "label_en": "Limits your doctor set",
+  "label_de": "Grenzen, die deine Ärztin oder dein Arzt gesetzt hat",
+  "criticality": "important",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "health.medical_clearance",
+     "op": "eq",
+     "value": "cleared_with_limits"
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "health.falls_12m",
+  "category": "health",
+  "label_en": "Fall or unsteady on your feet in the last 12 months",
+  "label_de": "Sturz oder unsicher auf den Beinen in den letzten 12 Monaten",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "eq",
+     "value": "60+"
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0044"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "health.illness_current",
+  "category": "health",
+  "label_en": "Ill right now",
+  "label_de": "Gerade krank",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0038",
+   "ENDUR-0039",
+   "SAFE-0025"
+  ],
+  "used_by": [
+   "safety.gate",
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "health.palpitations",
+  "category": "health",
+  "label_en": "Racing or irregular heartbeat",
+  "label_de": "Herzrasen oder Herzstolpern",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.health_flag",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0003"
+  ],
+  "used_by": [
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hearing.alert_mode",
+  "category": "population",
+  "label_en": "How workout cues should reach you",
+  "label_de": "Wie dich Trainingshinweise erreichen sollen",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Deaf or hard of hearing"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "history.coach_now",
+  "category": "history",
+  "label_en": "Works with a human coach or club",
+  "label_de": "Arbeitet mit Trainer oder Verein",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context",
+   "insights.context"
+  ]
+ },
+ {
+  "key": "history.injury_12m",
+  "category": "history",
+  "label_en": "Injuries in the last 12 months (areas)",
+  "label_de": "Verletzungen in den letzten 12 Monaten (Bereiche)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 365,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0048",
+   "SAFE-0015"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.strength_dose",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "history.level",
+  "category": "history",
+  "label_en": "Experience level",
+  "label_de": "Erfahrungsstufe",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0012",
+   "ENDUR-0013",
+   "ENDUR-0028"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap",
+   "plan.double_days",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "history.level_inferred",
+  "category": "history",
+  "label_en": "Level your data suggests",
+  "label_de": "Stufe laut deinen Daten",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "derived"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0012",
+   "ENDUR-0035"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "history.previous_race_times",
+  "category": "history",
+  "label_en": "Previous race times",
+  "label_de": "Bisherige Wettkampfzeiten",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.level",
+     "op": "nin",
+     "value": [
+      "new"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0021",
+   "ENDUR-0016"
+  ],
+  "used_by": [
+   "plan.intensity_cap",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "history.same_distance_before",
+  "category": "history",
+  "label_en": "Done this distance before",
+  "label_de": "Diese Distanz schon einmal gemacht",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0032",
+   "ENDUR-0031"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "history.weekly_hours_now",
+  "category": "history",
+  "label_en": "Training hours per week now",
+  "label_de": "Trainingsstunden pro Woche aktuell",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "h/week",
+  "rule_ids": [
+   "ENDUR-0003",
+   "ENDUR-0007",
+   "ENDUR-0027"
+  ],
+  "used_by": [
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "history.weeks_off_recent",
+  "category": "history",
+  "label_en": "Weeks off training recently",
+  "label_de": "Zuletzt pausierte Wochen",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "health",
+   "derived",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "weeks",
+  "rule_ids": [
+   "ENDUR-0037",
+   "ENDUR-0038"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "history.workouts_30d",
+  "category": "history",
+  "label_en": "Workouts in the last 30 days",
+  "label_de": "Einheiten in den letzten 30 Tagen",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "health",
+   "derived"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "count",
+  "rule_ids": [
+   "ENDUR-0037",
+   "ENDUR-0025"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "injury.bone_pain_on_loading",
+  "category": "health",
+  "label_en": "Pain in a bone that gets worse with every step",
+  "label_de": "Knochenschmerz, der mit jedem Schritt schlimmer wird",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "injury.current_area",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0014",
+   "SAFE-0015"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "injury.bone_pain_walking",
+  "category": "health",
+  "label_en": "Pain walking or at night after a stress fracture",
+  "label_de": "Schmerzen beim Gehen oder nachts nach einem Ermüdungsbruch",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.injury_12m",
+     "op": "in",
+     "value": [
+      "stress_fracture"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0014",
+   "SAFE-0015"
+  ],
+  "used_by": [
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "injury.current",
+  "category": "health",
+  "label_en": "Current pain or injury",
+  "label_de": "Aktuelle Schmerzen oder Verletzung",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 14,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0014",
+   "SAFE-0015",
+   "SAFE-0022",
+   "SAFE-0049",
+   "ENDUR-0048"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "injury.duration_days",
+  "category": "health",
+  "label_en": "How long it has been there",
+  "label_de": "Wie lange es schon da ist",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "injury.current_area",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "number",
+  "unit": "days",
+  "rule_ids": [
+   "SAFE-0022",
+   "SAFE-0049"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "injury.pain_0_10",
+  "category": "health",
+  "label_en": "Pain during training (0–10)",
+  "label_de": "Schmerz beim Training (0–10)",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "injury.current_area",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 7,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "number",
+  "unit": "nrs",
+  "rule_ids": [
+   "SAFE-0049",
+   "SAFE-0023"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "injury.under_professional_care",
+  "category": "health",
+  "label_en": "Seeing a physio or doctor for it",
+  "label_de": "In Behandlung bei Physio oder Ärztin/Arzt",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "injury.current_area",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 30,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0022",
+   "ENDUR-0048"
+  ],
+  "used_by": [
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "injury.weeks_since_pain_free_run",
+  "category": "health",
+  "label_en": "Weeks since the last pain-free run",
+  "label_de": "Wochen seit dem letzten schmerzfreien Lauf",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.injury_12m",
+     "op": "in",
+     "value": [
+      "stress_fracture"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 28,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "weeks",
+  "rule_ids": [
+   "ENDUR-0037",
+   "SAFE-0015"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "life.caring_responsibilities",
+  "category": "schedule",
+  "label_en": "Caring for children or others at home",
+  "label_de": "Fürsorge für Kinder oder Angehörige",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.weekday_cap",
+   "plan.session_time",
+   "readiness.sleep",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "life.occupation_pattern",
+  "category": "schedule",
+  "label_en": "What a normal weekday looks like (job, shifts)",
+  "label_de": "Wie ein normaler Wochentag aussieht (Job, Schichten)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0007"
+  ],
+  "used_by": [
+   "plan.weekday_cap",
+   "plan.session_time",
+   "plan.recovery_spacing",
+   "plan.weekly_volume",
+   "readiness.sleep",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "life.work_hours_week",
+  "category": "schedule",
+  "label_en": "Work hours per week",
+  "label_de": "Arbeitsstunden pro Woche",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "life.occupation_pattern",
+     "op": "nin",
+     "value": [
+      "retired",
+      "not_working",
+      "full_time_athlete"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "h",
+  "rule_ids": [
+   "ENDUR-0007"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.weekday_cap"
+  ]
+ },
+ {
+  "key": "masters.bone_health",
+  "category": "health",
+  "label_en": "Bone density (osteopenia or osteoporosis)",
+  "label_de": "Knochendichte (Osteopenie oder Osteoporose)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "in",
+     "value": [
+      "50–59",
+      "60+"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0015",
+   "ENDUR-0044"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "masters.menopause",
+  "category": "health",
+  "label_en": "Perimenopause or menopause",
+  "label_de": "Wechseljahre",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "in",
+     "value": [
+      "40–49",
+      "50–59",
+      "60+"
+     ]
+    },
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.strength_dose",
+   "readiness.sleep",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "mind.biggest_worry",
+  "category": "mind",
+  "label_en": "Biggest worry about the goal",
+  "label_de": "Größte Sorge beim Ziel",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0030"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "mind.past_barriers",
+  "category": "mind",
+  "label_en": "What got in the way of training before",
+  "label_de": "Was dich früher vom Training abgehalten hat",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context",
+   "insights.context"
+  ]
+ },
+ {
+  "key": "plan.initial_challenge",
+  "category": "goal",
+  "label_en": "How hard the first weeks should feel",
+  "label_de": "Wie fordernd die ersten Wochen sein sollen",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "postpartum.breastfeeding",
+  "category": "population",
+  "label_en": "Breastfeeding",
+  "label_de": "Stillen",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Pregnant or had a baby in the last year"
+     ]
+    },
+    {
+     "key": "postpartum.currently_pregnant",
+     "op": "neq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 60,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0021",
+   "FUEL-0041",
+   "FUEL-0023"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "readiness.sleep"
+  ]
+ },
+ {
+  "key": "postpartum.pelvic_floor_symptoms",
+  "category": "population",
+  "label_en": "Leaking, heaviness or pain with impact",
+  "label_de": "Urinverlust, Druckgefühl oder Schmerz bei Belastung",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Pregnant or had a baby in the last year"
+     ]
+    },
+    {
+     "key": "postpartum.currently_pregnant",
+     "op": "neq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0019"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives",
+   "plan.strength_dose"
+  ]
+ },
+ {
+  "key": "prefs.avoid",
+  "category": "mind",
+  "label_en": "Training you would rather avoid",
+  "label_de": "Training, das du lieber meidest",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "plan.session_time"
+  ]
+ },
+ {
+  "key": "profile.health_flag",
+  "category": "health",
+  "label_en": "Health screen result",
+  "label_de": "Ergebnis des Gesundheitschecks",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "derived"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0039",
+   "SAFE-0043",
+   "ENDUR-0046"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "profile.weeks_to_go",
+  "category": "goal",
+  "label_en": "Weeks to the event",
+  "label_de": "Wochen bis zum Wettkampf",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "derived"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "weeks",
+  "rule_ids": [
+   "ENDUR-0032",
+   "ENDUR-0033",
+   "ENDUR-0008"
+  ],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "prosthesis.running_specific",
+  "category": "population",
+  "label_en": "Running-specific prosthesis",
+  "label_de": "Laufspezifische Prothese",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "prosthesis.level",
+     "op": "in",
+     "value": [
+      "transtibial",
+      "transfemoral"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "prosthesis.socket_skin_issue_current",
+  "category": "population",
+  "label_en": "Socket or skin problem right now",
+  "label_de": "Aktuell Schaft- oder Hautproblem",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Prosthesis or limb difference"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 14,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0048"
+  ],
+  "used_by": [
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "run.double_days_ok",
+  "category": "discipline",
+  "label_en": "Open to two runs in one day",
+  "label_de": "Offen für zwei Läufe an einem Tag",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Marathon",
+    "Half marathon",
+    "10K",
+    "5K"
+   ],
+   "when": [
+    {
+     "key": "athlete.ambition",
+     "op": "in",
+     "value": [
+      "elite_aspiring",
+      "professional"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0025"
+  ],
+  "used_by": [
+   "plan.double_days"
+  ]
+ },
+ {
+  "key": "run.longest_30d_km",
+  "category": "discipline",
+  "label_en": "Longest run in the last 30 days (device)",
+  "label_de": "Längster Lauf der letzten 30 Tage (Gerät)",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "health"
+  ],
+  "applies": {
+   "events": [
+    "Marathon",
+    "Half marathon",
+    "10K",
+    "5K",
+    "HYROX",
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 7,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km",
+  "rule_ids": [
+   "ENDUR-0001"
+  ],
+  "used_by": [
+   "plan.long_day",
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "run.self_rating",
+  "category": "discipline",
+  "label_en": "How strong you feel at running",
+  "label_de": "Wie stark du dich beim Laufen fühlst",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX",
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0049",
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "run.weekly_km_30d",
+  "category": "discipline",
+  "label_en": "Running km per week, last 30 days (device)",
+  "label_de": "Lauf-km pro Woche, letzte 30 Tage (Gerät)",
+  "criticality": "important",
+  "collect_when": "ongoing",
+  "sources": [
+   "health"
+  ],
+  "applies": {
+   "events": [
+    "Marathon",
+    "Half marathon",
+    "10K",
+    "5K",
+    "HYROX",
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 7,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "km/week",
+  "rule_ids": [
+   "ENDUR-0003",
+   "ENDUR-0005"
+  ],
+  "used_by": [
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "schedule.fasting_period",
+  "category": "fuel",
+  "label_en": "Months you fast (e.g. Ramadan)",
+  "label_de": "Monate, in denen du fastest (z. B. Ramadan)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "fuel.fasting",
+     "op": "in",
+     "value": [
+      "ramadan",
+      "other"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0028",
+   "FUEL-0034"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "plan.session_time",
+   "plan.intensity_cap",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "schedule.long_session_day",
+  "category": "schedule",
+  "label_en": "Day for the long session",
+  "label_de": "Tag für die lange Einheit",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0005",
+   "ENDUR-0023"
+  ],
+  "used_by": [
+   "plan.long_day",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "schedule.stability",
+  "category": "schedule",
+  "label_en": "Same week most weeks, or changing",
+  "label_de": "Gleiche Woche oder ständig wechselnd",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "plan.long_day"
+  ]
+ },
+ {
+  "key": "schedule.time_of_day",
+  "category": "schedule",
+  "label_en": "Usual training time",
+  "label_de": "Übliche Trainingszeit",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0008"
+  ],
+  "used_by": [
+   "plan.session_time"
+  ]
+ },
+ {
+  "key": "schedule.weekday_session_max_min",
+  "category": "schedule",
+  "label_en": "Longest session that fits on a weekday",
+  "label_de": "Längste Einheit, die an einem Wochentag passt",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "min",
+  "rule_ids": [
+   "ENDUR-0005",
+   "ENDUR-0025"
+  ],
+  "used_by": [
+   "plan.weekday_cap"
+  ]
+ },
+ {
+  "key": "strength.current_frequency",
+  "category": "discipline",
+  "label_en": "Strength sessions per week now",
+  "label_de": "Krafteinheiten pro Woche aktuell",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "count",
+  "rule_ids": [
+   "ENDUR-0045",
+   "ENDUR-0027",
+   "ENDUR-0024"
+  ],
+  "used_by": [
+   "plan.strength_dose"
+  ]
+ },
+ {
+  "key": "strength.experience_level",
+  "category": "discipline",
+  "label_en": "Experience with weights",
+  "label_de": "Erfahrung mit Gewichten",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0045",
+   "SAFE-0047"
+  ],
+  "used_by": [
+   "plan.strength_dose"
+  ]
+ },
+ {
+  "key": "swim.open_water_experience",
+  "category": "discipline",
+  "label_en": "Open-water experience",
+  "label_de": "Freiwasser-Erfahrung",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0026"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "swim.self_rating",
+  "category": "discipline",
+  "label_en": "How strong you feel in the water",
+  "label_de": "Wie stark du dich im Wasser fühlst",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0019"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "vision.guide_availability_days",
+  "category": "population",
+  "label_en": "Days your guide is available",
+  "label_de": "Tage, an denen dein Guide kann",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "vision.guide_runner",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0022"
+  ],
+  "used_by": [
+   "plan.long_day",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "vision.guide_runner",
+  "category": "population",
+  "label_en": "Train with a guide",
+  "label_de": "Trainierst du mit Guide",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Blind or low vision"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "wheelchair.heat_regulation_issue",
+  "category": "population",
+  "label_en": "Trouble regulating body heat",
+  "label_de": "Probleme mit der Wärmeregulation",
+  "criticality": "important",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Wheelchair user"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "special",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0013",
+   "SAFE-0005"
+  ],
+  "used_by": [
+   "safety.gate",
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "wheelchair.skin_check",
+  "category": "population",
+  "label_en": "Daily skin check for pressure marks",
+  "label_de": "Tägliche Hautkontrolle auf Druckstellen",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Wheelchair user"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "special",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0013"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "youth.energy_drinks",
+  "category": "population",
+  "label_en": "Energy drinks or lots of caffeine (under 18)",
+  "label_de": "Energydrinks oder viel Koffein (unter 18)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "eq",
+     "value": "16–17"
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0021"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "youth.school_sport_hours",
+  "category": "population",
+  "label_en": "School or club sport (hours a week)",
+  "label_de": "Schul- oder Vereinssport (Stunden pro Woche)",
+  "criticality": "important",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "eq",
+     "value": "16–17"
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "number",
+  "unit": "h/week",
+  "rule_ids": [
+   "ENDUR-0043",
+   "SAFE-0045"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "bike.ftp_w",
+  "category": "discipline",
+  "label_en": "FTP",
+  "label_de": "FTP",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "health",
+   "question",
+   "derived",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon",
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 42,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "w",
+  "rule_ids": [
+   "ENDUR-0016",
+   "ENDUR-0018"
+  ],
+  "used_by": [
+   "plan.intensity_cap",
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "body.cycle_tracking",
+  "category": "body",
+  "label_en": "Track your cycle with the plan",
+  "label_de": "Zyklus mit dem Plan verfolgen",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    },
+    {
+     "key": "cycle.status",
+     "op": "in",
+     "value": [
+      "regular",
+      "irregular"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0026"
+  ],
+  "used_by": [
+   "readiness.baseline",
+   "insights.context"
+  ]
+ },
+ {
+  "key": "body.height_cm",
+  "category": "body",
+  "label_en": "Height",
+  "label_de": "Größe",
+  "criticality": "nice",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "cm",
+  "rule_ids": [
+   "ENDUR-0029"
+  ],
+  "used_by": [
+   "coverage.only"
+  ]
+ },
+ {
+  "key": "body.relationship_with_food_concern",
+  "category": "body",
+  "label_en": "Food or weight worries that get in the way",
+  "label_de": "Sorgen um Essen oder Gewicht, die im Weg stehen",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0036",
+   "SAFE-0037",
+   "FUEL-0026"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "cycle.tracking_source",
+  "category": "health",
+  "label_en": "Where the cycle is tracked",
+  "label_de": "Wo der Zyklus getrackt wird",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "health",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.sex",
+     "op": "nin",
+     "value": [
+      "male"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "insights.context"
+  ]
+ },
+ {
+  "key": "diabetes.cgm_used",
+  "category": "population",
+  "label_en": "Wear a glucose sensor",
+  "label_de": "Trägst du einen Glukosesensor",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.needs",
+     "op": "in",
+     "value": [
+      "Diabetes"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "special",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "safety.gate",
+   "insights.context"
+  ]
+ },
+ {
+  "key": "equipment.open_water_access",
+  "category": "equipment",
+  "label_en": "Open water you can train in",
+  "label_de": "Freiwasser, in dem du trainieren kannst",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0026"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "equipment.owned",
+  "category": "equipment",
+  "label_en": "Gear you have or lack",
+  "label_de": "Ausrüstung, die du hast oder nicht hast",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "equipment.power_meter",
+  "category": "equipment",
+  "label_en": "Power meter",
+  "label_de": "Leistungsmesser",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "health",
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon",
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0016"
+  ],
+  "used_by": [
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "food.dislikes",
+  "category": "fuel",
+  "label_en": "Foods you do not eat",
+  "label_de": "Lebensmittel, die du nicht isst",
+  "criticality": "nice",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "exclusion",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0036"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "fuel.caffeine_use",
+  "category": "fuel",
+  "label_en": "Caffeine habit",
+  "label_de": "Koffein-Gewohnheit",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0020",
+   "FUEL-0021"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "readiness.sleep"
+  ]
+ },
+ {
+  "key": "fuel.eats_before_training",
+  "category": "fuel",
+  "label_en": "Eat before training",
+  "label_de": "Isst du vor dem Training",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0008",
+   "FUEL-0028"
+  ],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "fuel.gut_issues_during_exercise",
+  "category": "fuel",
+  "label_en": "Stomach trouble during long sessions",
+  "label_de": "Magenprobleme bei langen Einheiten",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0006",
+   "FUEL-0005"
+  ],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "fuel.household_size",
+  "category": "fuel",
+  "label_en": "People you cook for",
+  "label_de": "Personen, für die du kochst",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "people",
+  "rule_ids": [],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "fuel.kitchen_device",
+  "category": "fuel",
+  "label_en": "Kitchen devices",
+  "label_de": "Küchengeräte",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "fuel.supplements_current",
+  "category": "fuel",
+  "label_en": "Supplements you take",
+  "label_de": "Supplemente, die du nimmst",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0037",
+   "FUEL-0039",
+   "FUEL-0040"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "fuel.tested_athlete",
+  "category": "fuel",
+  "label_en": "Subject to anti-doping testing",
+  "label_de": "Unterliegst du Dopingkontrollen",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.level",
+     "op": "in",
+     "value": [
+      "competitive",
+      "semi_pro"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "hard",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "FUEL-0038"
+  ],
+  "used_by": [
+   "fuel.targets",
+   "safety.gate"
+  ]
+ },
+ {
+  "key": "goal.course_profile",
+  "category": "goal",
+  "label_en": "Course profile",
+  "label_de": "Streckenprofil",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Marathon",
+    "Half marathon",
+    "10K",
+    "5K",
+    "Sprint triathlon",
+    "Olympic triathlon",
+    "Cycling event"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0042"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "goal.race_climate_hot",
+  "category": "goal",
+  "label_en": "Hot or humid race expected",
+  "label_de": "Heißer oder schwüler Wettkampf erwartet",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0041",
+   "FUEL-0015"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "goal.secondary_body_comp",
+  "category": "goal",
+  "label_en": "Body composition as a secondary goal",
+  "label_de": "Körperzusammensetzung als Nebenziel",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "profile.age_band",
+     "op": "nin",
+     "value": [
+      "16–17"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0037",
+   "SAFE-0038",
+   "FUEL-0024"
+  ],
+  "used_by": [
+   "fuel.targets"
+  ]
+ },
+ {
+  "key": "health.conditions_detail",
+  "category": "health",
+  "label_en": "Which condition (optional)",
+  "label_de": "Welche Erkrankung (optional)",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "health.screen_condition",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "health",
+  "severity": "hard",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041"
+  ],
+  "used_by": [
+   "safety.gate",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "health.hrv_baseline_sdnn",
+  "category": "health",
+  "label_en": "HRV (SDNN), 28-day baseline",
+  "label_de": "HRV (SDNN), 28-Tage-Basis",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "health"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "ms",
+  "rule_ids": [
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "health.medications_detail",
+  "category": "health",
+  "label_en": "Medication that affects training (optional)",
+  "label_de": "Medikamente, die das Training beeinflussen (optional)",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "health.screen_medication",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0041"
+  ],
+  "used_by": [
+   "safety.gate",
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "health.resting_hr_baseline",
+  "category": "health",
+  "label_en": "Resting heart rate, 28-day baseline",
+  "label_de": "Ruhepuls, 28-Tage-Basis",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "health"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "bpm",
+  "rule_ids": [
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "readiness.baseline"
+  ]
+ },
+ {
+  "key": "history.years_in_sport",
+  "category": "history",
+  "label_en": "Years in the sport",
+  "label_de": "Jahre im Sport",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "years",
+  "rule_ids": [
+   "ENDUR-0013"
+  ],
+  "used_by": [
+   "plan.weekly_volume"
+  ]
+ },
+ {
+  "key": "hyrox.best.burpee_broad_jump.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: burpee broad jumps 80 m",
+  "label_de": "Aktuelle Bestzeit: Burpee-Weitsprünge 80 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.burpee_broad_jump.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.farmers_carry.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: farmers carry 200 m",
+  "label_de": "Aktuelle Bestzeit: Farmers Carry 200 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.farmers_carry.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.rowing.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: row 1000 m",
+  "label_de": "Aktuelle Bestzeit: Rudern 1000 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.rowing.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.run_1km.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: 1 km run split (average of 8)",
+  "label_de": "Aktuelle Bestzeit: 1-km-Laufsplit (Schnitt aus 8)",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.run_1km.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.sandbag_lunges.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: sandbag lunges 100 m",
+  "label_de": "Aktuelle Bestzeit: Sandsack-Ausfallschritte 100 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.sandbag_lunges.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.skierg.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: SkiErg 1000 m",
+  "label_de": "Aktuelle Bestzeit: SkiErg 1000 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.skierg.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.sled_pull.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: sled pull 50 m",
+  "label_de": "Aktuelle Bestzeit: Schlitten ziehen 50 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.sled_pull.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.sled_push.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: sled push 50 m",
+  "label_de": "Aktuelle Bestzeit: Schlitten schieben 50 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.sled_push.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.best.wall_balls.seconds",
+  "category": "discipline",
+  "label_en": "Current best time: 100 wall balls",
+  "label_de": "Aktuelle Bestzeit: 100 Wall Balls",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.best.wall_balls.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.burpee_broad_jump.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: burpee broad jumps 80 m",
+  "label_de": "Zielzeit: Burpee-Weitsprünge 80 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.burpee_broad_jump.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.farmers_carry.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: farmers carry 200 m",
+  "label_de": "Zielzeit: Farmers Carry 200 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.farmers_carry.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.rowing.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: row 1000 m",
+  "label_de": "Zielzeit: Rudern 1000 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.rowing.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.run_1km.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: 1 km run split (average of 8)",
+  "label_de": "Zielzeit: 1-km-Laufsplit (Schnitt aus 8)",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.run_1km.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.sandbag_lunges.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: sandbag lunges 100 m",
+  "label_de": "Zielzeit: Sandsack-Ausfallschritte 100 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.sandbag_lunges.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.skierg.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: SkiErg 1000 m",
+  "label_de": "Zielzeit: SkiErg 1000 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.skierg.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.sled_pull.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: sled pull 50 m",
+  "label_de": "Zielzeit: Schlitten ziehen 50 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.sled_pull.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.sled_push.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: sled push 50 m",
+  "label_de": "Zielzeit: Schlitten schieben 50 m",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.sled_push.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.goal.wall_balls.seconds",
+  "category": "discipline",
+  "label_en": "Goal time: 100 wall balls",
+  "label_de": "Zielzeit: 100 Wall Balls",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "hyrox.goal.wall_balls.seconds",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": 84,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific",
+   "insights.context",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "hyrox.previous_finish_min",
+  "category": "discipline",
+  "label_en": "Previous HYROX finish time",
+  "label_de": "Bisherige HYROX-Zielzeit",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ],
+   "when": [
+    {
+     "key": "history.same_distance_before",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "min",
+  "rule_ids": [
+   "ENDUR-0054"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "hyrox.weakest_station",
+  "category": "discipline",
+  "label_en": "Station that worries you most",
+  "label_de": "Station, die dir am meisten Sorgen macht",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "HYROX"
+   ]
+  },
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0054",
+   "ENDUR-0052"
+  ],
+  "used_by": [
+   "plan.event_specific"
+  ]
+ },
+ {
+  "key": "life.commute_active",
+  "category": "schedule",
+  "label_en": "Active commute (walk, bike, run)",
+  "label_de": "Aktiver Arbeitsweg (zu Fuß, Rad, Laufen)",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "life.occupation_pattern",
+     "op": "nin",
+     "value": [
+      "retired",
+      "not_working",
+      "full_time_athlete",
+      "caregiver_home"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.weekly_volume",
+   "plan.recovery_spacing"
+  ]
+ },
+ {
+  "key": "mind.bad_experience_before",
+  "category": "mind",
+  "label_en": "A race or training block that went badly",
+  "label_de": "Ein Wettkampf oder Trainingsblock, der schlecht lief",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.level",
+     "op": "nin",
+     "value": [
+      "new"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 365,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0030"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "mind.stress_level",
+  "category": "mind",
+  "label_en": "Life stress right now",
+  "label_de": "Stress im Leben gerade",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 7,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0032",
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "readiness.baseline",
+   "plan.recovery_spacing",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "mind.worries",
+  "category": "mind",
+  "label_en": "Things on your mind",
+  "label_de": "Was dich beschäftigt",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 28,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "SAFE-0032"
+  ],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.bonk",
+  "category": "history",
+  "label_en": "Last race: ran out of energy",
+  "label_de": "Letzter Wettkampf: Energie ausgegangen",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "fuel.targets",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.cramps",
+  "category": "history",
+  "label_en": "Last race: cramps",
+  "label_de": "Letzter Wettkampf: Krämpfe",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.gi_issues",
+  "category": "history",
+  "label_en": "Last race: stomach problems",
+  "label_de": "Letzter Wettkampf: Magenprobleme",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "health",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "fuel.targets",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.goal_met",
+  "category": "history",
+  "label_en": "Last race: time goal met",
+  "label_de": "Letzter Wettkampf: Zielzeit erreicht",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.last_outcome",
+  "category": "history",
+  "label_en": "Last race: finished, did not finish or did not start",
+  "label_de": "Letzter Wettkampf: im Ziel, nicht beendet oder nicht gestartet",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "postrace.pacing",
+  "category": "history",
+  "label_en": "Last race: pacing (too fast early, even, faster at the end)",
+  "label_de": "Letzter Wettkampf: Tempoeinteilung (zu schnell gestartet, gleichmäßig, hinten schneller)",
+  "criticality": "nice",
+  "collect_when": "event_driven",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "postrace.last_outcome",
+     "op": "exists"
+    }
+   ]
+  },
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.event_specific",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "prefs.enjoy",
+  "category": "mind",
+  "label_en": "Training you enjoy",
+  "label_de": "Training, das dir Spaß macht",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "profile.accessibility_mode",
+  "category": "identity",
+  "label_en": "Accessibility settings in use",
+  "label_de": "Genutzte Bedienungshilfen",
+  "criticality": "nice",
+  "collect_when": "onboarding",
+  "sources": [
+   "derived",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "multi",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "coverage.only"
+  ]
+ },
+ {
+  "key": "profile.birth_year",
+  "category": "identity",
+  "label_en": "Year of birth",
+  "label_de": "Geburtsjahr",
+  "criticality": "nice",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "year",
+  "rule_ids": [
+   "SAFE-0044"
+  ],
+  "used_by": [
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "profile.language",
+  "category": "identity",
+  "label_en": "Coach language",
+  "label_de": "Coach-Sprache",
+  "criticality": "nice",
+  "collect_when": "onboarding",
+  "sources": [
+   "question",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": null,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "chat.context"
+  ]
+ },
+ {
+  "key": "run.threshold_pace_s_per_km",
+  "category": "discipline",
+  "label_en": "Threshold pace",
+  "label_de": "Schwellentempo",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "derived",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.level",
+     "op": "nin",
+     "value": [
+      "new"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 42,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s/km",
+  "rule_ids": [
+   "ENDUR-0011",
+   "ENDUR-0016",
+   "ENDUR-0021"
+  ],
+  "used_by": [
+   "plan.intensity_cap"
+  ]
+ },
+ {
+  "key": "run.walk_run_ok",
+  "category": "discipline",
+  "label_en": "Happy to use walk breaks",
+  "label_de": "Gehpausen sind für dich okay",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {
+   "when": [
+    {
+     "key": "history.level",
+     "op": "in",
+     "value": [
+      "new"
+     ]
+    }
+   ]
+  },
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0028",
+   "ENDUR-0031"
+  ],
+  "used_by": [
+   "plan.session_alternatives"
+  ]
+ },
+ {
+  "key": "schedule.constraints",
+  "category": "schedule",
+  "label_en": "Other things that shape your week",
+  "label_de": "Was deine Woche sonst noch prägt",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 56,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "text",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0022"
+  ],
+  "used_by": [
+   "plan.session_alternatives",
+   "chat.context"
+  ]
+ },
+ {
+  "key": "schedule.shift_work",
+  "category": "schedule",
+  "label_en": "Shift work or irregular hours",
+  "label_de": "Schichtarbeit oder unregelmäßige Zeiten",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "derived",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 180,
+  "privacy_class": "personal",
+  "severity": "soft",
+  "value_kind": "bool",
+  "unit": null,
+  "rule_ids": [
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "plan.session_time",
+   "readiness.sleep"
+  ]
+ },
+ {
+  "key": "schedule.travel",
+  "category": "schedule",
+  "label_en": "How often travel breaks the routine",
+  "label_de": "Wie oft Reisen die Routine unterbricht",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "chat",
+   "user_edit"
+  ],
+  "applies": {},
+  "refresh_days": 90,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "choice",
+  "unit": null,
+  "rule_ids": [],
+  "used_by": [
+   "plan.session_alternatives",
+   "readiness.sleep"
+  ]
+ },
+ {
+  "key": "sleep.last_night_h",
+  "category": "body",
+  "label_en": "Sleep last night",
+  "label_de": "Schlaf letzte Nacht",
+  "criticality": "nice",
+  "collect_when": "ongoing",
+  "sources": [
+   "health"
+  ],
+  "applies": {},
+  "refresh_days": 1,
+  "privacy_class": "health",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "h",
+  "rule_ids": [
+   "ENDUR-0047"
+  ],
+  "used_by": [
+   "readiness.sleep"
+  ]
+ },
+ {
+  "key": "swim.css_s_per_100m",
+  "category": "discipline",
+  "label_en": "Critical swim speed",
+  "label_de": "Kritische Schwimmgeschwindigkeit",
+  "criticality": "nice",
+  "collect_when": "first_week",
+  "sources": [
+   "question",
+   "derived",
+   "user_edit"
+  ],
+  "applies": {
+   "events": [
+    "Sprint triathlon",
+    "Olympic triathlon"
+   ]
+  },
+  "refresh_days": 42,
+  "privacy_class": "personal",
+  "severity": "info",
+  "value_kind": "number",
+  "unit": "s/100m",
+  "rule_ids": [
+   "ENDUR-0016",
+   "ENDUR-0019"
+  ],
+  "used_by": [
+   "plan.intensity_cap"
+  ]
+ }
+]

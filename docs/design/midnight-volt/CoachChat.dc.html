@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.6px;margin:0}
+.t2{font-size:22px;line-height:28px;font-weight:650;letter-spacing:-.35px;margin:0}
+.hd{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.2px}
+.bd{font-size:17px;line-height:22px;letter-spacing:-.2px}
+.sb{font-size:15px;line-height:20px;letter-spacing:-.1px}
+.fn{font-size:13px;line-height:18px}
+.cap{font-size:12px;line-height:16px}
+.num{font-variant-numeric:tabular-nums}
+.sec{color:#97A0AD}
+.mut{color:#556070}
+.acc{color:#C6F432}
+.sig{color:#FFA36C}
+.ey{font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.9px;color:#97A0AD}
+.card{margin:0 16px;background:#12161C;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pad{padding:20px;display:flex;flex-direction:column;gap:16px}
+.list{overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;color:#F2F5F8;width:100%;box-sizing:border-box;font:inherit;background:transparent;border:0;text-align:left}
+.row .ln{position:absolute;left:60px;right:0;bottom:0;height:1px;background:rgba(255,255,255,.07)}
+.row .ln0{left:16px}
+.ico{width:30px;height:30px;border-radius:8px;background:#1D232B;display:flex;align-items:center;justify-content:center;color:#F2F5F8;flex:none}
+.ico.a{background:color-mix(in srgb,#C6F432 24%,#12161C);color:#C6F432}
+.col{flex:1;display:flex;flex-direction:column;padding:10px 0;min-width:0}
+.val{display:flex;align-items:center;gap:6px;color:#97A0AD;flex:none}
+.btn{font:inherit;font-size:17px;font-weight:600;height:50px;border:0;border-radius:12px;background:#C6F432;color:#000;display:flex;align-items:center;justify-content:center;padding:0 18px;box-sizing:border-box}
+.btn.off{opacity:.4}
+.btn2{font:inherit;font-size:15px;font-weight:600;height:44px;padding:0 16px;border:0;border-radius:12px;background:#1D232B;color:#F2F5F8;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.btn2.sig{color:#FFA36C}
+.ghost{font:inherit;font-size:15px;border:0;background:transparent;color:#C6F432;min-height:32px;padding:0}
+.chip{font:inherit;font-size:15px;height:36px;padding:0 14px;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);background:#12161C;color:#F2F5F8;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.r{background:#1D232B}
+.chip.on{background:#C6F432;color:#000;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.track{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.fill{height:6px;border-radius:6px;background:#C6F432}
+.hr{height:1px;background:rgba(255,255,255,.07)}
+.seg{padding:2px;border-radius:11px;background:rgba(255,255,255,.12);display:flex}
+.seg a,.seg button{flex:1;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:500;color:#F2F5F8;border:0;background:transparent}
+.seg .on{font-weight:600;background:#12161C;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.h2{padding:0 20px;display:flex;justify-content:space-between;align-items:baseline}
+.note{padding:0 32px;color:#97A0AD}
+.stack{display:flex;flex-direction:column;gap:8px}
+.big{font-size:30px;line-height:34px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.tog{width:51px;height:31px;border-radius:16px;background:rgba(255,255,255,.12);position:relative;flex:none;border:0}
+.tog i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#F2F5F8}
+.tog.on{background:#C6F432}.tog.on i{left:22px;background:#000}
+.panel{margin:0 16px;background:#1D232B;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.panel.s{background:color-mix(in srgb,#FFA36C 14%,#12161C)}
+.panel.a{background:color-mix(in srgb,#C6F432 14%,#12161C)}
+.bub{max-width:300px;padding:12px 14px;border-radius:18px;font-size:17px;line-height:22px}
+.bub.me{background:#C6F432;color:#000;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.co{background:#12161C;align-self:flex-start;border-bottom-left-radius:6px}
+.inp{height:44px;border-radius:12px;background:#12161C;display:flex;align-items:center;padding:0 14px;color:#97A0AD;font-size:17px;box-sizing:border-box}
+.inp.on{color:#F2F5F8;border:1px solid rgba(255,255,255,.18)}
+.tabs{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:10px;align-items:center}
+.tabs nav{flex:1;display:flex;padding:4px;border-radius:31px;background:rgba(18,22,28,.80);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tabs nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:27px;color:#F2F5F8;font-size:10px;font-weight:600}
+.tabs nav a.on{background:color-mix(in srgb,#C6F432 22%,#12161C);color:#C6F432}
+.coach{width:62px;height:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#C6F432;color:#000;font-size:10px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.16);flex:none}
+.top{padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.top a,.top button{font:inherit;font-size:17px;color:#C6F432;background:none;border:0;min-height:44px;display:flex;align-items:center;gap:4px;padding:0}
+.top .ttl{font-size:17px;font-weight:600;color:#F2F5F8}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:8px auto 0}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dot{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dot.done{background:#C6F432}.dot.today{border:2px solid #C6F432}.dot.plan{background:rgba(255,255,255,.12)}
+.dot.rest span{width:6px;height:6px;border-radius:3px;background:#556070}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wheel{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:34px;color:#556070;font-variant-numeric:tabular-nums}
+.wheel .c{color:#F2F5F8;font-weight:600;background:rgba(255,255,255,.08);width:200px;border-radius:10px;text-align:center}
+.star{width:24px;height:24px;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:1800px;position:relative;overflow:hidden;background:#05070A;color:#F2F5F8;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<div style="display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding-bottom:120px"><div style="padding:0 20px;display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column"><h1 class="lt">Coach</h1></div></div><div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex:1"><span class="cap sec" style="text-align:center">Tuesday 7:04</span><div class="bub co">Morning Mia. Today is the brick: ride 60, run 15. You slept 7 h 10 and your heart rate is in range, so it stays as planned. Anything in the way?</div><div style="display:flex;gap:6px;flex-wrap:wrap;padding-left:4px"><a href="WhySession.dc.html" class="chip r cap" style="height:26px;padding:0 10px;color:#97A0AD">PLAN-BRICK-02</a><a href="WhySession.dc.html" class="chip r cap" style="height:26px;padding:0 10px;color:#97A0AD">Readiness: good</a></div><div class="bub me">My knee felt tight on yesterday's swim</div><div style="background:color-mix(in srgb,#FFA36C 14%,#12161C);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;max-width:330px;align-self:flex-start"><span class="ey sig" style="color:#FFA36C">Safety check</span><span class="sb">Tightness without sharp pain: keep going. If it turns sharp, one-sided or swells, stop and tell me. I'll ease today's run just in case.</span><a href="Emergency.dc.html" class="fn acc">Details and when to see someone</a></div><div style="background:#12161C;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;max-width:330px;align-self:flex-start"><span class="ey">Quick one</span><span class="sb">Which knee?</span><div class="chips"><button type="button" class="chip r on" aria-pressed="true">Left</button><button type="button" class="chip r" aria-pressed="false">Right</button><button type="button" class="chip r" aria-pressed="false">Both</button></div><div style="display:flex;gap:8px"><button type="button" class="btn2" style="height:36px;font-size:15px">Save</button><button type="button" class="ghost sec">Skip</button></div></div><div style="background:#1D232B;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;max-width:330px;align-self:flex-start"><span class="ey">What changed</span><span class="sb">Run off the bike shortened to 10 min. Saturday unchanged.</span><div style="display:flex;gap:12px"><a href="PlanWeek.dc.html" class="fn acc">See in Plan</a><button type="button" class="ghost fn">Undo</button></div></div><div class="bub me">What should I eat tonight?</div><div class="bub co">Carbs for tomorrow's swim, vegetarian, nothing with peanuts. Three from falkemedia's kitchen:</div><div style="display:flex;gap:8px;overflow:hidden;align-self:stretch"><a href="Recipe.dc.html" style="flex:none;width:150px;background:#12161C;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="sb" style="font-weight:600">Lentil bolognese</span><span class="cap sec">Dinner · 25 min</span></a><a href="Recipe.dc.html" style="flex:none;width:150px;background:#12161C;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="sb" style="font-weight:600">Sweet potato and bean bowl</span><span class="cap sec">Dinner · 30 min</span></a><a href="Recipe.dc.html" style="flex:none;width:150px;background:#12161C;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="sb" style="font-weight:600">Mushroom risotto</span><span class="cap sec">Dinner · 35 min</span></a></div><div style="background:#12161C;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;max-width:330px;align-self:flex-start"><span class="sb">You mentioned a work trip next week. Want me to check your calendar for days away?</span><div style="display:flex;gap:8px"><a href="ChangePreview.dc.html" class="btn2" style="height:36px;font-size:15px">Check my calendar</a><button type="button" class="chip r">Not now</button></div></div></div><div style="padding:0 16px 10px;display:flex;gap:8px;overflow:hidden"><button type="button" class="chip">I only have 30 minutes</button><button type="button" class="chip">My knee hurts</button><button type="button" class="chip">How long is my taper?</button></div><div style="padding:10px 16px 0;display:flex;gap:8px;align-items:center;border-top:1px solid rgba(255,255,255,.09)"><button type="button" class="chip r" aria-label="Camera" style="width:44px;height:44px;border-radius:22px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></button><div class="inp" style="flex:1">Message your coach</div><button type="button" class="chip r" aria-label="Hold to speak" style="width:44px;height:44px;border-radius:22px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button></div></div>
+<div class="tabs"><nav aria-label="Tabs"><a href="Today.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg><span>Today</span></a><a href="PlanWeek.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Plan</span></a><a href="CoachChat.dc.html" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg><span>Coach</span></a><a href="CommunityFeed.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 6 1.5 6 5"></path></svg><span>Community</span></a><a href="You.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg><span>You</span></a></nav></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

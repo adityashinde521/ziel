@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy & data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.6px;margin:0}
+.t2{font-size:22px;line-height:28px;font-weight:650;letter-spacing:-.35px;margin:0}
+.hd{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.2px}
+.bd{font-size:17px;line-height:22px;letter-spacing:-.2px}
+.sb{font-size:15px;line-height:20px;letter-spacing:-.1px}
+.fn{font-size:13px;line-height:18px}
+.cap{font-size:12px;line-height:16px}
+.num{font-variant-numeric:tabular-nums}
+.sec{color:#97A0AD}
+.mut{color:#556070}
+.acc{color:#C6F432}
+.sig{color:#FFA36C}
+.ey{font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.9px;color:#97A0AD}
+.card{margin:0 16px;background:#12161C;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pad{padding:20px;display:flex;flex-direction:column;gap:16px}
+.list{overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;color:#F2F5F8;width:100%;box-sizing:border-box;font:inherit;background:transparent;border:0;text-align:left}
+.row .ln{position:absolute;left:60px;right:0;bottom:0;height:1px;background:rgba(255,255,255,.07)}
+.row .ln0{left:16px}
+.ico{width:30px;height:30px;border-radius:8px;background:#1D232B;display:flex;align-items:center;justify-content:center;color:#F2F5F8;flex:none}
+.ico.a{background:color-mix(in srgb,#C6F432 24%,#12161C);color:#C6F432}
+.col{flex:1;display:flex;flex-direction:column;padding:10px 0;min-width:0}
+.val{display:flex;align-items:center;gap:6px;color:#97A0AD;flex:none}
+.btn{font:inherit;font-size:17px;font-weight:600;height:50px;border:0;border-radius:12px;background:#C6F432;color:#000;display:flex;align-items:center;justify-content:center;padding:0 18px;box-sizing:border-box}
+.btn.off{opacity:.4}
+.btn2{font:inherit;font-size:15px;font-weight:600;height:44px;padding:0 16px;border:0;border-radius:12px;background:#1D232B;color:#F2F5F8;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.btn2.sig{color:#FFA36C}
+.ghost{font:inherit;font-size:15px;border:0;background:transparent;color:#C6F432;min-height:32px;padding:0}
+.chip{font:inherit;font-size:15px;height:36px;padding:0 14px;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);background:#12161C;color:#F2F5F8;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.r{background:#1D232B}
+.chip.on{background:#C6F432;color:#000;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.track{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.fill{height:6px;border-radius:6px;background:#C6F432}
+.hr{height:1px;background:rgba(255,255,255,.07)}
+.seg{padding:2px;border-radius:11px;background:rgba(255,255,255,.12);display:flex}
+.seg a,.seg button{flex:1;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:500;color:#F2F5F8;border:0;background:transparent}
+.seg .on{font-weight:600;background:#12161C;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.h2{padding:0 20px;display:flex;justify-content:space-between;align-items:baseline}
+.note{padding:0 32px;color:#97A0AD}
+.stack{display:flex;flex-direction:column;gap:8px}
+.big{font-size:30px;line-height:34px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.tog{width:51px;height:31px;border-radius:16px;background:rgba(255,255,255,.12);position:relative;flex:none;border:0}
+.tog i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#F2F5F8}
+.tog.on{background:#C6F432}.tog.on i{left:22px;background:#000}
+.panel{margin:0 16px;background:#1D232B;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.panel.s{background:color-mix(in srgb,#FFA36C 14%,#12161C)}
+.panel.a{background:color-mix(in srgb,#C6F432 14%,#12161C)}
+.bub{max-width:300px;padding:12px 14px;border-radius:18px;font-size:17px;line-height:22px}
+.bub.me{background:#C6F432;color:#000;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.co{background:#12161C;align-self:flex-start;border-bottom-left-radius:6px}
+.inp{height:44px;border-radius:12px;background:#12161C;display:flex;align-items:center;padding:0 14px;color:#97A0AD;font-size:17px;box-sizing:border-box}
+.inp.on{color:#F2F5F8;border:1px solid rgba(255,255,255,.18)}
+.tabs{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:10px;align-items:center}
+.tabs nav{flex:1;display:flex;padding:4px;border-radius:31px;background:rgba(18,22,28,.80);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tabs nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:27px;color:#F2F5F8;font-size:10px;font-weight:600}
+.tabs nav a.on{background:color-mix(in srgb,#C6F432 22%,#12161C);color:#C6F432}
+.coach{width:62px;height:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#C6F432;color:#000;font-size:10px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.16);flex:none}
+.top{padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.top a,.top button{font:inherit;font-size:17px;color:#C6F432;background:none;border:0;min-height:44px;display:flex;align-items:center;gap:4px;padding:0}
+.top .ttl{font-size:17px;font-weight:600;color:#F2F5F8}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:8px auto 0}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dot{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dot.done{background:#C6F432}.dot.today{border:2px solid #C6F432}.dot.plan{background:rgba(255,255,255,.12)}
+.dot.rest span{width:6px;height:6px;border-radius:3px;background:#556070}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wheel{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:34px;color:#556070;font-variant-numeric:tabular-nums}
+.wheel .c{color:#F2F5F8;font-weight:600;background:rgba(255,255,255,.08);width:200px;border-radius:10px;text-align:center}
+.star{width:24px;height:24px;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:1900px;position:relative;overflow:hidden;background:#05070A;color:#F2F5F8;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<div style="padding:12px 0 130px;display:flex;flex-direction:column;gap:22px"><div class="top"><a href="You.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>You</a><span></span></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:8px;margin-top:-10px"><h1 class="lt">Privacy & data</h1><span class="bd sec">Your data stays on this iPhone. The switches below are the only ways anything leaves it.</span></div><div class="stack"><div class="h2"><span class="t2">Leaves the phone</span><span class="fn sec num">all off</span></div><div class="card list"><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div class="col"><span class="bd">EU cloud planning</span><span class="fn sec">Plan inputs, never your name, to an EU server for a better roadmap</span></div><button type="button" class="tog" role="switch" aria-checked="false" aria-label="EU cloud planning"><i></i></button><div class="ln"></div></div><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><div class="col"><span class="bd">Food photos in the cloud</span><span class="fn sec">Sharper meal reading; off means on-device only</span></div><button type="button" class="tog" role="switch" aria-checked="false" aria-label="Food photos in the cloud"><i></i></button><div class="ln"></div></div><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><div class="col"><span class="bd">Anonymous analytics</span><span class="fn sec">Which screens are used, never what is in them</span></div><button type="button" class="tog" role="switch" aria-checked="false" aria-label="Anonymous analytics"><i></i></button></div></div></div><div class="stack"><div class="h2"><span class="t2">Weather</span></div><div class="card list"><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"></path></svg></span><div class="col"><span class="bd">Use weather for my plan</span><span class="fn sec">Only your city is sent</span></div><button type="button" class="tog on" role="switch" aria-checked="true" aria-label="Use weather for my plan"><i></i></button><div class="ln"></div></div><a href="Weather.dc.html" class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg></span><div class="col"><span class="bd">City</span></div><span class="val"><span class="sb num">Kiel</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></div></div><div class="stack"><div class="h2"><span class="t2">Calendar</span></div><div class="card list"><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div class="col"><span class="bd">Read trips from my calendar</span><span class="fn sec">Away days become plan proposals</span></div><button type="button" class="tog on" role="switch" aria-checked="true" aria-label="Read trips from my calendar"><i></i></button><div class="ln"></div></div><a href="ChangePreview.dc.html" class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div class="col"><span class="bd">Check the next 4 weeks</span><span class="fn sec">2 trips found</span></div><span class="val"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span><div class="ln"></div></a><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div class="col"><span class="bd">Write sessions to my calendar</span></div><button type="button" class="tog" role="switch" aria-checked="false" aria-label="Write sessions to my calendar"><i></i></button><div class="ln"></div></div><a href="Privacy.dc.html" class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1 4 1 4H5"></path></svg></span><div class="col"><span class="bd">Public holidays</span></div><span class="val"><span class="sb num">Schleswig-Holstein</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></div></div><div class="stack"><div class="h2"><span class="t2">Apple Health</span></div><div class="card list"><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><div class="col"><span class="bd">Save workouts to Apple Health</span><span class="fn sec">Recorded sessions appear in Fitness</span></div><button type="button" class="tog on" role="switch" aria-checked="true" aria-label="Save workouts to Apple Health"><i></i></button></div></div></div><div class="stack"><div class="h2"><span class="t2">What we would send</span></div><div class="card pad"><span class="sb">If you turn on EU cloud planning: event, race date, weeks to go, training days, fitness level, longest run, readiness level.</span><span class="sb sec">Never: your name, health answers, injuries, cycle data, photos, chat.</span><span class="fn sec">Built from your real profile, updated as it changes.</span></div></div><div class="card list"><a href="Privacy.dc.html" class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4"></path></svg></span><div class="col"><span class="bd">Export everything</span><span class="fn sec">A readable file of all your data</span></div><span class="val"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span><div class="ln"></div></a><a href="Privacy.dc.html" class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></span><div class="col"><span class="bd"><span class="sig">Delete everything</span></span><span class="fn sec">Plan, facts, logs. Asks twice.</span></div><span class="val"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#556070" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></div></div>
+<div class="tabs"><nav aria-label="Tabs"><a href="Today.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg><span>Today</span></a><a href="PlanWeek.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Plan</span></a><a href="CoachChat.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg><span>Coach</span></a><a href="CommunityFeed.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 6 1.5 6 5"></path></svg><span>Community</span></a><a href="You.dc.html" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg><span>You</span></a></nav></div><a href="CoachSheet.dc.html" class="coach" aria-label="Ask the coach about this screen" style="position:absolute;right:16px;bottom:108px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg><span>Coach</span></a></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

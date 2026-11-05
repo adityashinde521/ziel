@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "status": "needs_review",
+ "language": "en",
+ "articles": [
+  {
+   "id": "howto.race_date",
+   "title": "Change your race date or event",
+   "keywords": [
+    "race date",
+    "event",
+    "change race",
+    "move race",
+    "date"
+   ],
+   "body": "Your event and date are in your profile. Change them there and the plan rebuilds around the new date; sessions you moved yourself stay where you put them.",
+   "action": "open:profile"
+  },
+  {
+   "id": "howto.find_plan",
+   "title": "Where to find your plan",
+   "keywords": [
+    "plan",
+    "week",
+    "schedule",
+    "roadmap",
+    "sessions"
+   ],
+   "body": "Today shows today's session. The Plan tab shows each week and the road to race day; tap a session for its steps, why it is there and the fuel around it.",
+   "action": "open:plan"
+  },
+  {
+   "id": "howto.move_session",
+   "title": "Move or skip a session",
+   "keywords": [
+    "move session",
+    "skip",
+    "swap",
+    "reschedule",
+    "business trip",
+    "only 30 minutes"
+   ],
+   "body": "Tell the coach in plain words, for example \"business trip next Monday\" or \"move my long run to Sunday\". You see a preview of every change before it is applied, and you can undo it.",
+   "action": "open:coach"
+  },
+  {
+   "id": "howto.meal_photo",
+   "title": "Log a meal photo",
+   "keywords": [
+    "meal photo",
+    "photo",
+    "food photo",
+    "camera",
+    "log meal"
+   ],
+   "body": "On Today, choose Log a meal photo, or open the camera in the coach. The photo is analysed on your phone and never stored on a server; you can edit the items it finds.",
+   "action": "open:today"
+  },
+  {
+   "id": "howto.record_workout",
+   "title": "Record a workout",
+   "keywords": [
+    "record",
+    "start workout",
+    "stop",
+    "track workout",
+    "live"
+   ],
+   "body": "Open today's session and tap Start. Ziel records time and pauses and reads your heart rate from Apple Health; when you stop, it asks how the session felt.",
+   "action": "open:today"
+  },
+  {
+   "id": "howto.done",
+   "title": "Mark a session as done",
+   "keywords": [
+    "mark done",
+    "done",
+    "completed",
+    "tick"
+   ],
+   "body": "Tap Mark done on today's session. Workouts recorded in Apple Health (Garmin, Strava, Apple Watch) tick the day automatically.",
+   "action": "open:today"
+  },
+  {
+   "id": "howto.profile",
+   "title": "Complete or change your profile",
+   "keywords": [
+    "profile",
+    "answers",
+    "edit answers",
+    "complete profile",
+    "about me"
+   ],
+   "body": "Your answers are in Profile. Each one says what it changes in your plan. Answering more lets the plan fit you better; you can skip anything.",
+   "action": "open:profile"
+  },
+  {
+   "id": "howto.coach",
+   "title": "What the coach can do",
+   "keywords": [
+    "coach",
+    "chat",
+    "ask",
+    "voice"
+   ],
+   "body": "The coach answers questions about your training, fuel and recovery from sourced knowledge, explains why a session is there and changes your plan when you ask. It runs on your phone.",
+   "action": "open:coach"
+  },
+  {
+   "id": "howto.recipes",
+   "title": "Recipes and fuel",
+   "keywords": [
+    "recipe",
+    "recipes",
+    "what to eat",
+    "fuel",
+    "meals",
+    "shopping list"
+   ],
+   "body": "Each session shows what to eat before, during and after, and recipe ideas filtered by your diet and allergies. Calories are never shown.",
+   "action": "open:plan"
+  },
+  {
+   "id": "howto.cycle",
+   "title": "Cycle tracking",
+   "keywords": [
+    "cycle",
+    "period",
+    "menstrual",
+    "tracker"
+   ],
+   "body": "Cycle tracking is optional. What you log stays on your phone and is never uploaded. The coach uses only your own logs to suggest an easier day, never general phase rules.",
+   "action": "open:cycle"
+  },
+  {
+   "id": "howto.weather",
+   "title": "Weather in your plan",
+   "keywords": [
+    "weather",
+    "rain",
+    "heat",
+    "forecast",
+    "wind"
+   ],
+   "body": "Weather is off until you switch it on. Ziel then uses an area rounded to about 10 km, or a city you type, to move or adapt outdoor sessions.",
+   "action": "open:weather"
+  },
+  {
+   "id": "howto.calendar",
+   "title": "Calendar",
+   "keywords": [
+    "calendar",
+    "outlook",
+    "google calendar",
+    "busy"
+   ],
+   "body": "You can let Ziel read your calendar to plan around busy days and write your sessions into a separate calendar. Both are optional.",
+   "action": "open:calendar"
+  },
+  {
+   "id": "howto.community",
+   "title": "Community",
+   "keywords": [
+    "community",
+    "feed",
+    "groups",
+    "challenges",
+    "friends"
+   ],
+   "body": "The community is opt-in with a separate public name. Nothing about your training is shared unless you post it.",
+   "action": "open:community"
+  },
+  {
+   "id": "howto.watch",
+   "title": "Apple Watch",
+   "keywords": [
+    "apple watch",
+    "watch",
+    "wrist"
+   ],
+   "body": "Ziel reads workouts, heart rate, HRV and sleep that your Watch writes to Apple Health. Sending planned sessions to the Watch is coming.",
+   "action": "open:devices"
+  },
+  {
+   "id": "conn.health_permission",
+   "title": "Apple Health permission",
+   "keywords": [
+    "apple health",
+    "health permission",
+    "health access",
+    "healthkit",
+    "permission"
+   ],
+   "body": "Ziel reads Apple Health only with your permission. If data is missing, open the Health app → Sharing → Apps → Ziel and turn on the categories you want.",
+   "action": "check:connection"
+  },
+  {
+   "id": "conn.garmin",
+   "title": "Garmin runs don't show",
+   "keywords": [
+    "garmin",
+    "connect",
+    "garmin not syncing",
+    "garmin runs"
+   ],
+   "body": "Garmin reaches Ziel through Apple Health. In Garmin Connect, turn on Apple Health under Connected apps, then make sure Ziel can read workouts in the Health app.",
+   "action": "check:connection"
+  },
+  {
+   "id": "conn.strava",
+   "title": "Strava not syncing",
+   "keywords": [
+    "strava",
+    "strava sync",
+    "strava runs"
+   ],
+   "body": "Strava reaches Ziel through Apple Health. In Strava, turn on Apple Health under Applications. If Garmin also writes the same run, Ziel counts it once.",
+   "action": "check:connection"
+  },
+  {
+   "id": "conn.duplicates",
+   "title": "A workout counted twice",
+   "keywords": [
+    "counted twice",
+    "duplicate",
+    "double workout"
+   ],
+   "body": "When two apps write the same workout to Apple Health, Ziel keeps one (the more detailed source) and drops the copy.",
+   "action": "check:connection"
+  },
+  {
+   "id": "privacy.what_leaves",
+   "title": "What leaves my phone",
+   "keywords": [
+    "leave my phone",
+    "privacy",
+    "what do you send",
+    "server",
+    "upload",
+    "data sent",
+    "tracking",
+    "leaves my phone",
+    "leaves the phone"
+   ],
+   "body": "Your answers, plan, health data, cycle log and chat stay on your phone. Only flows you switch on leave it: weather (a rounded area), race feedback you choose to share (no name), and test uploads in test builds. Each is listed with what is sent and to whom.",
+   "action": "open:privacy"
+  },
+  {
+   "id": "privacy.export",
+   "title": "Export my data",
+   "keywords": [
+    "export",
+    "download my data",
+    "copy of my data",
+    "portability"
+   ],
+   "body": "Export creates one file with everything Ziel keeps about you on this phone.",
+   "action": "action:export"
+  },
+  {
+   "id": "privacy.delete",
+   "title": "Delete everything",
+   "keywords": [
+    "delete",
+    "delete everything",
+    "erase",
+    "remove my data",
+    "forget me",
+    "delete account"
+   ],
+   "body": "Delete everywhere wipes everything on this phone and asks the Ziel team to delete the few rows that ever left it (shared feedback, test uploads). You confirm twice.",
+   "action": "action:delete"
+  },
+  {
+   "id": "privacy.health_data",
+   "title": "Is my health data safe",
+   "keywords": [
+    "health data safe",
+    "who sees my data",
+    "gdpr",
+    "sell my data"
+   ],
+   "body": "Health data is processed on your phone and not sent to a server. Ziel never sells data.",
+   "action": "open:privacy"
+  },
+  {
+   "id": "privacy.model",
+   "title": "Does the AI send my chat anywhere",
+   "keywords": [
+    "ai",
+    "model",
+    "chatgpt",
+    "cloud",
+    "on device"
+   ],
+   "body": "The coach's language model runs on your phone. Your chat is not sent to a cloud AI.",
+   "action": "open:privacy"
+  },
+  {
+   "id": "billing.subscription",
+   "title": "Subscription and trial",
+   "keywords": [
+    "subscription",
+    "trial",
+    "price",
+    "cancel subscription",
+    "billing",
+    "pay"
+   ],
+   "body": "Subscriptions are managed by Apple. Open your Apple ID subscriptions to change or cancel.",
+   "action": "open:subscriptions"
+  },
+  {
+   "id": "billing.refund",
+   "title": "Refunds",
+   "keywords": [
+    "refund",
+    "money back",
+    "charged"
+   ],
+   "body": "Refunds for App Store purchases are handled by Apple at reportaproblem.apple.com.",
+   "action": "open:subscriptions"
+  },
+  {
+   "id": "bug.crash",
+   "title": "The app crashed or froze",
+   "keywords": [
+    "crash",
+    "crashed",
+    "froze",
+    "freeze",
+    "stuck",
+    "not working",
+    "bug",
+    "broken",
+    "error"
+   ],
+   "body": "Sorry about that. You can send a report with a technical summary (app version, device, recent app steps and timings; never your messages, health data or photos). You see exactly what is sent first.",
+   "action": "action:ticket"
+  },
+  {
+   "id": "bug.wrong_answer",
+   "title": "The coach gave a wrong answer",
+   "keywords": [
+    "wrong answer",
+    "incorrect",
+    "bad advice",
+    "mistake"
+   ],
+   "body": "Thank you for telling us. Send a report and say what was wrong; it helps us fix the knowledge and the coach.",
+   "action": "action:ticket"
+  },
+  {
+   "id": "escalate.human",
+   "title": "Talk to a person",
+   "keywords": [
+    "human",
+    "person",
+    "someone",
+    "support team",
+    "complaint",
+    "contact"
+   ],
+   "body": "I'll pass this to the Ziel support team with a summary you approve.",
+   "action": "action:ticket"
+  }
+ ]
+}
