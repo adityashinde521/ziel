@@ -9,7 +9,7 @@ That stops being true once llama.rn or Health Connect land (issue 9); from then 
 2. Phone and laptop on the **same Wi-Fi**.
 3. Optional, for real Claude replies (otherwise chat uses the offline template, which is a valid test too):
    - Copy `.env.example` to `.env` and set `EXPO_PUBLIC_CLAUDE_PROXY_URL=http://<laptop LAN IP>:8787` (find it with `ipconfig`, "Wireless LAN adapter WiFi → IPv4").
-   - In a second terminal: `ANTHROPIC_API_KEY=<your key> npm run proxy`. Allow port 8787 through Windows Firewall when asked.
+   - In a second terminal: `npm run proxy`. With no API key it uses your own Claude Code login (Max subscription) through `claude -p`; replies take 3–6 s. With a key: `ANTHROPIC_API_KEY=<key> npm run proxy`. Allow port 8787 through Windows Firewall when asked.
 4. `npx expo start` → scan the QR code with Expo Go. If the phone can't connect (guest or venue Wi-Fi), use `npx expo start --tunnel`; Claude replies then need a proxy the phone can reach, so expect the template.
 5. After changing `.env`, restart with `npx expo start --clear`.
 
