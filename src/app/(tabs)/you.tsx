@@ -158,6 +158,7 @@ export default function YouScreen() {
       <View style={styles.group}>
         <H2 style={styles.inset}>App</H2>
         <Card padded={false} style={styles.list}>
+          <Row icon="pulse" title="Self-test" detail="Run every scenario on this phone" onPress={() => router.push('/selftest')} />
           <View style={styles.quiet}>
             <AppRow glyph="notifications-outline" title="Notifications" />
             <AppRow glyph="card-outline" title="Subscription" />
