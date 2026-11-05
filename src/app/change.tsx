@@ -35,16 +35,18 @@ const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
 /** Skill 2 "Life happened": pick what is in the way → preview before/after → Apply → Undo. */
 export default function ChangeScreen() {
-  const params = useLocalSearchParams<{ date?: string }>();
+  // Optional pre-fill from a coach chat change card: kind, days away, minutes, move target.
+  const params = useLocalSearchParams<{ date?: string; kind?: string; days?: string; minutes?: string; moveTo?: string }>();
   const today = todayISO();
   const date = isISODate(params.date) ? params.date : today;
   const state = useStore(planStore);
   const plan = state.current;
 
-  const [kind, setKind] = useState<ChangeKind | null>(null);
-  const [awayDays, setAwayDays] = useState(1);
-  const [minutes, setMinutes] = useState(30);
-  const [moveTo, setMoveTo] = useState(addDays(date, 1));
+  const initialKind = (['away', 'short_on_time', 'move', 'easier'] as const).find((k) => k === params.kind) ?? null;
+  const [kind, setKind] = useState<ChangeKind | null>(initialKind);
+  const [awayDays, setAwayDays] = useState(() => Math.min(14, Math.max(1, Number(params.days) || 1)));
+  const [minutes, setMinutes] = useState(() => Math.min(180, Math.max(10, Number(params.minutes) || 30)));
+  const [moveTo, setMoveTo] = useState(isISODate(params.moveTo) ? params.moveTo : addDays(date, 1));
   const [applied, setApplied] = useState<{ kind: ChangeKind; summary: string } | null>(null);
 
   const request = useMemo<PlanChangeRequest | null>(() => {

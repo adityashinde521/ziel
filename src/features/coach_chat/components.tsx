@@ -1,9 +1,10 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Chip, ChipRow, Eyebrow } from '@/components/ui';
 import { Icon } from '@/components/Icon';
-import type { ChatMessage, Lang } from '@/domain/types';
+import type { ChatMessage, Lang, PlanChangeRequest } from '@/domain/types';
 import { color, radius, space, type } from '@/theme/tokens';
 
 import { EASY_ONLY_NOTE, type SafetyCardPayload } from './cards';
@@ -66,9 +67,38 @@ function SafetyCardView({ text, payload, onOpenEmergency }: { text: string; payl
   );
 }
 
+/** A plan change parsed from the athlete's words. The athlete previews it; nothing changes until Apply. */
+function ChangeCardView({ text, request }: { text: string; request: PlanChangeRequest }) {
+  const date = request.dates[0];
+  const params: Record<string, string> = { kind: request.kind };
+  if (date) params.date = date;
+  if (request.kind === 'away') params.days = String(request.dates.length);
+  if (request.minutesAvailable) params.minutes = String(request.minutesAvailable);
+  if (request.moveTo) params.moveTo = request.moveTo;
+  return (
+    <View style={[styles.row, styles.rowCoach]}>
+      <View style={[styles.bubble, styles.coach, { gap: space.md }]}>
+        <Text style={[type.body, { color: color.text }]}>{text}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Preview change"
+          onPress={() => router.push({ pathname: '/change', params } as never)}
+          style={styles.changeButton}
+        >
+          <Icon name="swap" size={16} tint={color.onAccent} />
+          <Text style={[type.subhead, { color: color.onAccent, fontWeight: '600' }]}>Preview change</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 export function MessageBubble({ message, onOpenEmergency }: { message: ChatMessage; onOpenEmergency: () => void }) {
   if (message.card?.kind === 'safety') {
     return <SafetyCardView text={message.text} payload={message.card.payload as SafetyCardPayload} onOpenEmergency={onOpenEmergency} />;
+  }
+  if (message.card?.kind === 'change') {
+    return <ChangeCardView text={message.text} request={message.card.payload as PlanChangeRequest} />;
   }
   const mine = message.role === 'user';
   const who = mine ? 'You' : 'Coach';
@@ -186,6 +216,16 @@ export function Composer({ busy, lang, onSend }: { busy: boolean; lang: Lang; on
 }
 
 const styles = StyleSheet.create({
+  changeButton: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    backgroundColor: color.accent,
+    borderRadius: radius.button,
+    paddingHorizontal: space.lg,
+    height: 40,
+  },
   row: { gap: space.xs, maxWidth: '85%' },
   rowMine: { alignSelf: 'flex-end', alignItems: 'flex-end' },
   rowCoach: { alignSelf: 'flex-start', alignItems: 'flex-start' },

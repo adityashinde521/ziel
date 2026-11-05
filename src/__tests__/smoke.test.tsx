@@ -79,6 +79,40 @@ describe('smoke: the app works end to end, offline', () => {
     expect(transparencyLog.get().filter((r) => !r.blocked)).toHaveLength(0);
   });
 
+  it('chat: "only 30 min tomorrow" offers a plan change that opens the preview', async () => {
+    await onboardAsLena();
+    await renderRouter(APP, { initialUrl: '/coach' });
+    await fireEvent.changeText(await screen.findByLabelText('Message'), 'only 30 min tomorrow');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(chatStore.get().some((m) => m.card?.kind === 'change')).toBe(true));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Preview change' }));
+    // Pre-filled from chat: the preview shows straight away, with Apply.
+    await screen.findByRole('button', { name: 'Apply' });
+  });
+
+  it('Today: accepting a downgrade writes the easier session into the plan', async () => {
+    await onboardAsLena();
+    // Make today a hard 75-minute run so the check-in has something to downgrade.
+    const today = new Date();
+    const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    planStore.set((st) => {
+      const plan = st.current!;
+      const others = plan.sessions.filter((s) => s.date !== iso);
+      const hard = { ...plan.sessions[0]!, id: `s-${iso}`, date: iso, discipline: 'run' as const, title: 'Intervals', minutes: 75, intensity: 'hard' as const, key: true, status: 'planned' as const };
+      return { ...st, current: { ...plan, sessions: [...others, hard] } };
+    });
+    await renderRouter(APP, { initialUrl: '/' });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Tired' }));
+    await fireEvent.press(await screen.findByRole('button', { name: '7' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Under 5 h' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Done' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Use this' }));
+    const after = planStore.get().current!.sessions.find((s) => s.date === iso)!;
+    expect(after.status).toBe('adapted');
+    expect(after.minutes < 75 || after.intensity !== 'hard').toBe(true);
+    expect(planStore.get().previous).not.toBeNull();
+  });
+
   it('safety: a red-flag message never gets a model reply', async () => {
     await onboardAsLena();
     await renderRouter(APP, { initialUrl: '/coach' });

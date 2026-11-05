@@ -8,7 +8,7 @@ import { useStore } from '@/data/persistedStore';
 import { planStore, profileStore } from '@/data/profileStore';
 import { buildPlan } from '@/domain/plan/engine';
 import { localISODate } from '@/domain/plan/rules';
-import type { CheckIn, HealthSnapshot, ReadinessResult } from '@/domain/types';
+import type { CheckIn, HealthSnapshot, PlannedSession, ReadinessResult } from '@/domain/types';
 import { SessionFuelCard } from '@/features/session_fuel';
 import { CheckInSheet } from '@/features/today_decision/CheckInSheet';
 import { countdownHeadline, hoursMinutes, phaseWord } from '@/features/today_decision/copy';
@@ -23,6 +23,19 @@ import { color, space, type } from '@/theme/tokens';
 /** Health Connect is not wired yet (stream G): the decision uses the check-in only. */
 const NO_HEALTH: HealthSnapshot = {};
 
+/**
+ * Accepting today's call writes the easier session into the plan (status "adapted") and keeps the
+ * previous plan for Undo, the same way a plan change does. Readiness only ever makes a day easier.
+ */
+function applyDecisionToPlan(adjusted: PlannedSession | undefined): void {
+  if (!adjusted) return;
+  planStore.set((state) => {
+    if (!state.current) return state;
+    const sessions = state.current.sessions.map((s) => (s.id === adjusted.id ? { ...adjusted, status: 'adapted' as const } : s));
+    return { previous: state.current, current: { ...state.current, sessions, version: state.current.version + 1 } };
+  });
+}
+
 export default function TodayScreen() {
   const profile = useStore(profileStore);
   const planState = useStore(planStore);
@@ -32,6 +45,7 @@ export default function TodayScreen() {
   const plan = planState.current;
   const checkIn = checkins[today];
   const session = plan?.sessions.find((s) => s.date === today);
+  const isRestDay = !session || session.discipline === 'rest';
 
   const [sheet, setSheet] = useState<'tired' | 'sore' | null>(null);
   const [decision, setDecision] = useState<{ for: CheckIn; result: ReadinessResult; phrase?: Phrase } | null>(null);
@@ -116,15 +130,20 @@ export default function TodayScreen() {
           result ? (
             <View style={{ gap: space.sm }}>
               <DecisionCard result={result} planned={session} explanation={phrase?.text} provider={phrase?.provider}>
-                {decided ? (
+                {isRestDay ? (
+                  <Text style={[type.footnote, { color: color.text }]}>Rest day: nothing to change. Recover well.</Text>
+                ) : decided ? (
                   <Text style={[type.footnote, { color: color.text }]}>
-                    {decided.accepted ? 'You took today’s call.' : 'You kept the planned session.'}
+                    {decided.accepted ? 'You took today’s call. The plan now shows the easier session.' : 'You kept the planned session.'}
                   </Text>
                 ) : result.decision !== 'push' ? (
                   <View style={styles.actions}>
                     <Button
                       label="Use this"
-                      onPress={() => decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: true } }))}
+                      onPress={() => {
+                        applyDecisionToPlan(result.adjustedSession);
+                        decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: true } }));
+                      }}
                       style={{ flex: 1 }}
                     />
                     {result.referral !== 'urgent' && (

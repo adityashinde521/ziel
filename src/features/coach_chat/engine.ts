@@ -9,9 +9,10 @@ import type { CoachModel } from '@/ai/coachModel';
 import { getCoachModel, getTemplateModel, markUnavailable } from '@/ai/modelRegistry';
 import { appendMessage, chatStore, newMessageId, openRedFlag, safetyStore } from '@/data/chatStore';
 import { planStore, profileStore } from '@/data/profileStore';
+import { parseChangeRequestFromText } from '@/domain/adjust';
 import { allowedNumbersFrom, guardOutput } from '@/domain/outputGuard';
 import { screen, SEVERITY_RANK } from '@/domain/safety/match';
-import type { ChatMessage, Lang, SafetyResult } from '@/domain/types';
+import type { ChatMessage, Lang, PlanChangeRequest, SafetyResult } from '@/domain/types';
 import { withSpan } from '@/telemetry/span';
 
 import { EASY_ONLY_NOTE, referralText, type SafetyCardPayload } from './cards';
@@ -39,6 +40,39 @@ const REPLY_MAX_TOKENS = 1024;
 
 function isYouth(birthYear: number | undefined, now: Date): boolean {
   return birthYear !== undefined && now.getFullYear() - birthYear < 18;
+}
+
+function localISO(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+const DAY_FMT: Record<Lang, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }),
+  de: new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'short' }),
+};
+
+function dayWord(iso: string, lang: Lang): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return DAY_FMT[lang].format(new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1));
+}
+
+/** One fixed sentence per change kind, built from the parsed request (never from a model). */
+export function changeCardText(req: PlanChangeRequest, lang: Lang): string {
+  const first = req.dates[0] ?? '';
+  const last = req.dates[req.dates.length - 1] ?? first;
+  const en = {
+    away: `You're away ${req.dates.length > 1 ? `${dayWord(first, 'en')} to ${dayWord(last, 'en')}` : dayWord(first, 'en')}. I can rework those days and keep your key sessions.`,
+    short_on_time: `Only ${req.minutesAvailable ?? 30} min on ${dayWord(first, 'en')}. I can shorten that session and keep its purpose.`,
+    move: `Move ${dayWord(first, 'en')}'s session${req.moveTo ? ` to ${dayWord(req.moveTo, 'en')}` : ''}. I can check the spacing first.`,
+    easier: `Something easier on ${dayWord(first, 'en')}. I can swap in a shorter easy version.`,
+  };
+  const de = {
+    away: `Du bist ${req.dates.length > 1 ? `von ${dayWord(first, 'de')} bis ${dayWord(last, 'de')}` : `am ${dayWord(first, 'de')}`} weg. Ich kann diese Tage umplanen und deine Schlüsseleinheiten behalten.`,
+    short_on_time: `Nur ${req.minutesAvailable ?? 30} Min am ${dayWord(first, 'de')}. Ich kann die Einheit kürzen und ihr Ziel behalten.`,
+    move: `Die Einheit vom ${dayWord(first, 'de')}${req.moveTo ? ` auf ${dayWord(req.moveTo, 'de')}` : ''} verschieben. Ich prüfe zuerst die Abstände.`,
+    easier: `Etwas Leichteres am ${dayWord(first, 'de')}. Ich kann eine kürzere, lockere Version einsetzen.`,
+  };
+  return (lang === 'de' ? de : en)[req.kind];
 }
 
 function message(role: ChatMessage['role'], text: string, now: Date, extra: Partial<ChatMessage> = {}): ChatMessage {
@@ -83,7 +117,17 @@ export async function sendCoachMessage(rawText: string, deps: EngineDeps = defau
     appendMessage(message('coach', referralText(safety.cardId, lang), now, { card: safetyCard(safety, lang) }));
   }
 
-  const today = todayFromPlan(planStore.get().current, now);
+  // "Only 30 min tomorrow", "away Thu to Sun", "move my long run to Saturday": code parses the request
+  // (grounded: no invented dates or minutes) and the athlete previews it on the change screen.
+  // The model never changes the plan; a red flag keeps plan edits out of chat.
+  const plan = planStore.get().current;
+  const change = !safetyStore.get().redFlagOpen && plan ? parseChangeRequestFromText(text, localISO(now), plan) : null;
+  if (change) {
+    appendMessage(message('coach', changeCardText(change, lang), now, { card: { kind: 'change', payload: change }, provider: 'template' }));
+    return { kind: 'reply', provider: 'template', guardRemoved: 0 };
+  }
+
+  const today = todayFromPlan(plan, now);
   const redFlagOpen = safetyStore.get().redFlagOpen;
   const system = buildSystemPrompt({
     lang,
