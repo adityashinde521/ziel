@@ -1,8 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Body, Button, Caption, Card, Chip, H1, H2, Screen } from '@/components/ui';
+import { Icon, type IconName } from '@/components/Icon';
+import { Body, Button, Card, Chip, ChipRow, Eyebrow, Footnote, H1, Headline, IconTile, Screen } from '@/components/ui';
 import { useStore } from '@/data/persistedStore';
 import { planStore } from '@/data/profileStore';
 import { addDays, isISODate, previewChange, weekDays, type AdjustPreview } from '@/domain/adjust';
@@ -19,9 +20,18 @@ import {
   todayISO,
 } from '@/features/life_happened/describe';
 import { applyTraced, tracePreview, undoTraced } from '@/features/life_happened/trace';
-import { color } from '@/theme/tokens';
+import { color, radius, space, type } from '@/theme/tokens';
 
 const KINDS: ChangeKind[] = ['away', 'short_on_time', 'move', 'easier'];
+/** Chip copy and glyph per kind (artboard ChangePreview). */
+const KIND_CHIP: Record<ChangeKind, { label: string; icon: IconName }> = {
+  away: { label: 'I’m away', icon: 'airplane' },
+  short_on_time: { label: 'Short on time', icon: 'time' },
+  move: { label: 'Move it', icon: 'swap' },
+  easier: { label: 'Something easier', icon: 'leaf' },
+};
+
+const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
 /** Skill 2 "Life happened": pick what is in the way → preview before/after → Apply → Undo. */
 export default function ChangeScreen() {
@@ -60,18 +70,21 @@ export default function ChangeScreen() {
     if (preview) void tracePreview(preview);
   }, [preview]);
 
+  const title = date === today ? 'Change today' : `Change ${dayLabel(date)}`;
+
   if (!plan) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: 'Change' }} />
-        <H1>No plan yet</H1>
-        <Body muted>Once you have a plan, you can change a day here: away, short on time, move it, or something easier.</Body>
-        <Button label="Back" kind="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+      <Screen tabBar={false}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <TopBar title="Change" />
+        <View style={styles.text}>
+          <H1>No plan yet</H1>
+          <Body muted>Once you have a plan, you can change a day here: away, short on time, move it, or something easier.</Body>
+        </View>
+        <Button label="Back" kind="secondary" onPress={close} />
       </Screen>
     );
   }
-
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const onApply = async () => {
     if (!preview) return;
@@ -89,52 +102,63 @@ export default function ChangeScreen() {
 
   if (applied) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: 'Change' }} />
-        <H1>Plan updated</H1>
+      <Screen tabBar={false}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <TopBar title={title} />
         <Card>
+          <View style={styles.inline}>
+            <IconTile name="checkCircle" tint={color.accent} bg={color.accentTint} />
+            <Headline style={{ flex: 1 }}>Plan updated</Headline>
+          </View>
           <Body>{KIND_LABEL[applied.kind]} applied. You can see it in Plan → Week.</Body>
           <Body muted>{applied.summary}</Body>
+          <Button label="Undo" kind="secondary" icon="undo" onPress={onUndo} />
         </Card>
-        <Button label="Undo" kind="secondary" onPress={onUndo} />
         <Button label="Done" onPress={close} />
       </Screen>
     );
   }
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: 'Change' }} />
-      <Caption>{dayLabel(date)}</Caption>
-      <H1>What’s in the way?</H1>
-      <Body muted>Pick one. The coach keeps the part of the plan that matters.</Body>
-
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {KINDS.map((k) => (
-          <Chip key={k} label={KIND_LABEL[k]} selected={kind === k} onPress={() => setKind(kind === k ? null : k)} />
-        ))}
+    <Screen tabBar={false}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <TopBar title={title} />
+      <View style={styles.text}>
+        <Eyebrow>{dayLabel(date)}</Eyebrow>
+        <H1>What’s in the way?</H1>
+        <Body muted>Pick one. The coach keeps the part of the session that matters.</Body>
       </View>
 
+      <ChipRow>
+        {KINDS.map((k) => (
+          <Chip key={k} label={KIND_CHIP[k].label} icon={KIND_CHIP[k].icon} selected={kind === k} onPress={() => setKind(kind === k ? null : k)} />
+        ))}
+      </ChipRow>
+
       {kind === 'away' && (
-        <Stepper label={`Away from ${dayLabel(date)}`} value={awayDays} unit={awayDays === 1 ? 'day' : 'days'} min={1} max={21} step={1} onChange={setAwayDays} />
+        <Card>
+          <Stepper label={`Away from ${dayLabel(date)}`} value={awayDays} unit={awayDays === 1 ? 'day' : 'days'} min={1} max={21} step={1} onChange={setAwayDays} />
+        </Card>
       )}
       {kind === 'short_on_time' && (
-        <Stepper label="Time I have" value={minutes} unit="min" min={10} max={120} step={5} onChange={setMinutes} />
+        <Card>
+          <Stepper label="Time I have" value={minutes} unit="min" min={10} max={120} step={5} onChange={setMinutes} />
+        </Card>
       )}
       {kind === 'move' && (
-        <View style={{ gap: 8 }}>
-          <Body muted>Move to</Body>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Card>
+          <Eyebrow>Move to</Eyebrow>
+          <ChipRow>
             {weekDays(date)
               .filter((d) => d !== date)
               .map((d) => (
                 <Chip key={d} label={dayLabel(d)} selected={moveTo === d} onPress={() => setMoveTo(d)} />
               ))}
-          </View>
-        </View>
+          </ChipRow>
+        </Card>
       )}
 
-      <Body muted>Something hurts? That goes through the check-in (Today → Sore), not a plan change.</Body>
+      <Footnote style={styles.note}>Something hurts? That goes through the check-in (Today → Sore), not a plan change.</Footnote>
 
       {preview && <PreviewSheet preview={preview} sessions={plan.sessions} onApply={onApply} onCancel={() => setKind(null)} />}
       {!kind && <Button label="Cancel" kind="secondary" onPress={close} />}
@@ -156,35 +180,91 @@ function PreviewSheet({
   if (!preview.changed) {
     return (
       <Card>
-        <Body>{nothingLine(preview)}</Body>
+        <View style={styles.inline}>
+          <Icon name="info" size={18} tint={color.secondary} />
+          <Body style={{ flex: 1 }}>{nothingLine(preview)}</Body>
+        </View>
         <Button label="Cancel" kind="secondary" onPress={onCancel} />
       </Card>
     );
   }
   const kept = keptLines(preview, sessions);
+  const rows = changeRows(preview);
+  const ok = preview.violations.length === 0;
   const moveNote =
     preview.request.kind === 'move' && preview.proposedMoveTo && preview.proposedMoveTo !== preview.request.moveTo
       ? `${preview.request.moveTo ? dayLabel(preview.request.moveTo) : 'That day'} breaks a plan rule, so the nearest day that works is ${dayLabel(preview.proposedMoveTo)}.`
       : null;
   return (
-    <Card>
-      <H2>Before → after</H2>
-      {moveNote && <Body muted>{moveNote}</Body>}
-      {changeRows(preview).map((r) => (
-        <ChangeRowView key={r.id} row={r} />
-      ))}
-      <Caption>What is kept</Caption>
-      <Body>{kept.length ? kept.join('\n') : 'No key session this week is kept as planned.'}</Body>
-      <Caption>Rule check</Caption>
-      <Body muted>{ruleCheckLine(preview)}</Body>
-      <Body>{goalLine(preview)}</Body>
-      <View style={{ gap: 8, marginTop: 8 }}>
-        <Button label="Apply" onPress={onApply} disabled={preview.violations.length > 0} />
-        <Button label="Cancel" kind="secondary" onPress={onCancel} />
+    <>
+      <Card style={{ gap: space.sm }}>
+        <Eyebrow>Before → after</Eyebrow>
+        {moveNote && <Body muted>{moveNote}</Body>}
+        <View>
+          {rows.map((r, i) => (
+            <ChangeRowView key={r.id} row={r} last={i === rows.length - 1} />
+          ))}
+        </View>
+      </Card>
+
+      <Card style={{ gap: space.sm }}>
+        <Eyebrow>What is kept</Eyebrow>
+        {kept.length ? (
+          kept.map((line) => (
+            <View key={line} style={styles.inline}>
+              <Icon name="check" size={18} tint={color.accent} />
+              <Body style={{ flex: 1 }}>{line}</Body>
+            </View>
+          ))
+        ) : (
+          <Body muted>No key session this week is kept as planned.</Body>
+        )}
+      </Card>
+
+      <View style={[styles.panel, { backgroundColor: ok ? color.accentTint : color.signalTint }]}>
+        <Icon name={ok ? 'checkCircle' : 'warning'} size={20} tint={ok ? color.accent : color.signal} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Headline>{ok ? 'Checked against your plan rules' : 'Rule check found a problem'}</Headline>
+          <Body>{ruleCheckLine(preview)}</Body>
+        </View>
       </View>
-      {preview.violations.length > 0 && <Body muted>Apply is off because the rule check found a problem.</Body>}
-      <View style={{ height: 1, backgroundColor: color.hairline }} />
-      <Caption>Undo is available after you apply</Caption>
-    </Card>
+
+      <View style={[styles.inline, styles.note]}>
+        <Icon name="flag" size={18} tint={color.secondary} />
+        <Body style={{ flex: 1 }}>{goalLine(preview)}</Body>
+      </View>
+
+      <View style={{ gap: space.md }}>
+        <Footnote style={{ textAlign: 'center' }}>Applied changes show in Plan → Week with Undo.</Footnote>
+        <Button label="Apply" onPress={onApply} disabled={!ok} />
+        <Button label="Cancel" kind="secondary" onPress={onCancel} />
+        {!ok && <Footnote style={{ textAlign: 'center' }}>Apply is off because the rule check found a problem.</Footnote>}
+      </View>
+    </>
   );
 }
+
+/** Stack top bar: back chevron and title. */
+function TopBar({ title }: { title: string }) {
+  return (
+    <View style={styles.top}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={close} hitSlop={10} style={styles.topSide}>
+        <Icon name="back" size={22} tint={color.accent} />
+        <Text style={[type.body, { color: color.accent }]}>Back</Text>
+      </Pressable>
+      <Text accessibilityRole="header" numberOfLines={1} style={[type.headline, { color: color.text, flexShrink: 1 }]}>
+        {title}
+      </Text>
+      <View style={styles.topSide} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
+  topSide: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 80, minHeight: 44 },
+  text: { paddingHorizontal: space.xs, gap: space.sm },
+  note: { paddingHorizontal: space.lg },
+  inline: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  panel: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, borderRadius: radius.card - 4, padding: space.lg },
+});

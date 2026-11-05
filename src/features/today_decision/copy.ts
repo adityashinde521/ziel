@@ -60,3 +60,58 @@ export function headline(plan: Plan | null, today: ISODate, session: PlannedSess
   const key = session.key ? 'Key session today' : 'Today';
   return `${key}: ${session.title.toLowerCase()}, ${session.minutes} min. ${away}.`;
 }
+
+/* ───────── Midnight / Volt Today copy (artboard Today.dc.html) ───────── */
+
+const PHASE_WORD: Record<PlannedSession['phase'], string> = { base: 'Base', build: 'Build', peak: 'Peak', taper: 'Taper', race: 'Race' };
+export const INTENSITY_WORD: Record<PlannedSession['intensity'], string> = { rest: 'rest', easy: 'easy', moderate: 'steady', hard: 'hard', race: 'race' };
+
+export function phaseWord(p: PlannedSession['phase'] | undefined): string {
+  return p ? PHASE_WORD[p] : '';
+}
+
+/** Big Today headline: the countdown, written by code ("7 weeks to race day"). */
+export function countdownHeadline(plan: Plan | null, today: ISODate): string {
+  if (!plan) return 'Your plan is being built.';
+  const days = daysBetween(today, plan.raceDate);
+  if (days === 0) return 'Race day.';
+  if (days < 0) return `Your ${EVENT_NAMES[plan.event]} is done.`;
+  const weeks = Math.floor(days / 7);
+  if (weeks >= 2) return `${weeks} weeks to race day`;
+  return `${days} day${days === 1 ? '' : 's'} to race day`;
+}
+
+/** "75 min · hard" for the session card header. */
+export function minutesLine(s: PlannedSession): string {
+  const km = s.distanceKm ? ` · ${s.distanceKm.toFixed(1)} km` : '';
+  return `${s.minutes} min${km} · ${INTENSITY_WORD[s.intensity]}`;
+}
+
+const HOW: Record<PlannedSession['intensity'], string> = {
+  rest: 'Walk or nothing. Rest is where the training lands.',
+  easy: 'Conversational: you can speak in full sentences.',
+  moderate: 'Steady and controlled: you can talk in short phrases.',
+  hard: 'Hard efforts with easy recovery between them.',
+  race: 'Race effort. Start calm, finish strong.',
+};
+
+/** One line of description under the session title. */
+export function sessionDescription(s: PlannedSession | undefined): string {
+  return HOW[s && s.minutes > 0 ? s.intensity : 'rest'];
+}
+
+/** The why-line at the foot of the session card. */
+export function sessionWhy(s: PlannedSession): string {
+  if (s.key) return 'Key session: the plan protects it, moving it rather than dropping it.';
+  if (s.intensity === 'easy') return 'Easy days build the base and let the key sessions land.';
+  if (s.intensity === 'race') return 'Everything in the plan led here.';
+  return 'Part of this week’s balance between work and recovery.';
+}
+
+/** "1 h 15" / "45 min" for planned training time. */
+export function hoursMinutes(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`;
+}

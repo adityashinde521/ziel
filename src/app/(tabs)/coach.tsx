@@ -1,21 +1,22 @@
 import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Footnote, H1 } from '@/components/ui';
 import { chatStore, clearRedFlag, safetyStore } from '@/data/chatStore';
 import { useStore } from '@/data/persistedStore';
 import { profileStore } from '@/data/profileStore';
 import type { ChatMessage, Lang } from '@/domain/types';
-import { Composer, MessageBubble, RedFlagBanner } from '@/features/coach_chat/components';
+import { Composer, composerBottomOffset, EmptyChat, MessageBubble, RedFlagBanner, useKeyboardOpen } from '@/features/coach_chat/components';
 import { sendCoachMessage } from '@/features/coach_chat/engine';
-import { color, space, type } from '@/theme/tokens';
+import { color, space } from '@/theme/tokens';
 
 function openEmergency(card?: string, lang?: Lang) {
   router.push({ pathname: '/emergency', params: { ...(card ? { card } : {}), ...(lang ? { lang } : {}) } });
 }
 
-/** Coach chat (skill coach_chat): safety lexicon first, then the model, then the output guard. */
+/** Coach chat (skill coach_chat; artboard CoachChat): safety lexicon first, then the model, then the output guard. */
 export default function CoachScreen() {
   const messages = useStore(chatStore);
   const safety = useStore(safetyStore);
@@ -23,6 +24,10 @@ export default function CoachScreen() {
   const lang: Lang = profile?.language ?? 'en';
   const [busy, setBusy] = useState(false);
   const list = useRef<FlatList<ChatMessage>>(null);
+  const insets = useSafeAreaInsets();
+  const keyboardOpen = useKeyboardOpen();
+  // On iOS the keyboard covers the floating tab bar, so the composer only needs a small gap above it.
+  const bottom = keyboardOpen && Platform.OS === 'ios' ? space.sm : composerBottomOffset(insets.bottom);
 
   const onSend = useCallback(async (text: string) => {
     setBusy(true);
@@ -38,7 +43,8 @@ export default function CoachScreen() {
     <SafeAreaView style={styles.screen} edges={['top']}>
       <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.header}>
-          <Text style={[type.title, { color: color.text }]}>Coach</Text>
+          <H1>Coach</H1>
+          <Footnote>{lang === 'de' ? 'Kennt deinen Plan · standardmäßig privat' : 'Knows your plan · private by default'}</Footnote>
         </View>
         {safety.redFlagOpen ? (
           <View style={styles.bannerWrap}>
@@ -51,17 +57,15 @@ export default function CoachScreen() {
           data={messages}
           keyExtractor={(m) => m.id}
           contentContainerStyle={styles.list}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => <MessageBubble message={item} onOpenEmergency={() => openEmergency(safety.cardId, lang)} />}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
-          ListEmptyComponent={
-            <Text style={[type.body, { color: color.secondary }]}>
-              {lang === 'de'
-                ? 'Frag mich alles zu deinem Training. Was du schreibst, bleibt auf deinem Telefon, außer den letzten Nachrichten, die bereinigt an den Coach gehen.'
-                : 'Ask me anything about your training. What you write stays on your phone, except the last few messages, which go to the coach after the privacy filter.'}
-            </Text>
-          }
+          ListEmptyComponent={<EmptyChat lang={lang} disabled={busy} onPick={onSend} />}
         />
-        <Composer busy={busy} lang={lang} onSend={onSend} />
+        <View style={[styles.composerWrap, { paddingBottom: bottom }]}>
+          <Composer busy={busy} lang={lang} onSend={onSend} />
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -70,7 +74,8 @@ export default function CoachScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.ground },
   fill: { flex: 1 },
-  header: { paddingHorizontal: space.lg, paddingVertical: space.md },
-  bannerWrap: { paddingHorizontal: space.lg },
-  list: { padding: space.lg, gap: space.md },
+  header: { paddingHorizontal: space.xl, paddingTop: space.sm, paddingBottom: space.md, gap: 2 },
+  bannerWrap: { paddingHorizontal: space.lg, paddingBottom: space.sm },
+  list: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.lg, gap: 10 },
+  composerWrap: { paddingHorizontal: space.lg, paddingTop: space.sm },
 });

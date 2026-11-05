@@ -1,48 +1,78 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { Body, Button, Caption, Chip, H2 } from '@/components/ui';
-import { space } from '@/theme/tokens';
+import { Button, Eyebrow, Footnote } from '@/components/ui';
+import { color, space, type } from '@/theme/tokens';
 
 import type { AnswerValue, BankQuestion } from './adaptive';
-import { Field, OptionRow, Stepper, Wrap } from './controls';
+import { AnswerRow, Field, Group, Note, OptionChip, PrivacyLine, StepHeader, StepLayout, Stepper, TextButton, Wrap } from './controls';
 import { ONBOARDING_EN as S } from './strings';
 
-/** One bank question per screen. `key` the component by question key so local state resets. */
+/**
+ * One bank question per screen, drawn as the OnQuestion card: eyebrow, question, answer rows, "why we ask".
+ * `key` the component by question key so local state resets.
+ */
 export function AdaptiveQuestion({ q, onAnswer, onSkip }: { q: BankQuestion; onAnswer: (v: AnswerValue) => void; onSkip: () => void }) {
   const min = q.min_value ?? 0;
   const max = q.max_value ?? 100;
   const initial = typeof q.default_value === 'number' ? q.default_value : min;
   const [num, setNum] = useState(initial);
+  const [choice, setChoice] = useState<string | boolean | undefined>(undefined);
   const [multi, setMulti] = useState<string[]>([]);
   const [text, setText] = useState('');
 
+  let ready = true;
+  let submit: () => void = () => onAnswer(num);
+  if (q.kind === 'single' || q.kind === 'yesno') {
+    ready = choice !== undefined;
+    submit = () => {
+      if (choice !== undefined) onAnswer(choice);
+    };
+  } else if (q.kind === 'multi') {
+    ready = multi.length > 0;
+    submit = () => onAnswer(multi);
+  } else if (q.kind === 'text') {
+    ready = text.trim().length > 0;
+    submit = () => onAnswer(text.trim());
+  }
+
+  const choices: { value: string | boolean; label: string }[] =
+    q.kind === 'yesno'
+      ? [
+          { value: true, label: S.yes },
+          { value: false, label: S.no },
+        ]
+      : (q.options ?? []).map((o) => ({ value: o.value, label: o.en }));
+
   return (
-    <View style={{ gap: space.lg }}>
-      <Caption>{S.adaptiveCaption}</Caption>
-      <H2>{q.text_en}</H2>
-      {q.help_en ? <Body muted>{q.help_en}</Body> : null}
-
-      {q.kind === 'single' && (
-        <View style={{ gap: space.sm }}>
-          {(q.options ?? []).map((o) => (
-            <OptionRow key={o.value} label={o.en} onPress={() => onAnswer(o.value)} />
-          ))}
-        </View>
-      )}
-
-      {q.kind === 'yesno' && (
-        <View style={{ gap: space.sm }}>
-          <OptionRow label={S.yes} onPress={() => onAnswer(true)} />
-          <OptionRow label={S.no} onPress={() => onAnswer(false)} />
-        </View>
-      )}
-
-      {q.kind === 'multi' && (
+    <StepLayout
+      footer={
         <>
+          <TextButton label={S.skipForNow} onPress={onSkip} />
+          <PrivacyLine />
+          <Button label={S.next} onPress={submit} disabled={!ready} />
+        </>
+      }
+    >
+      <StepHeader title={S.adaptiveCaption} />
+      <Group>
+        <Eyebrow style={{ fontSize: type.caption.fontSize }}>{S.adaptiveEyebrow}</Eyebrow>
+        <Text accessibilityRole="header" style={[type.headline, { color: color.text }]}>
+          {q.text_en}
+        </Text>
+
+        {(q.kind === 'single' || q.kind === 'yesno') && (
+          <View style={{ gap: space.sm }}>
+            {choices.map((c) => (
+              <AnswerRow key={String(c.value)} label={c.label} selected={choice === c.value} onPress={() => setChoice(c.value)} />
+            ))}
+          </View>
+        )}
+
+        {q.kind === 'multi' && (
           <Wrap>
             {(q.options ?? []).map((o) => (
-              <Chip
+              <OptionChip
                 key={o.value}
                 label={o.en}
                 selected={multi.includes(o.value)}
@@ -50,25 +80,17 @@ export function AdaptiveQuestion({ q, onAnswer, onSkip }: { q: BankQuestion; onA
               />
             ))}
           </Wrap>
-          <Button label={S.next} onPress={() => onAnswer(multi)} disabled={multi.length === 0} />
-        </>
-      )}
+        )}
 
-      {(q.kind === 'number' || q.kind === 'slider') && (
-        <>
+        {(q.kind === 'number' || q.kind === 'slider') && (
           <Stepper value={num} onChange={setNum} min={min} max={max} step={q.step_value ?? 1} unit={q.unit ?? undefined} label={q.text_en} />
-          <Button label={S.next} onPress={() => onAnswer(num)} />
-        </>
-      )}
+        )}
 
-      {q.kind === 'text' && (
-        <>
-          <Field value={text} onChangeText={setText} multiline />
-          <Button label={S.next} onPress={() => onAnswer(text.trim())} disabled={text.trim().length === 0} />
-        </>
-      )}
+        {q.kind === 'text' && <Field value={text} onChangeText={setText} multiline label={q.text_en} />}
 
-      <Button label={S.skip} kind="secondary" onPress={onSkip} />
-    </View>
+        {q.help_en ? <Footnote>{q.help_en}</Footnote> : null}
+      </Group>
+      <Note>{S.adaptiveNote}</Note>
+    </StepLayout>
   );
 }

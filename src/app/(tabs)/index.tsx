@@ -1,19 +1,22 @@
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Body, Button, Caption, Card, Chip, ConceptBadge, H1, Screen } from '@/components/ui';
+import { Button, Card, Eyebrow, Footnote, H1, Screen, SectionHeader } from '@/components/ui';
 import { checkinStore, decisionStore } from '@/data/checkinStore';
 import { useStore } from '@/data/persistedStore';
 import { planStore, profileStore } from '@/data/profileStore';
 import { buildPlan } from '@/domain/plan/engine';
 import { localISODate } from '@/domain/plan/rules';
 import type { CheckIn, HealthSnapshot, ReadinessResult } from '@/domain/types';
+import { SessionFuelCard } from '@/features/session_fuel';
 import { CheckInSheet } from '@/features/today_decision/CheckInSheet';
-import { headline, sessionLine } from '@/features/today_decision/copy';
+import { countdownHeadline, hoursMinutes, phaseWord } from '@/features/today_decision/copy';
 import { phraseDecision, runDecision, type Phrase } from '@/features/today_decision/decide';
 import { DecisionCard } from '@/features/today_decision/DecisionCard';
-import { SessionFuelCard } from '@/features/session_fuel';
+import { RoadChart } from '@/features/today_decision/RoadChart';
+import { planWeeks, totalWeeks, weekNumber } from '@/features/today_decision/road';
+import { CheckInChips, HealthLaterLine, TodayCard } from '@/features/today_decision/TodayCard';
 import { WeekStrip } from '@/features/today_decision/WeekStrip';
 import { color, space, type } from '@/theme/tokens';
 
@@ -62,83 +65,108 @@ export default function TodayScreen() {
   const saveCheckIn = (c: CheckIn) => checkinStore.set((prev) => ({ ...prev, [today]: c }));
   const decided = decisions[today];
 
+  const fuelFor = result?.adjustedSession ?? session;
+  const weekNo = plan ? weekNumber(plan, today) : 0;
+  const weeks = plan ? totalWeeks(plan) : 0;
+  const phase = session?.phase ?? plan?.sessions.find((s) => s.date >= today)?.phase;
+  const eyebrow = [
+    new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
+    plan && weekNo >= 1 && weekNo <= weeks ? `Week ${weekNo} of ${weeks}` : null,
+    phaseWord(phase) || null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const thisWeek = plan ? planWeeks(plan).find((w) => w.no === weekNo) : undefined;
+  const resetCheckIn = () => {
+    checkinStore.set((prev) => {
+      const next = { ...prev };
+      delete next[today];
+      return next;
+    });
+    decisionStore.set((prev) => {
+      const next = { ...prev };
+      delete next[today];
+      return next;
+    });
+  };
+
   return (
     <Screen>
-      <Caption>{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</Caption>
-      <H1>{headline(plan, today, session)}</H1>
-
-      {!checkIn ? (
-        <Card>
-          <Body>How do you feel?</Body>
-          <View style={{ flexDirection: 'row', gap: space.sm }}>
-            <Chip label="Good" onPress={() => saveCheckIn({ date: today, energy: 'high', soreness: 0 })} />
-            <Chip label="Tired" onPress={() => setSheet('tired')} />
-            <Chip label="Sore" onPress={() => setSheet('sore')} />
-          </View>
-        </Card>
-      ) : result ? (
-        <>
-          <DecisionCard result={result} planned={session} explanation={phrase?.text} provider={phrase?.provider} />
-          {decided ? (
-            <Body muted>{decided.accepted ? 'You took today’s call.' : 'You kept the planned session.'}</Body>
-          ) : (
-            result.decision !== 'push' && (
-              <View style={{ gap: space.sm }}>
-                <Button label="Use this" onPress={() => decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: true } }))} />
-                {result.referral !== 'urgent' && (
-                  <Button
-                    label="Keep the plan"
-                    kind="secondary"
-                    onPress={() => decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: false } }))}
-                  />
-                )}
-              </View>
-            )
-          )}
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              checkinStore.set((prev) => {
-                const next = { ...prev };
-                delete next[today];
-                return next;
-              });
-              decisionStore.set((prev) => {
-                const next = { ...prev };
-                delete next[today];
-                return next;
-              });
-            }}
-          >
-            <Text style={[type.body, { color: color.accent }]}>Check in again</Text>
-          </Pressable>
-        </>
-      ) : (
-        <Card>
-          <Body muted>Working out today’s call…</Body>
-        </Card>
-      )}
-
-      {!checkIn && (
-        <Card>
-          <Caption>{session?.key ? 'Key session' : 'Today'}</Caption>
-          <Text style={[type.title, type.number, { color: color.text }]}>{sessionLine(session)}</Text>
-        </Card>
-      )}
-
-      {(() => {
-        // Fuel follows the session Today actually recommends (downgraded if readiness said so).
-        const fuelFor = result?.adjustedSession ?? session;
-        return fuelFor && fuelFor.discipline !== 'rest' ? <SessionFuelCard session={fuelFor} /> : null;
-      })()}
-
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-        <ConceptBadge label="Health Connect: later" />
-        <Body muted>No wearable data yet: today’s call uses your check-in.</Body>
+      <View style={styles.header}>
+        <Eyebrow style={type.number}>{eyebrow}</Eyebrow>
+        <H1 style={type.number}>{countdownHeadline(plan, today)}</H1>
       </View>
 
+      <TodayCard
+        session={session}
+        date={today}
+        hideStart={result?.referral === 'urgent'}
+        checkIn={
+          !checkIn ? (
+            <CheckInChips
+              onGood={() => saveCheckIn({ date: today, energy: 'high', soreness: 0 })}
+              onTired={() => setSheet('tired')}
+              onSore={() => setSheet('sore')}
+            />
+          ) : !result ? (
+            <Footnote>Working out today’s call…</Footnote>
+          ) : null
+        }
+        decision={
+          result ? (
+            <View style={{ gap: space.sm }}>
+              <DecisionCard result={result} planned={session} explanation={phrase?.text} provider={phrase?.provider}>
+                {decided ? (
+                  <Text style={[type.footnote, { color: color.text }]}>
+                    {decided.accepted ? 'You took today’s call.' : 'You kept the planned session.'}
+                  </Text>
+                ) : result.decision !== 'push' ? (
+                  <View style={styles.actions}>
+                    <Button
+                      label="Use this"
+                      onPress={() => decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: true } }))}
+                      style={{ flex: 1 }}
+                    />
+                    {result.referral !== 'urgent' && (
+                      <Button
+                        label="Keep the plan"
+                        kind="secondary"
+                        onPress={() => decisionStore.set((d) => ({ ...d, [today]: { decision: result.decision, accepted: false } }))}
+                        style={{ flex: 1 }}
+                      />
+                    )}
+                  </View>
+                ) : null}
+              </DecisionCard>
+              <Pressable accessibilityRole="button" accessibilityLabel="Check in again" onPress={resetCheckIn} hitSlop={8} style={styles.again}>
+                <Text style={[type.subhead, { color: color.accent }]}>Check in again</Text>
+              </Pressable>
+            </View>
+          ) : null
+        }
+      />
+
+      {/* Fuel follows the session Today actually recommends (downgraded if readiness said so). */}
+      {fuelFor && fuelFor.discipline !== 'rest' ? <SessionFuelCard session={fuelFor} /> : null}
+
+      <HealthLaterLine />
+
+      {plan ? (
+        <View style={styles.stack}>
+          <SectionHeader title="Road to race day" action="Plan" onAction={() => router.push('/plan' as never)} />
+          <Card style={{ padding: space.xl, gap: space.lg }}>
+            <RoadChart plan={plan} today={today} />
+            {thisWeek ? (
+              <Footnote style={type.number}>
+                {[`Week ${thisWeek.no}`, phaseWord(thisWeek.phase), `${hoursMinutes(thisWeek.minutes)} planned`].filter(Boolean).join(' · ')}
+              </Footnote>
+            ) : null}
+          </Card>
+        </View>
+      ) : null}
+
       {plan && <WeekStrip sessions={plan.sessions} today={today} />}
-      {plan?.feasibilityNote ? <Body muted>{plan.feasibilityNote}</Body> : null}
+      {plan?.feasibilityNote ? <Footnote style={{ paddingHorizontal: space.lg }}>{plan.feasibilityNote}</Footnote> : null}
 
       <CheckInSheet
         key={sheet ?? 'closed'}
@@ -154,3 +182,10 @@ export default function TodayScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  header: { paddingHorizontal: space.xs, gap: 2 },
+  stack: { gap: space.sm },
+  actions: { flexDirection: 'row', gap: 10, marginTop: space.xs },
+  again: { alignSelf: 'flex-start', minHeight: 32, justifyContent: 'center', paddingHorizontal: space.xs },
+});

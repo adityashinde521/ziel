@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Body, Button, Caption, Chip, H2 } from '@/components/ui';
+import { Body, Button, Chip, Eyebrow, H2 } from '@/components/ui';
 import type { CheckIn, ISODate } from '@/domain/types';
 import { color, radius, space, type } from '@/theme/tokens';
 
@@ -44,35 +44,36 @@ export function CheckInSheet({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onCancel}>
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
+          <View style={styles.grab} />
           <View style={styles.header}>
             <H2>{start === 'sore' ? 'Sore today' : 'Tired today'}</H2>
-            <Pressable accessibilityRole="button" onPress={onCancel} hitSlop={12}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Cancel" onPress={onCancel} hitSlop={12}>
               <Text style={[type.headline, { color: color.accent }]}>Cancel</Text>
             </Pressable>
           </View>
 
-          <Caption>How sore are your legs? (0 none … 10 very)</Caption>
+          <Eyebrow>How sore are your legs? (0 none … 10 very)</Eyebrow>
           <View style={styles.wrap}>
             {SORENESS.map((n) => (
               <Chip key={n} label={String(n)} selected={soreness === n} onPress={() => setSoreness(n)} />
             ))}
           </View>
 
-          <Caption>Sleep last night</Caption>
+          <Eyebrow>Sleep last night</Eyebrow>
           <View style={styles.wrap}>
             {SLEEP.map((s) => (
               <Chip key={s.label} label={s.label} selected={sleep === s.value} onPress={() => setSleep(s.value)} />
             ))}
           </View>
 
-          <Caption>Pain anywhere?</Caption>
+          <Eyebrow>Pain anywhere?</Eyebrow>
           <View style={styles.wrap}>
             {PAIN.map((p) => (
               <Chip key={p.label} label={p.label} selected={pain === p.value} onPress={() => setPain(p.value)} />
             ))}
           </View>
 
-          <Caption>Feeling ill (fever, cold, stomach)?</Caption>
+          <Eyebrow>Feeling ill (fever, cold, stomach)?</Eyebrow>
           <View style={styles.wrap}>
             <Chip label="No" selected={!ill} onPress={() => setIll(false)} />
             <Chip label="Yes" selected={ill} onPress={() => setIll(true)} />
@@ -91,7 +92,8 @@ export function CheckInSheet({
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.55)' },
-  sheet: { backgroundColor: color.card, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: space.lg, gap: space.md, paddingBottom: space.xxl },
+  sheet: { backgroundColor: color.card, borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card, padding: space.lg, paddingTop: space.sm, gap: space.md, paddingBottom: space.xxl },
+  grab: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, backgroundColor: color.track },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });
