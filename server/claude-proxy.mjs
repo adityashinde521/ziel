@@ -13,7 +13,25 @@
  *      ANTHROPIC_BASE_URL (default https://api.anthropic.com; for tests).
  */
 import { Buffer } from 'node:buffer';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+/*
+ * Backends:
+ *   api  Messages API with ANTHROPIC_API_KEY (pilot with real users needs this).
+ *   cli  Claude Code headless (`claude -p`) on the developer's own login (Pro/Max subscription).
+ *        For the developer's personal smoke tests only, never for other people's traffic.
+ *        Runs in an empty temp dir with tools, MCP and project settings off, no session saved.
+ * ZIEL_CLAUDE_BACKEND=api|cli; default: api when ANTHROPIC_API_KEY is set, else cli.
+ */
+const BACKEND = process.env.ZIEL_CLAUDE_BACKEND ?? (process.env.ANTHROPIC_API_KEY ? 'api' : 'cli');
+const CLAUDE_BIN = process.env.ZIEL_CLAUDE_BIN ?? 'claude';
+const CLI_MODEL = process.env.ZIEL_CLAUDE_CLI_MODEL ?? 'sonnet';
+let cliOk;
+let cliCwd;
 
 const PORT = Number(process.env.PORT ?? 8787);
 const MODEL = process.env.ZIEL_CLAUDE_MODEL ?? 'claude-sonnet-5-5';
@@ -137,6 +155,91 @@ async function complete(body) {
   return out;
 }
 
+function cliAvailable() {
+  if (cliOk === undefined) {
+    const r = spawnSync(CLAUDE_BIN, ['--version'], { encoding: 'utf8', timeout: 10_000 });
+    cliOk = r.status === 0;
+  }
+  return cliOk;
+}
+
+function backendReady() {
+  return BACKEND === 'api' ? Boolean(process.env.ANTHROPIC_API_KEY) : cliAvailable();
+}
+
+/** The CLI takes one prompt: earlier turns become a short transcript, the last user turn is answered. */
+export function renderTranscript(messages) {
+  if (messages.length === 1) return messages[0].content;
+  const turns = messages.map((m) => `${m.role === 'user' ? 'Athlete' : 'Coach'}: ${m.content}`).join('\n\n');
+  return `Conversation so far, oldest first:\n\n${turns}\n\nReply to the athlete's last message only.`;
+}
+
+async function completeViaCli(body) {
+  cliCwd ??= mkdtempSync(join(tmpdir(), 'ziel-cli-'));
+  const args = [
+    '-p',
+    '--output-format', 'json',
+    '--model', CLI_MODEL,
+    '--tools', '',
+    '--setting-sources', 'local',
+    '--strict-mcp-config',
+    '--no-session-persistence',
+    '--system-prompt', body.system,
+  ];
+  if (body.schema) args.push('--json-schema', JSON.stringify(body.schema));
+  // Never hand an API key to the CLI: this backend must run on the developer's own login.
+  const env = { ...process.env };
+  delete env.ANTHROPIC_API_KEY;
+
+  const raw = await new Promise((resolve, reject) => {
+    const child = spawn(CLAUDE_BIN, args, { cwd: cliCwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '';
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(Object.assign(new Error('timeout'), { status: 504, errorType: 'timeout' }));
+    }, UPSTREAM_TIMEOUT_MS + 6_000);
+    child.stdout.on('data', (d) => (out += d));
+    child.on('error', (e) => {
+      clearTimeout(timer);
+      reject(Object.assign(e, { status: 502, errorType: 'cli_spawn' }));
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (code !== 0 && !out) return reject(Object.assign(new Error('cli'), { status: 502, errorType: `cli_exit_${code}` }));
+      resolve(out);
+    });
+    child.stdin.end(renderTranscript(body.messages));
+  });
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw Object.assign(new Error('bad_cli_output'), { status: 502, errorType: 'bad_cli_output' });
+  }
+  if (data.is_error) throw Object.assign(new Error('cli_error'), { status: 502, errorType: data.subtype ?? 'cli_error' });
+  const u = data.usage ?? {};
+  const model = Object.keys(data.modelUsage ?? {})[0] ?? CLI_MODEL;
+  const out = {
+    text: String(data.result ?? '').trim(),
+    inputTokens: (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0),
+    outputTokens: u.output_tokens ?? 0,
+    model,
+    stopReason: data.stop_reason,
+  };
+  if (body.schema) {
+    out.json = data.structured_output;
+    if (out.json === undefined) {
+      try {
+        out.json = JSON.parse(out.text);
+      } catch {
+        throw Object.assign(new Error('bad_json'), { status: 502, errorType: 'bad_json' });
+      }
+    }
+  }
+  return out;
+}
+
 export function createProxy() {
   return createServer(async (req, res) => {
     const started = Date.now();
@@ -147,11 +250,11 @@ export function createProxy() {
         return res.end();
       }
       if (req.method === 'GET' && url === '/health') {
-        const ok = Boolean(process.env.ANTHROPIC_API_KEY);
-        return send(res, ok ? 200 : 503, { ok, model: MODEL });
+        const ok = backendReady();
+        return send(res, ok ? 200 : 503, { ok, backend: BACKEND, model: BACKEND === 'api' ? MODEL : CLI_MODEL });
       }
       if (req.method === 'POST' && url === '/v1/complete') {
-        if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: 'no_api_key' });
+        if (!backendReady()) return send(res, 503, { error: BACKEND === 'api' ? 'no_api_key' : 'no_claude_cli' });
         let body;
         try {
           body = JSON.parse(await readBody(req));
@@ -167,7 +270,7 @@ export function createProxy() {
           log({ route: 'complete', status: 400, invalid, ms: Date.now() - started });
           return send(res, 400, { error: 'invalid_request', field: invalid });
         }
-        const out = await complete(body);
+        const out = BACKEND === 'api' ? await complete(body) : await completeViaCli(body);
         log({
           route: 'complete',
           skill: body.skill,
@@ -193,6 +296,10 @@ export function createProxy() {
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop());
 if (isMain) {
   createProxy().listen(PORT, '0.0.0.0', () => {
-    console.log(`[proxy] listening on :${PORT} model=${MODEL} effort=${EFFORT} fallbacks=${FALLBACKS} key=${process.env.ANTHROPIC_API_KEY ? 'set' : 'MISSING'}`);
+    const detail =
+      BACKEND === 'api'
+        ? `model=${MODEL} effort=${EFFORT} fallbacks=${FALLBACKS} key=${process.env.ANTHROPIC_API_KEY ? 'set' : 'MISSING'}`
+        : `model=${CLI_MODEL} claude_cli=${cliAvailable() ? 'ok' : 'MISSING'} (your Claude login; personal testing only)`;
+    console.log(`[proxy] listening on :${PORT} backend=${BACKEND} ${detail}`);
   });
 }
