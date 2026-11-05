@@ -1,0 +1,12 @@
+# Local trace collector + viewer for Ziel dev builds.
+# Jaeger all-in-one accepts OTLP/HTTP on 4318 and serves the UI on 16686. In-memory only: traces vanish on stop.
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    container_name: ziel-jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686" # UI
+      - "4318:4318"   # OTLP/HTTP (the app posts JSON to /v1/traces)
+    restart: unless-stopped
