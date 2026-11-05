@@ -1,5 +1,6 @@
+import { profileStore } from '@/data/profileStore';
 import { logOutbound } from '@/data/transparencyLog';
-import { sanitizeForCloud } from '@/domain/sanitizer';
+import { personalValuesOf, registerPersonalValues, sanitizeForCloud } from '@/domain/sanitizer';
 
 import type { CoachModel, CompletionRequest, CompletionResult } from './coachModel';
 
@@ -65,6 +66,9 @@ export class ClaudeProvider implements CoachModel {
   }
 
   async complete<T = unknown>(req: CompletionRequest): Promise<CompletionResult<T>> {
+    // Register the athlete's free-text values (motive, dislikes) so any request containing them is blocked.
+    const profile = profileStore.get();
+    if (profile) registerPersonalValues(personalValuesOf(profile));
     const sanitized = sanitizeForCloud(req);
     logOutbound({
       endpoint: 'claude_proxy',

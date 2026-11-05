@@ -13,6 +13,7 @@ import { CheckInSheet } from '@/features/today_decision/CheckInSheet';
 import { headline, sessionLine } from '@/features/today_decision/copy';
 import { phraseDecision, runDecision, type Phrase } from '@/features/today_decision/decide';
 import { DecisionCard } from '@/features/today_decision/DecisionCard';
+import { SessionFuelCard } from '@/features/session_fuel';
 import { WeekStrip } from '@/features/today_decision/WeekStrip';
 import { color, space, type } from '@/theme/tokens';
 
@@ -125,7 +126,11 @@ export default function TodayScreen() {
         </Card>
       )}
 
-      {/* FUEL_CARD_SLOT */}
+      {(() => {
+        // Fuel follows the session Today actually recommends (downgraded if readiness said so).
+        const fuelFor = result?.adjustedSession ?? session;
+        return fuelFor && fuelFor.discipline !== 'rest' ? <SessionFuelCard session={fuelFor} /> : null;
+      })()}
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
         <ConceptBadge label="Health Connect: later" />

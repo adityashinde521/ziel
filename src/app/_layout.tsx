@@ -1,10 +1,14 @@
+import Constants from 'expo-constants';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { initStorage } from '@/data/storage';
+import { initTelemetry } from '@/telemetry/otel';
 import { color } from '@/theme/tokens';
 
 initStorage();
+// No-op unless EXPO_PUBLIC_OTLP_URL is set; only allowlisted span attributes are exported.
+initTelemetry({ appVersion: Constants.expoConfig?.version });
 
 export default function RootLayout() {
   return (
