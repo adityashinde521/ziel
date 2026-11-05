@@ -1,4 +1,5 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
+import { Platform } from 'react-native';
 
 /**
  * Claude as a TEST ORACLE for fast prototyping (plan Part 4). Temporary, development only.
@@ -14,11 +15,15 @@ export function inExpoGo(): boolean {
   return Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 }
 
-/** The oracle is on only when asked for (EXPO_PUBLIC_ORACLE=claude) AND the app is a development run. */
+/**
+ * The oracle is on only when ALL hold: asked for (EXPO_PUBLIC_ORACLE=claude), a development run, and iOS.
+ * iOS only: the iPhone runs in Expo Go, which cannot load the native model. Android always runs the real
+ * on-device model, so the SLM path is what gets tested there.
+ */
 export function oracleRequested(): boolean {
   const asked = process.env.EXPO_PUBLIC_ORACLE === 'claude';
   const devRun = (typeof __DEV__ !== 'undefined' && __DEV__) || inExpoGo();
-  return asked && devRun;
+  return asked && devRun && Platform.OS === 'ios';
 }
 
 /** Path the dev server forwards to the local Claude proxy (metro.config.js). */
