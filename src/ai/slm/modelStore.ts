@@ -43,7 +43,10 @@ function patch(next: Partial<SlmState>): void {
 
 function progressHandler(): (p: DownloadProgress) => void {
   let last = 0;
-  return ({ bytesWritten, totalBytes }) => {
+  return (p) => {
+    // iOS reports progress as BigInt; JSON (and the persisted store) cannot hold BigInt, so convert first.
+    const bytesWritten = Number(p.bytesWritten);
+    const totalBytes = Number(p.totalBytes);
     const now = Date.now();
     const done = totalBytes > 0 && bytesWritten >= totalBytes;
     if (!done && now - last < PROGRESS_INTERVAL_MS) return;
@@ -123,7 +126,7 @@ export async function startDownload(modelId: string): Promise<void> {
   }));
 
   const file = modelFile(model);
-  if (file.exists && file.size === model.bytes) {
+  if (file.exists && Number(file.size) === model.bytes) {
     await run(model, async () => file, file);
     return;
   }

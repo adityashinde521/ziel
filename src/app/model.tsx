@@ -1,3 +1,4 @@
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { getNetworkStateAsync, NetworkStateType } from 'expo-network';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -15,6 +16,9 @@ import { BackBar, DeviceCard, DownloadPanel, OptionCard } from '@/features/model
 import { defaultTick, largestFirst } from '@/features/model_picker/format';
 import { MODEL_PICKER_EN as S } from '@/features/model_picker/strings';
 import { color, space } from '@/theme/tokens';
+
+/** Running inside the Expo Go app (development preview), not the Ziel build that contains the model runtime. */
+const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 function goBack() {
   if (router.canGoBack()) router.back();
@@ -58,6 +62,12 @@ export default function ModelScreen() {
   const busy = slm.status === 'downloading' || slm.status === 'paused' || slm.status === 'verifying';
   const active = !!choice && slm.selectedId === choice.model.id;
 
+  // Expo Go has no llama.rn native module: a model downloaded here could never run. Stop any download started
+  // before this check existed, so the phone does not fill up with a 1–3 GB file it cannot use.
+  useEffect(() => {
+    if (inExpoGo && busy) run(cancelDownload);
+  }, [busy]);
+
   return (
     <Screen tabBar={false}>
       <BackBar onBack={goBack} />
@@ -88,12 +98,19 @@ export default function ModelScreen() {
             </View>
           ) : null}
 
+          {inExpoGo ? (
+            <View style={styles.cellular}>
+              <Icon name="info" size={16} tint={color.secondary} />
+              <Footnote style={{ flex: 1 }}>{S.expoGo}</Footnote>
+            </View>
+          ) : null}
+
           {choice ? (
             <DownloadPanel
               slm={slm}
               active={active}
               bytes={choice.model.bytes}
-              canDownload={choice.fit !== 'no' && !busy}
+              canDownload={choice.fit !== 'no' && !busy && !inExpoGo}
               actions={{
                 onDownload: () => run(() => startDownload(choice.model.id)),
                 onRetry: () => run(() => startDownload(choice.model.id)),

@@ -20,6 +20,7 @@ export const MODEL_PICKER_EN = {
   wontFit: "Won't fit",
   noneFits: 'No model fits this phone. The offline template still coaches you.',
   cellular: 'You are on mobile data. Download on Wi-Fi.',
+  expoGo: 'This is the Expo Go preview, which cannot run on-device models. Install the Ziel app build to download one. The coach uses the offline template here.',
 
   download: (gb: string) => `Download ${gb} GB`,
   progress: (done: string, total: string) => `${done} of ${total} GB`,
