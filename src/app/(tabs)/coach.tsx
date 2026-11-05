@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { slmStore } from '@/ai/slm/state';
 import { Footnote, H1 } from '@/components/ui';
 import { chatStore, clearRedFlag, safetyStore } from '@/data/chatStore';
 import { useStore } from '@/data/persistedStore';
@@ -10,6 +11,7 @@ import { profileStore } from '@/data/profileStore';
 import type { ChatMessage, Lang } from '@/domain/types';
 import { Composer, composerBottomOffset, EmptyChat, MessageBubble, RedFlagBanner, useKeyboardOpen } from '@/features/coach_chat/components';
 import { sendCoachMessage } from '@/features/coach_chat/engine';
+import { ChooseModelHint } from '@/features/model_picker/components';
 import { color, space } from '@/theme/tokens';
 
 function openEmergency(card?: string, lang?: Lang) {
@@ -21,6 +23,7 @@ export default function CoachScreen() {
   const messages = useStore(chatStore);
   const safety = useStore(safetyStore);
   const profile = useStore(profileStore);
+  const slm = useStore(slmStore);
   const lang: Lang = profile?.language ?? 'en';
   const [busy, setBusy] = useState(false);
   const list = useRef<FlatList<ChatMessage>>(null);
@@ -61,7 +64,12 @@ export default function CoachScreen() {
           keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => <MessageBubble message={item} onOpenEmergency={() => openEmergency(safety.cardId, lang)} />}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
-          ListEmptyComponent={<EmptyChat lang={lang} disabled={busy} onPick={onSend} />}
+          ListEmptyComponent={
+            <>
+              <EmptyChat lang={lang} disabled={busy} onPick={onSend} />
+              {slm.status !== 'ready' ? <ChooseModelHint /> : null}
+            </>
+          }
         />
         <View style={[styles.composerWrap, { paddingBottom: bottom }]}>
           <Composer busy={busy} lang={lang} onSend={onSend} />

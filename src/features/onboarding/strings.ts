@@ -20,6 +20,11 @@ export const ONBOARDING_EN = {
   start: "Let's start",
   demoLena: 'Demo: Lena',
 
+  deviceTitle: 'Your coach runs on this phone',
+  deviceHelp: 'Pick a model once on Wi-Fi. Then the coach works in flight mode, and nothing you say leaves the phone.',
+  chooseModel: 'Choose a model',
+  later: 'Later',
+
   ageTitle: 'When were you born?',
   ageHelp: 'Only the year. It sets the safe limits of your plan.',
   yearLabel: 'Year of birth',

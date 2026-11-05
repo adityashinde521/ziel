@@ -41,7 +41,7 @@ import { ONBOARDING_EN as S } from '@/features/onboarding/strings';
 import { factRow } from '@/features/onboarding/summaryRows';
 import { color, space, type } from '@/theme/tokens';
 
-const STEPS = ['welcome', 'age', 'event', 'date', 'fitness', 'days', 'health', 'needs', 'adaptive', 'food', 'motive', 'summary'] as const;
+const STEPS = ['welcome', 'device', 'age', 'event', 'date', 'fitness', 'days', 'health', 'needs', 'adaptive', 'food', 'motive', 'summary'] as const;
 type Step = (typeof STEPS)[number];
 
 const EVENTS = Object.keys(S.events) as EventId[];
@@ -163,6 +163,25 @@ export default function OnboardingScreen() {
             <Panel icon="lock">
               <PanelText>{S.privacy}</PanelText>
             </Panel>
+          </StepLayout>
+        )}
+
+        {step === 'device' && (
+          <StepLayout
+            footer={
+              <>
+                <TextButton label={S.later} onPress={next} />
+                <Button
+                  label={S.chooseModel}
+                  onPress={() => {
+                    next();
+                    router.push('/model');
+                  }}
+                />
+              </>
+            }
+          >
+            <StepHeader title={S.deviceTitle} help={S.deviceHelp} />
           </StepLayout>
         )}
 

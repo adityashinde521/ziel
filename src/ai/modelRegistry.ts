@@ -1,9 +1,14 @@
 import { ClaudeProvider } from './claudeProvider';
 import type { CoachModel, CompletionRequest, CompletionResult, SkillId } from './coachModel';
+import { getSlmProvider } from './slmProvider';
 
 /**
- * Picks the language model for a turn: Claude (through the proxy) when reachable, otherwise the offline
- * template. Availability is cached for 30 s so a dead proxy costs one 1.5 s probe per 30 s, not per message.
+ * Picks the language model for a turn. The product is SLM-driven:
+ *   1. Claude, ONLY when `EXPO_PUBLIC_ORACLE=claude` (dev test oracle) and the proxy answers;
+ *   2. the on-device SLM when a verified model is ready;
+ *   3. the offline template.
+ * Without the oracle env the Claude provider is never probed, so release builds make no network call here.
+ * Oracle availability is cached for 30 s so a dead proxy costs one 1.5 s probe per 30 s, not per message.
  */
 
 /** Marker the coach_chat prompt puts in the system prompt so the template can answer in German. */
@@ -22,7 +27,7 @@ const TEMPLATES: Record<'en' | 'de', Partial<Record<SkillId, string>> & { defaul
   },
 };
 
-/** Safe canned reply, no numbers, no advice. Used offline and when the cloud call fails. */
+/** Safe canned reply, no numbers, no advice. Used offline and when a model call fails. */
 export class TemplateModel implements CoachModel {
   readonly id = 'template' as const;
 
@@ -41,28 +46,58 @@ export class TemplateModel implements CoachModel {
 
 const CACHE_MS = 30_000;
 
-let claude: CoachModel = new ClaudeProvider();
 const template = new TemplateModel();
+/** Test override of the oracle; when set, the oracle counts as enabled regardless of the env. */
+let cloudOverride: CoachModel | undefined;
+let claude: CoachModel | undefined;
+/** Test override of the on-device provider; undefined → the shared SlmProvider. */
+let slmOverride: CoachModel | undefined;
 let cache: { at: number; available: boolean } | undefined;
 
+function oracleEnabled(): boolean {
+  return cloudOverride !== undefined || process.env.EXPO_PUBLIC_ORACLE === 'claude';
+}
+
+function oracle(): CoachModel {
+  if (cloudOverride) return cloudOverride;
+  claude ??= new ClaudeProvider();
+  return claude;
+}
+
+function slm(): CoachModel {
+  return slmOverride ?? getSlmProvider();
+}
+
 export async function getCoachModel(now: number = Date.now()): Promise<CoachModel> {
-  if (!cache || now - cache.at > CACHE_MS) {
-    cache = { at: now, available: await claude.isAvailable() };
+  if (oracleEnabled()) {
+    const cloud = oracle();
+    if (!cache || now - cache.at > CACHE_MS) {
+      cache = { at: now, available: await cloud.isAvailable() };
+    }
+    if (cache.available) return cloud;
   }
-  return cache.available ? claude : template;
+  const local = slm();
+  if (await local.isAvailable()) return local;
+  return template;
 }
 
 export function getTemplateModel(): CoachModel {
   return template;
 }
 
-/** Mark the cloud provider unavailable after a failed call (until the cache expires). */
+/** Mark the oracle unavailable after a failed call (until the cache expires). */
 export function markUnavailable(now: number = Date.now()): void {
   cache = { at: now, available: false };
 }
 
-/** Tests: swap the cloud provider and clear the cache. */
+/** Tests: swap the oracle (and enable it) and clear the cache. No argument → back to the env default. */
 export function setCloudModelForTests(next?: CoachModel): void {
-  claude = next ?? new ClaudeProvider();
+  cloudOverride = next;
+  claude = undefined;
   cache = undefined;
+}
+
+/** Tests: swap the on-device provider. No argument → the shared SlmProvider. */
+export function setSlmForTests(next?: CoachModel): void {
+  slmOverride = next;
 }

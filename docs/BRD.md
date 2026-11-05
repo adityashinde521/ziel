@@ -1,7 +1,9 @@
 # Ziel for Android: Business Requirements Document
 
 **Version 1.0 · 5 Nov 2026 · living document.** Owner: Aditya Shinde. Sponsor: falkemedia (Digital Challenge 2026, Kiel).
-Built from the code on `10-ux-midnight-volt` and its test results, the approved plan (`docs/plan/2026-11-05-final-approach.md`) and the Ziel evidence register. Architecture: [`docs/architecture/ziel-architecture.html`](architecture/ziel-architecture.html).
+Built from the code on `10-ux-midnight-volt` and its test results, the approved plan (`docs/plan/2026-11-05-final-approach.md`) and the Ziel evidence register. Architecture: [`docs/architecture/ziel-architecture.html`](architecture/ziel-architecture.html). Technical documentation: [`docs/tech/TECHNICAL.md`](tech/TECHNICAL.md).
+
+**Model principle (5 Nov 2026).** Ziel is SLM-driven: the language model runs on the phone. Claude is only a development test oracle (golden cases, comparison, gates); it is never in a release build.
 
 **Status labels:** **Live** (in code, tested, on screen) · **Mock** (works, fake data, badged on screen) · **Concept** (designed, not built) · **Planned** (issue open, not started).
 **Claim labels:** *verified* (source checked) · *estimate* · *hypothesis* (to test) · *open* (undecided).
@@ -49,15 +51,15 @@ Built from the code on `10-ux-midnight-volt` and its test results, the approved 
 
 ## 3. Scope
 
-**In (backup demo, 7 Nov 2026):** Android via Expo (also runs on iOS in Expo Go); running 5 km to marathon, HYROX, sprint and Olympic triathlon, cycling; English UI; Claude as the language model behind the sanitizer; mock recipes in falkemedia's API shape.
-**Next (18 Dec 2026):** on-device model, Health Connect data, German UI.
+**In (backup demo, 7 Nov 2026):** Android via Expo (also runs on iOS in Expo Go); running 5 km to marathon, HYROX, sprint and Olympic triathlon, cycling; English UI; the on-device language model (SLM, F10) chosen on the phone and downloaded once before the demo; the demo runs in **flight mode on an Android phone**; mock recipes in falkemedia's API shape. Claude is a development test oracle only.
+**Next (18 Dec 2026):** Health Connect data, German UI, skill promotion from on-device bench results.
 **Out:** medical diagnosis or treatment; human coach in the loop (H7, B2B coach cohort, is a later channel); multiple events at once; calories, BMI or weight targets.
 
 ---
 
 ## 4. Features
 
-Each feature is a **coach skill** with a fixed contract in `src/features/skills.ts`: what code computes, what the model does, the spans it emits and the gates that decide when it moves from Claude to the on-device model.
+Each feature is a **coach skill** with a fixed contract in `src/features/skills.ts`: what code computes, what the model does, the spans it emits and the gates that decide when its language step is promoted to the on-device model. Claude is the test oracle that produces reference answers for those gates.
 
 ### F1 · Onboarding and the plan to race day · Live · issue #2
 
@@ -88,7 +90,7 @@ Each feature is a **coach skill** with a fixed contract in `src/features/skills.
 **Athlete job.** "Should I push, hold back or rest today, and why?"
 **Need.** The brief: wearable data rarely turns into a concrete decision. Athletes want their own feeling to count (Reddit research).
 
-**What it does.** A check-in (Good · Tired · Sore, with sleep, soreness, pain, illness) plus Health data when available feeds `assessReadiness` (handoff §5.3). The result is **Push / Steady / Protect** with reasons in words and the adjusted session. The model writes one sentence explaining it; if no model is reachable, a sentence is built from the reason ids. Accept ("Use this") or keep the plan; both are recorded.
+**What it does.** A check-in (Good · Tired · Sore, with sleep, soreness, pain, illness) plus Health data when available feeds `assessReadiness` (handoff §5.3). The result is **Push / Steady / Protect** with reasons in words and the adjusted session. The on-device model writes one sentence explaining it; if no model is ready, a sentence is built from the reason ids. Accept ("Use this") or keep the plan; both are recorded.
 
 **Requirements.**
 | ID | Requirement |
@@ -155,24 +157,24 @@ Each feature is a **coach skill** with a fixed contract in `src/features/skills.
 **Telemetry.** `skill.session_fuel.lab_log` (logged, GI band).
 **Open.** Three thresholds are product choices (*needs review*): during-carbs line from 75 min, floor 20 g/h, a log counts toward a raise only if ≥ target − 5 g/h was taken.
 
-### F6 · A coach you can tell anything · Live (Claude) · issue #5
+### F6 · A coach you can tell anything · Live (on-device model in progress) · issues #5, #9
 
 **Athlete job.** "Ask about my plan, food or a bad week, in my words, without wondering who reads it."
 **Need.** 32% already ask chatbots about health and 77% worry about it (R01); the one target-group interviewee used ChatGPT for race fuelling.
 
-**What it does.** Chat with the coach. Every message passes the Safety Guard first (F7). A short system prompt plus a sanitized facts block (age band, "race in N weeks", today's session) goes to the model; the last 6 turns are sent. The output guard removes sentences that diagnose, give calories, change medication, name an allergen the athlete has, or contain a number not in the allowed set. Each reply shows its provider: Claude · pilot, or Offline template.
+**What it does.** Chat with the coach. Every message passes the Safety Guard first (F7). Code then checks for a plan change ("only 30 min tomorrow") and offers the change screen instead of a model reply. Otherwise a short system prompt, a facts block (age band, "race in N weeks", today's session) and the last 6 turns go to the on-device model; nothing leaves the phone. The output guard removes sentences that diagnose, give calories, change medication, name an allergen the athlete has, or contain a number not in the allowed set. Each reply shows its provider: On device · model name, or Offline template (Claude · test oracle in development builds only).
 
 **Requirements.**
 | ID | Requirement |
 |---|---|
 | F6.1 | Emergency and urgent messages never reach the model and are left out of later history |
 | F6.2 | Replies ≤ 4 sentences, the user's language, no diagnosis, no calories, no new numbers |
-| F6.3 | Works offline with a safe template reply |
+| F6.3 | Works in flight mode: the on-device model answers; without a ready model a safe template answers |
 | F6.4 | Chat history persists on the phone; deleted by "Delete everything" |
 
 **Gates.** Guard tests (**met**); live `guard.violations = 0`; `sanitizer.personal_fields_out = 0`.
 **Telemetry.** `skill.coach_chat.safety`, `.reply`, `.guard` (severity, latency, guard violations, provider). Never message text.
-**Model path.** Dev and pilot: Claude Sonnet 5.5 through the proxy (API key, or the developer's own Claude login for personal testing). Release: on-device model (F10).
+**Model path.** Release and demo: the on-device model (F10), no network. Development only: Claude Sonnet 5.5 through the proxy as a test oracle, behind the sanitizer and the transparency log, active only when the proxy URL is set at bundle time.
 **Open.** Replies are not streamed; citation chips and the grounding gate for extracted facts are not built.
 
 ### F7 · Safety Guard · Live · issue #5
@@ -201,15 +203,35 @@ Each feature is a **coach skill** with a fixed contract in `src/features/skills.
 
 ### F9 · Telemetry and the improvement loop · Live (dev) · issues #6, #7
 
-**Purpose.** The evidence that moves a skill from Claude to the on-device model, and the pilot's measure of whether features help.
+**Purpose.** The evidence that promotes a skill's language step to the on-device model, and the pilot's measure of whether features help.
 **What it does.** Every skill step runs inside `withSpan`; only allowlisted attributes (enums, counts, timings) survive, enforced by a unit test. When `EXPO_PUBLIC_OTLP_URL` is set, a fetch-based OTLP/JSON exporter sends spans to a collector (Jaeger for dev). The You screen lists the last 20 spans so a juror can see exactly what is measured.
-**Loop.** Gate regression in the live feed → fix (prompt, schema, rule) → re-run evals on Claude → re-test on the SLM → re-promote.
+**Loop.** Claude oracle → golden cases → on-device bench → gates → promote, or fix (prompt, schema, rule) and repeat. A gate regression in live spans also starts a fix.
 
-### F10 · On-device model · Planned · issue #9
+### F10 · On-device model · In progress · issue #9
 
-**What it will do.** `SlmProvider` on llama.rn with a GGUF model (Qwen3.5-2B Q4 first, Apache-2.0; Gemma 4 E2B on ≥ 12 GB devices), downloaded on first run, never bundled. Context 2048, one context at a time, unloaded in the background. Shadow replay runs after a turn on charger and Wi-Fi, never as a second live inference. A skill is promoted when its gates pass.
+**Athlete job.** "Coach me without sending my words anywhere, even in flight mode."
+**What it does.** The language model runs on the phone through `SlmProvider` on llama.rn 0.12.9 with a GGUF Q4_0 file. The model screen reads the phone's RAM, free disk and CPU, marks each option *fits*, *tight* or *won't fit*, and badges the largest model that fits as **Recommended**. The athlete downloads it once (Wi-Fi), the app checks its SHA-256 against the pinned catalog, and from then on chat and the Today explanation work with no network. Context 2048, one context at a time, released in the background. Without a ready model a safe template answers.
+
+| Tier | Model (pinned in `src/ai/slm/catalog.ts`) | File size | Licence | Good at |
+|---|---|---|---|---|
+| Compact | Qwen3.5 0.8B Q4_0 | 507,154,688 bytes | Apache-2.0 | Short explanations on phones with little memory |
+| Balanced | Qwen3.5 2B Q4_0 | 1,214,873,856 bytes | Apache-2.0 | Chat replies and plan changes from the athlete's words |
+| Best | Gemma 4 E2B QAT Q4_0 | 3,349,516,256 bytes | Apache-2.0 | Best German, safest chat answers |
+
+**Requirements.**
+| ID | Requirement |
+|---|---|
+| F10.1 | Recommended = the largest model whose RAM need (file × 1.2 + KV cache + 2 GB) fits and whose file × 1.2 fits on disk |
+| F10.2 | A file whose SHA-256 does not match the catalog is deleted and never loaded |
+| F10.3 | No network call on the model path; nothing is sanitized or logged because nothing leaves |
+| F10.4 | Code still computes every number and decision; the output guard runs on every reply |
+| F10.5 | Speed is measured on the phone and shown in spans (`model.first_token_ms`, `model.latency_ms`), never claimed in advance |
+
+**Role of Claude.** Development test oracle only: it produces reference answers for golden cases, and a skill is promoted to the on-device model when its gates pass on the phone. Claude is never in a release build.
+**Demo (7 Nov 2026).** Android phone (EAS APK), model downloaded beforehand, demo run in **flight mode**.
 **Why it matters.** Near-zero inference cost per user, offline coaching, and the strongest version of the privacy promise.
-**Dependency.** A development build (llama.rn has native code; Expo Go cannot run it).
+**Dependency.** A development or preview build (llama.rn has native code; Expo Go cannot run it).
+**Open.** On-device bench, `eas.json` and the llama.rn config plugin are not yet in the repo; speed and battery not yet measured.
 
 ---
 
@@ -223,12 +245,12 @@ Midnight/Volt design system from the team's UX spec §3 and artboards: dark grou
 
 | Area | Requirement |
 |---|---|
-| Privacy | Personal data stays on the phone by default; only sanitized facts leave, each logged |
+| Privacy | Personal data stays on the phone; nothing leaves by default; in development builds only sanitized facts reach the Claude oracle, each logged |
 | Safety | No diagnosis; deterministic red-flag screening before any model; safety never behind a paywall |
-| Performance | Coach reply ≤ 15 s timeout (Claude path measured 3–6 s); on-device first token ≤ 1.5 s (gate for F10) |
-| Offline | Plan, Today, fuel, change and safety work offline; chat falls back to a template |
+| Performance | On-device first token p50 ≤ 1.5 s (gate for F10); speed is measured on the phone and shown in spans, never claimed in advance |
+| Offline | Every feature works in flight mode: plan, Today, fuel, change and safety are code; chat and explanations use the on-device model, or a template if no model is installed |
 | Accessibility | Screen-reader labels on every control; text parity for icons; large text (WCAG 2.2 AA target) |
-| Quality | `npx expo lint`, `npx tsc --noEmit`, Jest 439 tests green before merge |
+| Quality | `npx expo lint`, `npx tsc --noEmit`, Jest 448 tests green before merge |
 
 ---
 
@@ -251,8 +273,8 @@ Midnight/Volt design system from the team's UX spec §3 and artboards: dark grou
 | Date | Milestone |
 |---|---|
 | 6 Nov 2026 | Challenge final (iOS demo, pitch) |
-| 7 Nov 2026 | Android backup demo, Claude-backed, mock parts badged (issues #2–#7, #10) |
-| 18 Dec 2026 | On-device model, Health Connect, German UI (#9) |
+| 7 Nov 2026 | Android demo in flight mode with the on-device model, mock parts badged (issues #2–#7, #9, #10) |
+| 18 Dec 2026 | Health Connect, German UI, skill promotion from bench results |
 | Mar 2027 | Closed beta with 10–20 amateurs from falkemedia's base; expert review of rules |
 | Jun 2027 | EU launch EN/DE |
 
@@ -267,7 +289,7 @@ Midnight/Volt design system from the team's UX spec §3 and artboards: dark grou
 | Recipes are mock | `RecipeService` interface; falkemedia export format and rights (*open*) |
 | Model licence for a falkemedia product | Apache-2.0 models (Qwen, Gemma) behind the same interface |
 | Personal data leak through the model path | Sanitizer, registered-value blocking, transparency log, 0-field test |
-| A Max subscription is not for other people's traffic | Proxy's CLI backend is for the developer's own testing; pilot uses an API key |
+| A Max subscription is not for other people's traffic | Claude is a dev test oracle only; the proxy's CLI backend is for the developer's own testing |
 
 ## 10. What may and may not be said
 

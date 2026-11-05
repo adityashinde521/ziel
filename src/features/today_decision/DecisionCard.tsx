@@ -54,7 +54,7 @@ export function DecisionCard({
       {children}
       {provider ? (
         <Text style={[type.caption, { color: color.secondary }]}>
-          {provider === 'template' ? 'Explained by the app (offline template)' : `Explained by the coach model (${provider})`}
+          {provider === 'template' ? 'Explained by the app (offline template)' : provider === 'slm' ? 'Explained on device' : provider === 'claude' ? 'Explained by Claude · test oracle' : `Explained by the coach model (${provider})`}
         </Text>
       ) : null}
     </View>

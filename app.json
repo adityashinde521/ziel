@@ -33,7 +33,7 @@
       [
         "llama.rn",
         {
-          "enableOpenCL": true,
+          "enableOpenCLAndHexagon": true,
           "enableEntitlements": true
         }
       ],

@@ -24,7 +24,7 @@ export function composerBottomOffset(insetBottom: number): number {
 }
 
 const BADGE: Record<NonNullable<ChatMessage['provider']>, string> = {
-  claude: 'Claude · pilot',
+  claude: 'Claude · test oracle',
   template: 'Offline',
   fake: 'Offline',
   slm: 'On device',

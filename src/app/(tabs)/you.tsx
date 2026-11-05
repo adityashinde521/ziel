@@ -3,6 +3,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 
+import { slmStore } from '@/ai/slm/state';
 import { Card, ConceptBadge, Footnote, H1, H2, Row, Screen } from '@/components/ui';
 import { useStore } from '@/data/persistedStore';
 import { planStore, profileStore } from '@/data/profileStore';
@@ -10,6 +11,8 @@ import { summarise, transparencyLog } from '@/data/transparencyLog';
 import { EVENT_NAMES, weeksToGo } from '@/domain/plan';
 import { toSanitizedFacts } from '@/domain/sanitizer';
 import type { AthleteProfile } from '@/domain/types';
+import { statusLine } from '@/features/model_picker/format';
+import { MODEL_PICKER_EN } from '@/features/model_picker/strings';
 import { deleteEverything, exportAllData } from '@/features/privacy/dataControl';
 import { ExpandRow, ExportSheet, OutboundList, PrivacyHeadline, TelemetryList, WhatWeWouldSend } from '@/features/privacy/PrivacySections';
 import { readStoredKey } from '@/features/privacy/storageReader';
@@ -51,6 +54,7 @@ export default function YouScreen() {
   const rows = useStore(transparencyLog);
   const profile = useStore(profileStore);
   const { current: plan } = useStore(planStore);
+  const slm = useStore(slmStore);
   const [tick, setTick] = useState(0);
   const [exportJson, setExportJson] = useState<string | null>(null);
   const [open, setOpen] = useState<Section | null>(null);
@@ -139,6 +143,7 @@ export default function YouScreen() {
       <View style={styles.group}>
         <H2 style={styles.inset}>Data</H2>
         <Card padded={false} style={styles.list}>
+          <Row icon="sparkles" tint={slm.status === 'ready' ? color.accent : undefined} title={MODEL_PICKER_EN.rowTitle} detail={statusLine(slm)} onPress={() => router.push('/model')} />
           <Row icon="heart" title="Devices & Health Connect" detail="Watch and health sync" trailing={<ConceptBadge label="Later" />} />
           <Row
             icon="download"
