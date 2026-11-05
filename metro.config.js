@@ -28,10 +28,11 @@ function forwardToProxy(req, res) {
   req.pipe(upstream);
 }
 
+const previousEnhance = config.server?.enhanceMiddleware;
 config.server = {
   ...config.server,
   enhanceMiddleware: (metroMiddleware, server) => {
-    const base = config.server?.enhanceMiddleware ? config.server.enhanceMiddleware(metroMiddleware, server) : metroMiddleware;
+    const base = previousEnhance ? previousEnhance(metroMiddleware, server) : metroMiddleware;
     return (req, res, next) => {
       if (req.url && (req.url === ORACLE_ROUTE || req.url.startsWith(`${ORACLE_ROUTE}/`))) return forwardToProxy(req, res);
       return base(req, res, next);
