@@ -3,6 +3,7 @@
  * can resume a paused download from the saved `resumeState` and a verified model survives restarts.
  */
 import { Directory, DownloadTask, File, Paths, type DownloadPauseState, type DownloadProgress } from 'expo-file-system';
+import { Platform } from 'react-native';
 
 import { withSpan } from '@/telemetry/span';
 
@@ -12,6 +13,12 @@ import { INITIAL_SLM_STATE, slmStore, type SlmState } from './state';
 const MODELS_DIR = 'models';
 /** At most ~4 progress writes per second (each write persists the store). */
 const PROGRESS_INTERVAL_MS = 250;
+/**
+ * A multi-GB download over venue Wi-Fi drops now and then (OkHttp gives up after 60 s without data).
+ * Android resumes from the partial file with an HTTP Range request, so a drop costs seconds, not the whole file.
+ */
+const RETRY_DELAYS_MS = [2_000, 5_000, 10_000, 20_000, 30_000];
+let retryDelays: readonly number[] = RETRY_DELAYS_MS;
 
 export type ModelErrorCode = 'checksum' | 'network' | 'unknown_model' | 'no_resume' | 'io';
 
@@ -61,6 +68,29 @@ function errorCode(e: unknown): ModelErrorCode {
   return e instanceof ModelError ? e.code : 'network';
 }
 
+/** Short technical reason for the screen ("HTTP 403", "timeout"). Native messages hold no personal data. */
+function errorDetail(e: unknown): string | undefined {
+  if (e instanceof ModelError) return undefined;
+  const msg = e instanceof Error ? e.message : String(e);
+  return msg.replace(/\s+/g, ' ').slice(0, 80) || undefined;
+}
+
+/**
+ * Android only: resume state built from the partial file on disk. The Android native task resumes from a plain
+ * byte offset (`Range: bytes=<size>-`); iOS resume data is opaque, so iOS restarts instead.
+ */
+function partialResume(model: CatalogModel): DownloadPauseState | null {
+  if (Platform.OS !== 'android') return null;
+  const file = modelFile(model);
+  const size = file.exists ? Number(file.size) : 0;
+  if (!(size > 0 && size < model.bytes)) return null;
+  return { url: model.url, fileUri: file.uri, isDirectory: false, resumeData: String(size) };
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function safeDelete(file: File): void {
   try {
     if (file.exists) file.delete();
@@ -76,28 +106,50 @@ async function verify(model: CatalogModel, file: File): Promise<void> {
     safeDelete(file);
     throw new ModelError('checksum');
   }
-  patch({ status: 'ready', verifiedAt: new Date().toISOString(), error: undefined, resumeState: undefined });
+  patch({ status: 'ready', verifiedAt: new Date().toISOString(), error: undefined, errorDetail: undefined, resumeState: undefined });
 }
 
 /**
  * Runs one download step (start or resume) inside the `slm.download` span. `null` from the task means it was
- * paused: `pauseDownload` owns that state change. Errors end in 'failed' with a short code, never thrown.
+ * paused: `pauseDownload` owns that state change. A network drop retries from the partial file (Android) with
+ * backoff; the final error ends in 'failed' with a short code and resume data, so Retry continues, never restarts.
  */
 async function run(model: CatalogModel, step: () => Promise<File | null>, existing?: File): Promise<void> {
   const gen = generation;
-  try {
-    await withSpan('slm.download', { 'model.id': model.id }, async () => {
-      const file = existing ?? (await step());
+  let next = step;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await withSpan('slm.download', { 'model.id': model.id }, async () => {
+        const file = existing ?? (await next());
+        if (gen !== generation) return;
+        if (file == null) return;
+        task?.release();
+        task = null;
+        await verify(model, existing ?? modelFile(model));
+      });
+      return;
+    } catch (e) {
       if (gen !== generation) return;
-      if (file == null) return;
-      task?.release();
       task = null;
-      await verify(model, existing ?? modelFile(model));
-    });
-  } catch (e) {
-    if (gen !== generation) return;
-    task = null;
-    patch({ status: 'failed', error: errorCode(e) });
+      const code = errorCode(e);
+      const resume = code === 'network' ? partialResume(model) : null;
+      if (resume && attempt < retryDelays.length) {
+        patch({ status: 'downloading', error: undefined, errorDetail: `retry ${attempt + 1}: ${errorDetail(e) ?? ''}`.trim() });
+        await sleep(retryDelays[attempt]!);
+        if (gen !== generation || slmStore.get().status !== 'downloading') return;
+        const t = DownloadTask.fromSavable(resume, { onProgress: progressHandler() });
+        task = t;
+        next = () => t.resumeAsync();
+        continue;
+      }
+      patch({
+        status: 'failed',
+        error: code,
+        errorDetail: errorDetail(e),
+        resumeState: resume ? JSON.stringify(resume) : undefined,
+      });
+      return;
+    }
   }
 }
 
@@ -121,6 +173,7 @@ export async function startDownload(modelId: string): Promise<void> {
     bytesTotal: model.bytes,
     verifiedAt: undefined,
     error: undefined,
+    errorDetail: undefined,
     resumeState: undefined,
     templateOnly: false,
   }));
@@ -128,6 +181,14 @@ export async function startDownload(modelId: string): Promise<void> {
   const file = modelFile(model);
   if (file.exists && Number(file.size) === model.bytes) {
     await run(model, async () => file, file);
+    return;
+  }
+  // A partial file from an earlier attempt: continue it (Android) instead of downloading it all again.
+  const partial = partialResume(model);
+  if (partial) {
+    const t = DownloadTask.fromSavable(partial, { onProgress: progressHandler() });
+    task = t;
+    await run(model, () => t.resumeAsync());
     return;
   }
   safeDelete(file);
@@ -159,7 +220,7 @@ export async function resumeDownload(): Promise<void> {
 
   if (task && task.state === 'paused') {
     const t = task;
-    patch({ status: 'downloading', error: undefined });
+    patch({ status: 'downloading', error: undefined, errorDetail: undefined });
     await run(model, () => t.resumeAsync());
     return;
   }
@@ -174,7 +235,7 @@ export async function resumeDownload(): Promise<void> {
     if (saved) {
       const t = DownloadTask.fromSavable(saved, { onProgress: progressHandler() });
       task = t;
-      patch({ status: 'downloading', error: undefined });
+      patch({ status: 'downloading', error: undefined, errorDetail: undefined });
       await run(model, () => t.resumeAsync());
       return;
     }
@@ -253,4 +314,9 @@ export function deleteAllModels(): void {
 export function __resetForTests(): void {
   task = null;
   generation++;
+}
+
+/** Test hook: retry backoff (pass [] to fail at once, [0, 0] for instant retries). */
+export function __setRetryDelaysForTests(delays?: readonly number[]): void {
+  retryDelays = delays ?? RETRY_DELAYS_MS;
 }

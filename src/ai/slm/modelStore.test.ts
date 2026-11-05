@@ -1,6 +1,7 @@
 import { modelById } from './catalog';
 import {
   __resetForTests,
+  __setRetryDelaysForTests,
   cancelDownload,
   chooseTemplateOnly,
   deleteAllModels,
@@ -13,6 +14,13 @@ import {
 } from './modelStore';
 import { INITIAL_SLM_STATE, slmStore } from './state';
 import { recentSpans } from '@/telemetry/span';
+import { Platform } from 'react-native';
+
+const OS = Platform.OS;
+function asAndroid() {
+  Object.defineProperty(Platform, 'OS', { value: 'android', configurable: true });
+}
+afterEach(() => Object.defineProperty(Platform, 'OS', { value: OS, configurable: true }));
 
 /** In-memory expo-file-system: files are { size, sha }; download tasks are driven by `fsCtl`. */
 jest.mock('expo-file-system', () => {
@@ -22,7 +30,7 @@ jest.mock('expo-file-system', () => {
     files,
     dirs,
     /** What the next download produces; `hang` keeps it pending until pause/cancel. */
-    next: { sha: '', fail: false, hang: false },
+    next: { sha: '', fail: false, hang: false, failTimes: 0 },
     created: 0,
     restored: 0,
   };
@@ -87,6 +95,14 @@ jest.mock('expo-file-system', () => {
       return new Promise((resolve, reject) => {
         this.pending = { resolve, reject };
         if (hang) return;
+        if (ctl.next.failTimes > 0) {
+          // Connection drops part-way: a partial file stays on disk.
+          ctl.next.failTimes--;
+          files.set(this.fileUri, { size: 100, sha: 'partial' });
+          this.state = 'error';
+          reject(new Error('timeout'));
+          return;
+        }
         if (fail) {
           this.state = 'error';
           reject(new Error('network down'));
@@ -134,7 +150,7 @@ jest.mock('expo-file-system', () => {
 type Ctl = {
   files: Map<string, { size: number; sha: string }>;
   dirs: Set<string>;
-  next: { sha: string; fail: boolean; hang: boolean };
+  next: { sha: string; fail: boolean; hang: boolean; failTimes: number };
   created: number;
   restored: number;
 };
@@ -148,7 +164,8 @@ beforeEach(() => {
   __resetForTests();
   ctl.files.clear();
   ctl.dirs.clear();
-  ctl.next = { sha: MODEL.sha256, fail: false, hang: false };
+  ctl.next = { sha: MODEL.sha256, fail: false, hang: false, failTimes: 0 };
+  __setRetryDelaysForTests([0, 0]);
   ctl.created = 0;
   ctl.restored = 0;
   slmStore.set(INITIAL_SLM_STATE);
@@ -267,5 +284,39 @@ describe('modelStore', () => {
     ctl.files.set('file:///docs/models/other.gguf', { size: 1, sha: 'y' });
     deleteAllModels();
     expect([...ctl.files.keys()].filter((k) => k.includes('/models/'))).toEqual([]);
+  });
+
+  describe('Android: a dropped connection resumes from the partial file', () => {
+    it('retries with a Range resume and still becomes ready', async () => {
+      asAndroid();
+      ctl.next.failTimes = 2;
+      await startDownload(MODEL.id);
+      expect(ctl.created).toBe(1);
+      expect(ctl.restored).toBe(2);
+      expect(slmStore.get()).toMatchObject({ status: 'ready', errorDetail: undefined });
+    });
+
+    it('after the last retry it fails with resume data, and Retry continues instead of restarting', async () => {
+      asAndroid();
+      ctl.next.failTimes = 3; // 1 try + 2 retries
+      await startDownload(MODEL.id);
+      const failed = slmStore.get();
+      expect(failed).toMatchObject({ status: 'failed', error: 'network', errorDetail: 'timeout' });
+      expect(JSON.parse(failed.resumeState!)).toMatchObject({ fileUri: PATH, resumeData: '100' });
+
+      await resumeDownload();
+      expect(ctl.created).toBe(1);
+      expect(slmStore.get().status).toBe('ready');
+    });
+
+    it('Download with a partial file on disk continues it', async () => {
+      asAndroid();
+      ctl.dirs.add('file:///docs/models');
+      ctl.files.set(PATH, { size: 10, sha: 'x' });
+      await startDownload(MODEL.id);
+      expect(ctl.created).toBe(0);
+      expect(ctl.restored).toBe(1);
+      expect(slmStore.get().status).toBe('ready');
+    });
   });
 });

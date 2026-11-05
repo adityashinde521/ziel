@@ -1,4 +1,5 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { getNetworkStateAsync, NetworkStateType } from 'expo-network';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -19,6 +20,7 @@ import { color, space } from '@/theme/tokens';
 
 /** Running inside the Expo Go app (development preview), not the Ziel build that contains the model runtime. */
 const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+const KEEP_AWAKE_TAG = 'ziel-model-download';
 
 function goBack() {
   if (router.canGoBack()) router.back();
@@ -52,8 +54,10 @@ export default function ModelScreen() {
     };
   }, []);
 
-  const installedId = slm.status === 'ready' ? slm.selectedId : null;
-  const assessment = useMemo(() => (device ? assessDevice(device, undefined, installedId ? [installedId] : []) : null), [device, installedId]);
+  // A model on disk (ready) or partly on disk (downloading/paused/failed) already holds its space: without this the
+  // free-disk check drops the in-flight model as the file grows, and the picker jumps back to "Download".
+  const onDiskId = slm.status === 'none' ? null : slm.selectedId;
+  const assessment = useMemo(() => (device ? assessDevice(device, undefined, onDiskId ? [onDiskId] : []) : null), [device, onDiskId]);
   const options = useMemo(() => (assessment ? largestFirst(assessment.options) : []), [assessment]);
 
   // Until the user ticks one: the model in the store, else the recommended one.
@@ -67,6 +71,16 @@ export default function ModelScreen() {
   useEffect(() => {
     if (inExpoGo && busy) run(cancelDownload);
   }, [busy]);
+
+  // Screen off → Android Doze cuts the network and the download stalls. Keep the screen on while it runs.
+  const downloading = slm.status === 'downloading' || slm.status === 'verifying';
+  useEffect(() => {
+    if (!downloading) return;
+    activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => undefined);
+    return () => {
+      void Promise.resolve(deactivateKeepAwake(KEEP_AWAKE_TAG)).catch(() => undefined);
+    };
+  }, [downloading]);
 
   return (
     <Screen tabBar={false}>
@@ -113,7 +127,8 @@ export default function ModelScreen() {
               canDownload={choice.fit !== 'no' && !busy && !inExpoGo}
               actions={{
                 onDownload: () => run(() => startDownload(choice.model.id)),
-                onRetry: () => run(() => startDownload(choice.model.id)),
+                // Retry continues from the partial file when one exists (resumeDownload falls back to a fresh start).
+                onRetry: () => run(slm.selectedId === choice.model.id ? resumeDownload : () => startDownload(choice.model.id)),
                 onPause: () => run(pauseDownload),
                 onResume: () => run(resumeDownload),
                 onCancel: () => run(cancelDownload),

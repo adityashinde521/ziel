@@ -148,6 +148,7 @@ export function DownloadPanel({
       <View style={styles.panel}>
         <ProgressBar pct={pct} />
         <Text style={[type.subhead, type.number, { color: color.secondary }]}>{S.progress(gb(slm.bytesDone), gb(total))}</Text>
+        {slm.errorDetail ? <Text style={[type.footnote, { color: color.muted }]}>{slm.errorDetail}</Text> : null}
         <View style={styles.buttons}>
           {status === 'downloading' ? (
             <Button label={S.pause} kind="secondary" onPress={actions.onPause} style={styles.flex} />
@@ -182,6 +183,8 @@ export function DownloadPanel({
           <Icon name="warning" size={16} tint={color.signal} />
           <Text style={[type.subhead, { color: color.signal, flex: 1 }]}>{slm.error ? `${S.failed} ${slm.error}` : S.failed}</Text>
         </View>
+        {slm.errorDetail ? <Text style={[type.footnote, { color: color.muted }]}>{slm.errorDetail}</Text> : null}
+        {slm.resumeState ? <Text style={[type.footnote, { color: color.secondary }]}>{S.progress(gb(slm.bytesDone), gb(slm.bytesTotal || bytes))}</Text> : null}
         <Button label={S.retry} onPress={actions.onRetry} />
       </View>
     );

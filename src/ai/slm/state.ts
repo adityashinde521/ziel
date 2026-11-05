@@ -15,6 +15,8 @@ export interface SlmState {
   verifiedAt?: string;
   /** Short reason for 'failed' (no personal data). */
   error?: string;
+  /** Technical detail for the tester ("HTTP 403", "retry 2: timeout"). No personal data. */
+  errorDetail?: string;
   /** Serialized expo-file-system DownloadPauseState so a killed app can resume. */
   resumeState?: string;
   /** The user chose the offline template on purpose (no model). */
