@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ziel: on-device coach, Claude as the oracle",
+    "output": "ziel-architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1370,
+      720
+    ]
+  },
+  "components": [
+    {
+      "id": "athlete",
+      "type": "external",
+      "label": "Athlete",
+      "sublabel": "check-in · chat · plan",
+      "pos": [
+        30,
+        330
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Ziel app",
+      "sublabel": "Today · Plan · Coach · You",
+      "pos": [
+        220,
+        330
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "Expo Router"
+    },
+    {
+      "id": "engines",
+      "type": "backend",
+      "label": "Deterministic core",
+      "sublabel": "plan · readiness · fuel · change",
+      "pos": [
+        450,
+        130
+      ],
+      "size": [
+        180,
+        64
+      ],
+      "tag": "numbers from code"
+    },
+    {
+      "id": "stores",
+      "type": "database",
+      "label": "On-device stores",
+      "sublabel": "SQLite kv · data pack",
+      "pos": [
+        700,
+        130
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "safety",
+      "type": "security",
+      "label": "Safety Guard",
+      "sublabel": "lexicon first · output guard",
+      "pos": [
+        450,
+        330
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "CoachModel router",
+      "sublabel": "provider per skill",
+      "pos": [
+        700,
+        330
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "slm",
+      "type": "backend",
+      "label": "On-device SLM",
+      "sublabel": "llama.rn · GGUF",
+      "pos": [
+        700,
+        530
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "tag": "issue 9"
+    },
+    {
+      "id": "sanitizer",
+      "type": "security",
+      "label": "Sanitizer",
+      "sublabel": "facts only · blocks personal",
+      "pos": [
+        940,
+        330
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Claude proxy",
+      "sublabel": "dev laptop :8787",
+      "pos": [
+        1180,
+        330
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "telemetry",
+      "type": "messagebus",
+      "label": "Span facade",
+      "sublabel": "attribute allowlist",
+      "pos": [
+        220,
+        530
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "external",
+      "label": "OTLP collector",
+      "sublabel": "Jaeger · dev only",
+      "pos": [
+        30,
+        530
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "claude",
+      "type": "external",
+      "label": "Claude Sonnet 5.5",
+      "sublabel": "API key or Claude login",
+      "pos": [
+        1180,
+        530
+      ],
+      "size": [
+        170,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Phone: personal data stays here",
+      "wraps": [
+        "app",
+        "engines",
+        "stores",
+        "safety",
+        "router",
+        "slm",
+        "sanitizer",
+        "telemetry"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "athlete-app",
+      "from": "athlete",
+      "to": "app",
+      "label": "taps, words",
+      "variant": "emphasis"
+    },
+    {
+      "id": "app-safety",
+      "from": "app",
+      "to": "safety",
+      "label": "every message"
+    },
+    {
+      "id": "safety-router",
+      "from": "safety",
+      "to": "router",
+      "label": "screened"
+    },
+    {
+      "id": "app-engines",
+      "from": "app",
+      "to": "engines",
+      "label": "plan, decide",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "engines-stores",
+      "from": "engines",
+      "to": "stores",
+      "label": "persist"
+    },
+    {
+      "id": "engines-router",
+      "from": "engines",
+      "to": "router",
+      "label": "context pack",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "router-slm",
+      "from": "router",
+      "to": "slm",
+      "label": "promoted skills",
+      "variant": "dashed",
+      "labelDy": 24
+    },
+    {
+      "id": "router-sanitizer",
+      "from": "router",
+      "to": "sanitizer",
+      "label": "pilot skills"
+    },
+    {
+      "id": "sanitizer-proxy",
+      "from": "sanitizer",
+      "to": "proxy",
+      "label": "facts only",
+      "variant": "security"
+    },
+    {
+      "id": "proxy-claude",
+      "from": "proxy",
+      "to": "claude",
+      "label": "JSON schema",
+      "labelDy": 24
+    },
+    {
+      "id": "app-telemetry",
+      "from": "app",
+      "to": "telemetry",
+      "label": "spans",
+      "variant": "dashed",
+      "labelDy": 24
+    },
+    {
+      "id": "telemetry-collector",
+      "from": "telemetry",
+      "to": "collector",
+      "label": "OTLP",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Code decides, model speaks",
+      "items": [
+        "Plan, readiness, fuel grams and plan changes are deterministic and tested",
+        "The model only phrases, extracts into a schema, or replies in chat"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Privacy boundary",
+      "items": [
+        "Safety lexicon screens before any model call",
+        "Sanitizer sends categories only and blocks registered personal values",
+        "Every outbound request is listed in the transparency log"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Promotion ladder",
+      "items": [
+        "Claude is the oracle in dev and pilot",
+        "On-device SLM shadows each skill offline",
+        "A skill moves on device when its gates pass"
+      ]
+    }
+  ]
+}
