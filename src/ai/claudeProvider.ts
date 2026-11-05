@@ -1,3 +1,4 @@
+import { oracleBaseUrl } from './oracle';
 import { profileStore } from '@/data/profileStore';
 import { logOutbound } from '@/data/transparencyLog';
 import { personalValuesOf, registerPersonalValues, sanitizeForCloud } from '@/domain/sanitizer';
@@ -47,7 +48,7 @@ export class ClaudeProvider implements CoachModel {
   private readonly baseUrl: string | undefined;
 
   constructor(
-    baseUrl: string | undefined = process.env.EXPO_PUBLIC_CLAUDE_PROXY_URL,
+    baseUrl: string | undefined = oracleBaseUrl(),
     private readonly fetchImpl: Fetch = (...args) => fetch(...args),
   ) {
     this.baseUrl = baseUrl?.replace(/\/$/, '');

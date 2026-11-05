@@ -1,4 +1,5 @@
 import { ClaudeProvider } from './claudeProvider';
+import { oracleRequested } from './oracle';
 import type { CoachModel, CompletionRequest, CompletionResult, SkillId } from './coachModel';
 import { getSlmProvider } from './slmProvider';
 
@@ -55,7 +56,8 @@ let slmOverride: CoachModel | undefined;
 let cache: { at: number; available: boolean } | undefined;
 
 function oracleEnabled(): boolean {
-  return cloudOverride !== undefined || process.env.EXPO_PUBLIC_ORACLE === 'claude';
+  // Dev-only: EXPO_PUBLIC_ORACLE=claude in a development run (Expo Go / __DEV__); never in a release build.
+  return cloudOverride !== undefined || oracleRequested();
 }
 
 function oracle(): CoachModel {
