@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Creates labels, milestones and issues 1–9 on the ziel repo, in order, so numbers match branch names.
+# Already run on 5 Nov 2026 (issues 1–9 exist). Kept as a record.
 # Run once from the repo root:  bash scripts/create-issues.sh
 set -euo pipefail
 R="${REPO:-adityashinde521/ziel}"
@@ -40,13 +41,13 @@ Branch: \`$5\`" | sed 's#.*/##')
   [ "$n" = "$1" ] || { echo "Expected issue #$1, got #$n" >&2; exit 1; }
   echo "#$n $2"
 }
-issue 1 "chore: Expo Router foundation, skill contracts, telemetry facade" "type: chore,area: build,priority: p0" "Backup demo 7 Nov" 1-foundation
-issue 2 "feat(today): plan engine, onboarding and Today decision card" "type: feat,area: plan,area: today,priority: p0" "Backup demo 7 Nov" 2-plan-onboarding-today
-issue 3 "feat(plan): life happened — change preview, apply, undo" "type: feat,area: life-happened,priority: p0" "Backup demo 7 Nov" 3-life-happened
-issue 4 "feat(fuel): session fuel, recipes and Fueling Lab" "type: feat,area: fuel,priority: p0" "Backup demo 7 Nov" 4-session-fuel
-issue 5 "feat(coach): coach chat, Safety Guard, Claude provider and proxy" "type: feat,area: coach,area: safety,priority: p0" "Backup demo 7 Nov" 5-coach-chat-safety
-issue 6 "feat(privacy): sanitizer, transparency log, OpenTelemetry, You screen" "type: feat,area: privacy,area: telemetry,priority: p0" "Backup demo 7 Nov" 6-privacy-telemetry
-issue 7 "chore(build): integrate streams and produce Android build via EAS" "type: chore,area: build,priority: p0" "Backup demo 7 Nov" 7-integration-android-build
-issue 8 "docs(pitch): 6-minute script for three speakers and jury Q&A" "type: docs,area: pitch,priority: p1" "Backup demo 7 Nov" 8-pitch-script
-issue 9 "feat(slm): llama.rn provider, model download, shadow replay, promotion" "type: feat,area: slm,priority: p1" "On-device SLM 18 Dec" 9-on-device-slm
+issue 1 "Set up the app foundation and skill contracts" "type: chore,area: build,priority: p0" "Backup demo 7 Nov" 1-app-foundation
+issue 2 "Build the plan engine, onboarding and Today decision card" "type: feat,area: plan,area: today,priority: p0" "Backup demo 7 Nov" 2-plan-onboarding-today
+issue 3 "Let athletes change the plan with preview and undo" "type: feat,area: life-happened,priority: p0" "Backup demo 7 Nov" 3-plan-change-undo
+issue 4 "Add session fuel, mock recipes and the Fueling Lab" "type: feat,area: fuel,priority: p0" "Backup demo 7 Nov" 4-session-fuel-lab
+issue 5 "Add coach chat with the Safety Guard and Claude provider" "type: feat,area: coach,area: safety,priority: p0" "Backup demo 7 Nov" 5-coach-chat-safety
+issue 6 "Add the privacy boundary, transparency log and telemetry export" "type: feat,area: privacy,area: telemetry,priority: p0" "Backup demo 7 Nov" 6-privacy-telemetry
+issue 7 "Integrate all features and produce the Android build" "type: chore,area: build,priority: p0" "Backup demo 7 Nov" 7-integrate-android-build
+issue 8 "Write the 6-minute pitch script and jury Q&A" "type: docs,area: pitch,priority: p1" "Backup demo 7 Nov" 8-pitch-script-qa
+issue 9 "Run the coach on an on-device model" "type: feat,area: slm,priority: p1" "On-device SLM 18 Dec" 9-on-device-model
 echo "Done."
