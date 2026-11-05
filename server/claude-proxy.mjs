@@ -197,7 +197,7 @@ async function completeViaCli(body) {
     const timer = setTimeout(() => {
       child.kill();
       reject(Object.assign(new Error('timeout'), { status: 504, errorType: 'timeout' }));
-    }, UPSTREAM_TIMEOUT_MS + 6_000);
+    }, UPSTREAM_TIMEOUT_MS + 26_000);
     child.stdout.on('data', (d) => (out += d));
     child.on('error', (e) => {
       clearTimeout(timer);

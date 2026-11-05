@@ -21,7 +21,8 @@ export class ProxyError extends Error {
   }
 }
 
-const COMPLETE_TIMEOUT_MS = 15_000;
+// The CLI backend (claude -p on the Max login) can take 10–30 s per turn; it is a dev-only test path.
+const COMPLETE_TIMEOUT_MS = 45_000;
 const HEALTH_TIMEOUT_MS = 1_500;
 
 type Fetch = typeof fetch;
