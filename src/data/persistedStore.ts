@@ -20,6 +20,8 @@ const memoryKv: KeyValue = {
 
 let kv: KeyValue = memoryKv;
 const registry = new Set<string>();
+/** Reset functions of every live store, so wipeAll also clears in-memory state and notifies the UI. */
+const resetters = new Set<() => void>();
 
 /** Called once at startup by src/data/storage.native.ts. */
 export function setKeyValue(next: KeyValue): void {
@@ -32,6 +34,7 @@ export function registeredKeys(): string[] {
 }
 
 export function wipeAll(): void {
+  for (const reset of resetters) reset();
   for (const key of registry) kv.removeItemSync(key);
 }
 
@@ -62,6 +65,12 @@ export function createStore<T>(key: string, initial: T): Store<T> {
   };
 
   const emit = () => listeners.forEach((l) => l());
+
+  resetters.add(() => {
+    state = initial;
+    hydrated = true;
+    emit();
+  });
 
   return {
     get() {
